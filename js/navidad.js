@@ -307,13 +307,19 @@
     function revisar() {
       var piezas = Array.prototype.slice.call(cont.querySelectorAll('.xmas-ornament, .xmas-strand'));
       piezas.forEach(function (pz) { pz.classList.remove('xmas-oculto'); });
-      if (getComputedStyle(cont).display === 'none') return;
-      if (getComputedStyle(cont).right !== 'auto') piezas.reverse();
+      var estilo = getComputedStyle(cont);
+      if (estilo.display === 'none') return;
+      // El lado de anclaje lo declara el CSS (--xmas-ancla); se empieza por ese borde
+      if (estilo.getPropertyValue('--xmas-ancla').trim() !== 'izquierda') piezas.reverse();
       var cajas = cajasDeTexto(host);
-      piezas.forEach(function (pz) {
-        if (getComputedStyle(pz).display === 'none') return;
-        if (tocaTexto(pz, cajas)) pz.classList.add('xmas-oculto');
-      });
+      for (var vuelta = 0; vuelta < 4; vuelta++) { // repetir hasta que no cambie nada
+        var cambio = false;
+        piezas.forEach(function (pz) {
+          if (pz.classList.contains('xmas-oculto') || getComputedStyle(pz).display === 'none') return;
+          if (tocaTexto(pz, cajas)) { pz.classList.add('xmas-oculto'); cambio = true; }
+        });
+        if (!cambio) break;
+      }
     }
     revisar();
     alRedimensionar.push(revisar);

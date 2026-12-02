@@ -136,6 +136,7 @@ html.navidad .corp-topbar { position: relative; }
    3. INSTALACIÓN COLGANTE EN EL HERO
 ================================================ */
 .xmas-ornaments {
+  --xmas-ancla: derecha; /* lado fijo; lo lee navidad.js para ocultar piezas */
   position: absolute;
   top: var(--top-offset);
   right: 5%;
@@ -188,7 +189,7 @@ html.navidad .corp-topbar { position: relative; }
 
 /* Inicio: la instalación va en el espacio oscuro entre el título y la foto */
 @media (min-width: 1280px) {
-  .hero:not(.hero--compact) .xmas-ornaments { right: auto; left: 50%; }
+  .hero:not(.hero--compact) .xmas-ornaments { --xmas-ancla: izquierda; right: auto; left: 50%; }
 }
 @media (min-width: 1024px) and (max-width: 1279px) {
   .hero:not(.hero--compact) .xmas-ornaments { display: none; }
