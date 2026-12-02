@@ -342,12 +342,17 @@ const sucursales = [
 
 ## 🎄 TEMA NAVIDEÑO AUTOMÁTICO
 
-`js/navidad.js` (incluido con `defer` en todas las páginas públicas) activa un tema navideño **solo del 1 de diciembre al 6 de enero (Día de Reyes), hora de Panamá**, y se repite cada año sin tocar el código. Fuera de esas fechas no hace nada y ni siquiera carga `css/navidad.css`.
+`js/navidad.js` (incluido con `defer` en todas las páginas públicas) activa una edición navideña **solo del 1 de diciembre al 6 de enero (Día de Reyes), hora de Panamá**, y se repite cada año sin tocar el código. Fuera de esas fechas no hace nada y ni siquiera carga `css/navidad.css`. Se optimizó en 3 rondas con jueces independientes (diseño de marca, ingeniería/accesibilidad, marketing en Panamá).
 
-- Decoración (todo en negro y dorado, sin rojo/verde, para respetar la paleta): guirnalda de luces doradas bajo el menú, copos dorados cayendo (14 en móvil / 30 en escritorio, se apagan con `prefers-reduced-motion`), esferas y estrella colgando en cada hero, chip "¡Felices fiestas!" en el hero y mensaje en el pie de página ("…felices fiestas y un próspero AÑO").
-- No toca el texto de la promoción ni el contenido de las páginas: todo se inyecta con JS y es `aria-hidden`/`pointer-events: none`.
-- Probar fuera de temporada: `?navidad=1` (se recuerda en la pestaña); apagar en la pestaña: `?navidad=0`.
-- Cambiar fechas: constantes `INICIO` / `FIN` en `js/navidad.js`. Apagarlo para siempre: `ACTIVO = false`.
+- **Paleta:** solo negro, dorado y blanco cálido (sin rojo/verde). No toca el texto de la promoción.
+- **Decoración:** guirnalda de luces bajo el menú (solo arriba; al bajar, el borde del menú se vuelve una línea de micro-luces), destellos dorados de 4 puntas solo en secciones oscuras y lejos del texto (nada de "nieve": parecía polvo/moscas volantes, mala señal para una óptica), instalación colgante de esferas de vidrio dorado + estrella + cortina de micro-luces en cada hero, brillo en la barra de promoción, destello en los títulos de sección, guirnalda en el CTA final.
+- **Anti-choques:** las piezas colgantes que tocarían texto (medido sobre las letras reales, nodo por nodo) se ocultan solas; probado en 6 páginas × 13 tamaños (320–1920 px) con 0 choques.
+- **Textos según la fecha** (`saludoDelDia()`): 1–7 dic "Regálale a mamá unos lentes de sol" (Día de las Madres en Panamá es el 8), 8 dic "¡Feliz Día de las Madres!", 9–23 "Estrena lentes estas fiestas", 24 "¡Feliz Nochebuena!", 25 "¡Feliz Navidad!", 26–30 "Recibe el AÑO con lentes nuevos", 31 "¡Feliz Año Nuevo!", 1–5 ene "¡Feliz AÑO!", 6 ene "¡Feliz Día de Reyes!". Corporativo tiene su propio saludo. El saludo solo es enlace (WhatsApp) cuando invita a algo.
+- **WhatsApp:** solo los enlaces genéricos (sin mensaje o "…sobre sus servicios", fuera del CTA de citas) llevan "Hola, ¡felices fiestas! Quisiera hacer una consulta.". Promo, sucursales, citas y Corporativo conservan sus mensajes.
+- **Extras:** idea de regalo (lentes de sol) en la tarjeta "Aros y Lentes para Ti"; aviso "Fechas festivas" en Sucursales del 15 dic al 1 ene; mensaje en el pie ("Gracias por confiarnos tu visión en AÑO…"); corazón del pie en dorado.
+- **Accesibilidad y rendimiento:** botón "Pausar animaciones navideñas" (pie + copia al inicio que aparece con el teclado, `aria-pressed`, recordado en localStorage), `prefers-reduced-motion` lo deja todo quieto, animaciones pausadas fuera de pantalla, decoración solo después de cargar el CSS.
+- **Probar fuera de temporada:** `?navidad=1` (se recuerda en la pestaña), `?navidad=0` apagar, `?navidad=auto` volver a automático, `?navidad-fecha=2026-12-24` ver los textos de otro día.
+- **Cambiar fechas:** constantes `INICIO` / `FIN` en `js/navidad.js`. Apagarlo para siempre: `ACTIVO = false`.
 
 ---
 

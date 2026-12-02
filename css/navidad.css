@@ -17,7 +17,7 @@
   z-index: 2;
 }
 
-.xmas-oculto { visibility: hidden; }
+.xmas-ornaments .xmas-oculto { display: none; }
 
 /* ================================================
    1. GUIRNALDAS DE LUCES
@@ -194,6 +194,11 @@ html.navidad .corp-topbar { position: relative; }
   .hero:not(.hero--compact) .xmas-ornaments { display: none; }
 }
 
+/* Corporativo en escritorio: al borde derecho, lejos de las personas de la foto */
+@media (min-width: 1024px) {
+  .corp-standalone .xmas-ornaments { right: 1.5%; }
+}
+
 /* Celular y tablet: dos piezas pegadas al borde */
 @media (max-width: 1023px) {
   .xmas-ornaments { right: 1rem; gap: 0.6rem; }
@@ -243,9 +248,16 @@ html.navidad .corp-topbar { position: relative; }
   color: var(--color-gold, #F5C800);
 }
 
-.xmas-greeting:hover span,
-.xmas-greeting:focus-visible span {
+a.xmas-greeting:hover span,
+a.xmas-greeting:focus-visible span {
   color: var(--color-gold, #F5C800);
+}
+
+/* Frases largas (p. ej. Corporativo): sin mayúsculas ni tanto espaciado */
+.xmas-greeting--largo {
+  text-transform: none;
+  letter-spacing: 0.03em;
+  font-size: 0.8rem;
 }
 
 /* ================================================
@@ -310,7 +322,7 @@ html.navidad .section-title--left::before { left: 42px; transform: none; }
   min-height: 44px;
   margin-top: auto;
   padding: 0.55rem 0.85rem;
-  border: 1px dashed rgba(245, 200, 0, 0.4);
+  border: 1px solid rgba(245, 200, 0, 0.3);
   border-radius: 10px;
   color: #FFF4CC;
   font-size: 0.82rem;

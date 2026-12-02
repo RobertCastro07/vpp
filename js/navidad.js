@@ -26,6 +26,7 @@
   var WA_FIESTAS = 'Hola, busco lentes nuevos o un regalo para estas fiestas. ¿Me pueden ayudar?';
   var WA_REGALO = 'Hola, busco unos lentes de sol para regalar. ¿Qué opciones tienen?';
   var WA_MAMA = 'Hola, busco unos lentes de sol para regalarle a mi mamá. ¿Qué opciones tienen?';
+  var WA_GENERAL = 'Hola, ¡felices fiestas! Quisiera hacer una consulta.';
 
   function seguro(fn) { try { return fn(); } catch (e) { return null; } }
   function wa(texto) { return 'https://wa.me/' + WA_CENTRAL + '?text=' + encodeURIComponent(texto); }
@@ -175,17 +176,26 @@
   }
 
   // ---- Geometría: dónde hay texto (para no taparlo) ----
-  var SEL_TEXTO = 'h1, h2, h3, p, li, label';
-  var SEL_CAJA = '.btn, .hero__badge, .xmas-greeting, input, select, textarea, .map-badge';
+  var SEL_CAJA = '.btn, .hero__badge, input, select, textarea, .map-badge';
 
+  // Rectángulos de las letras de verdad (nodo por nodo): los títulos usan <span>
+  // en bloque, y medir el bloque daba anchos de 700px que escondían adornos de más.
   function cajasDeTexto(host) {
     var cajas = [];
-    host.querySelectorAll(SEL_TEXTO).forEach(function (el) {
-      if (el.closest('.xmas-ornaments, .xmas-sparkles')) return;
-      var rango = document.createRange();
-      rango.selectNodeContents(el);
-      Array.prototype.forEach.call(rango.getClientRects(), function (r) { if (r.width && r.height) cajas.push(r); });
+    var rango = document.createRange();
+    var w = document.createTreeWalker(host, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (n) {
+        var padre = n.parentElement;
+        if (!n.nodeValue.trim() || !padre) return NodeFilter.FILTER_REJECT;
+        if (padre.closest('.xmas-ornaments, .xmas-sparkles, .xmas-garland, script, style')) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
     });
+    var n;
+    while ((n = w.nextNode())) {
+      rango.selectNodeContents(n);
+      Array.prototype.forEach.call(rango.getClientRects(), function (r) { if (r.width > 1 && r.height > 1) cajas.push(r); });
+    }
     host.querySelectorAll(SEL_CAJA).forEach(function (el) {
       var r = el.getBoundingClientRect();
       if (r.width && r.height) cajas.push(r);
@@ -224,15 +234,26 @@
       if (!hr.width || !hr.height) return;
       var cajas = cajasDeTexto(host);
       var esInicio = host.matches('.hero:not(.hero--compact)') && window.innerWidth >= 1024;
+      var esCorp = document.body.classList.contains('corp-standalone') && host.matches('.hero');
+      function libre(x, y, s) {
+        if (x + s > hr.width || y + s > hr.height) return false;
+        if (esInicio && x > hr.width * 0.66) return false; // no sobre el rostro de la foto
+        if (esCorp && y > hr.height * 0.25) return false;  // solo arriba, sobre las personas no
+        var r = { left: hr.left + x, top: hr.top + y, right: hr.left + x + s, bottom: hr.top + y + s };
+        return !choca(r, cajas, 16);
+      }
       capa.querySelectorAll('.xmas-sparkle').forEach(function (el) {
-        var s = el.offsetWidth || 10, puesto = false;
+        var s = parseFloat(el.style.width) || 10;
+        // Si su lugar actual sigue libre, no se mueve (evita saltos al recalcular)
+        if (el.dataset.x && el.style.display !== 'none' && libre(+el.dataset.x, +el.dataset.y, s)) return;
+        var puesto = false;
         for (var intento = 0; intento < 30 && !puesto; intento++) {
-          var x = rnd(0.02, 0.97) * hr.width, y = rnd(0.06, 0.92) * hr.height;
-          if (esInicio && x > hr.width * 0.66) continue; // no sobre el rostro de la foto
-          var r = { left: hr.left + x, top: hr.top + y, right: hr.left + x + s, bottom: hr.top + y + s };
-          if (choca(r, cajas, 16)) continue;
-          el.style.left = x.toFixed(0) + 'px';
-          el.style.top = y.toFixed(0) + 'px';
+          var x = rnd(0.02, 0.97) * hr.width, y = rnd(0.04, 0.92) * hr.height;
+          if (!libre(x, y, s)) continue;
+          el.dataset.x = x.toFixed(0);
+          el.dataset.y = y.toFixed(0);
+          el.style.left = el.dataset.x + 'px';
+          el.style.top = el.dataset.y + 'px';
           el.style.display = '';
           puesto = true;
         }
@@ -270,12 +291,28 @@
     var capa = host.querySelector(':scope > .xmas-sparkles');
     host.insertBefore(cont, capa ? capa.nextSibling : host.firstChild);
 
+    // ¿La pieza (esfera/estrella o su hilo) toca texto?
+    function tocaTexto(pieza, cajas) {
+      var svg = pieza.querySelector('svg');
+      var cuerpo = (svg || pieza).getBoundingClientRect();
+      if (!cuerpo.width) return false;
+      if (choca(cuerpo, cajas, 10)) return true;
+      if (!svg) return false;
+      var b = pieza.getBoundingClientRect(), cx = (cuerpo.left + cuerpo.right) / 2;
+      return choca({ left: cx - 2, right: cx + 2, top: b.top, bottom: cuerpo.top }, cajas, 4);
+    }
+
+    // Las piezas ocultas no ocupan lugar, así que las demás se corren hacia el
+    // borde. Se revisan desde la más cercana al borde (su posición ya no cambia).
     function revisar() {
+      var piezas = Array.prototype.slice.call(cont.querySelectorAll('.xmas-ornament, .xmas-strand'));
+      piezas.forEach(function (pz) { pz.classList.remove('xmas-oculto'); });
+      if (getComputedStyle(cont).display === 'none') return;
+      if (getComputedStyle(cont).right !== 'auto') piezas.reverse();
       var cajas = cajasDeTexto(host);
-      cont.querySelectorAll('.xmas-ornament, .xmas-strand').forEach(function (pieza) {
-        pieza.classList.remove('xmas-oculto');
-        var r = pieza.getBoundingClientRect();
-        if (r.width && choca(r, cajas, 10)) pieza.classList.add('xmas-oculto');
+      piezas.forEach(function (pz) {
+        if (getComputedStyle(pz).display === 'none') return;
+        if (tocaTexto(pz, cajas)) pz.classList.add('xmas-oculto');
       });
     }
     revisar();
@@ -287,13 +324,16 @@
     var contenido = host.querySelector('.hero__content');
     if (!contenido || contenido.querySelector('.xmas-greeting')) return;
     var s = saludoDelDia();
-    var a = document.createElement('a');
-    a.className = 'xmas-greeting';
-    a.href = s.wa;
-    a.target = '_blank';
-    a.rel = 'noopener noreferrer';
-    a.innerHTML = destelloSimple(12) + '<span>' + s.texto + (s.cta ? ' <span aria-hidden="true">→</span>' : '') + '</span>';
-    contenido.insertBefore(a, contenido.firstChild);
+    var el = document.createElement(s.cta ? 'a' : 'p');
+    el.className = 'xmas-greeting' + (s.texto.length > 30 ? ' xmas-greeting--largo' : '');
+    if (s.cta) {
+      el.href = s.wa;
+      el.target = '_blank';
+      el.rel = 'noopener noreferrer';
+      el.setAttribute('aria-label', s.texto + ': escríbenos por WhatsApp (se abre en una pestaña nueva)');
+    }
+    el.innerHTML = destelloSimple(12) + '<span>' + s.texto + (s.cta ? ' <span aria-hidden="true">→</span>' : '') + '</span>';
+    contenido.insertBefore(el, contenido.firstChild);
   }
 
   // ---- Resto del sitio ----
@@ -301,7 +341,10 @@
     var navbar = document.getElementById('navbar');
     if (navbar) montarGuirnalda(navbar, 'xmas-garland--nav');
     var corp = document.querySelector('.corp-topbar');
-    if (corp) montarGuirnalda(corp, 'xmas-garland--corp');
+    if (corp) {
+      montarGuirnalda(corp, 'xmas-garland--corp');
+      observarVisibilidad(corp);
+    }
   }
 
   function brilloPromo() {
@@ -327,9 +370,9 @@
     if (document.body.classList.contains('corp-standalone')) return; // página B2B: sin mensaje de compras
     document.querySelectorAll('a[href*="wa.me/' + WA_CENTRAL + '"]').forEach(function (a) {
       if (a.closest('.cta-section, .xmas-greeting, .xmas-gift')) return;
-      var texto = decodeURIComponent((a.href.split('text=')[1] || '').replace(/\+/g, ' '));
-      if (texto && texto.indexOf('sobre sus servicios') === -1) return;
-      a.href = wa(WA_FIESTAS);
+      var texto = seguro(function () { return decodeURIComponent((a.href.split('text=')[1] || '').replace(/\+/g, ' ')); });
+      if (texto === null || (texto && texto.indexOf('sobre sus servicios') === -1)) return;
+      a.href = wa(WA_GENERAL);
     });
   }
 
