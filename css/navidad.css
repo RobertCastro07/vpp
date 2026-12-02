@@ -1,0 +1,166 @@
+/* ================================================
+   Visual Point Panamá — navidad.css
+   Solo se carga desde js/navidad.js durante la temporada
+   navideña (1 dic – 6 ene). Paleta negro y dorado.
+================================================ */
+
+/* ---- 1. Guirnalda de luces bajo el menú ---- */
+.xmas-garland {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  height: 26px;
+  margin-top: -1px;
+  pointer-events: none;
+  z-index: -1; /* debajo del menú móvil cuando se abre */
+  overflow: hidden;
+}
+
+.xmas-garland svg { display: block; overflow: visible; }
+
+.xmas-garland__wire {
+  fill: none;
+  stroke: rgba(245, 200, 0, 0.4);
+  stroke-width: 1;
+}
+
+.xmas-bulb__cap { fill: #6b5600; }
+
+.xmas-bulb ellipse {
+  transition: opacity 0.3s;
+}
+
+.xmas-bulb--a ellipse { fill: #F5C800; }
+.xmas-bulb--b ellipse { fill: #FFF4CC; }
+.xmas-bulb--c ellipse { fill: #FFD700; }
+
+.xmas-bulb {
+  filter: drop-shadow(0 0 3px rgba(255, 215, 0, 0.85));
+  animation: xmas-twinkle 2.4s ease-in-out infinite;
+}
+
+@keyframes xmas-twinkle {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.35; }
+}
+
+/* ---- 2. Copos dorados ---- */
+.xmas-snow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 999; /* debajo del menú (1000) y la barra de promoción */
+}
+
+.xmas-flake {
+  position: absolute;
+  top: -12px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #FFE680 0%, #F5C800 55%, rgba(245, 200, 0, 0) 75%);
+  will-change: transform;
+  animation-name: xmas-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.xmas-flake--white {
+  background: radial-gradient(circle, #ffffff 0%, rgba(255, 255, 255, 0.8) 50%, rgba(255, 255, 255, 0) 75%);
+}
+
+@keyframes xmas-fall {
+  0%   { transform: translate3d(0, -2vh, 0); }
+  50%  { transform: translate3d(var(--drift, 20px), 52vh, 0); }
+  100% { transform: translate3d(0, 106vh, 0); }
+}
+
+/* ---- 3. Esferas colgando en el hero ---- */
+.xmas-ornaments {
+  position: absolute;
+  top: var(--top-offset);
+  right: 4%;
+  z-index: 2;
+  display: flex;
+  gap: 1.4rem;
+  pointer-events: none;
+}
+
+.xmas-ornament {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-origin: top center;
+  animation: xmas-swing 5s ease-in-out infinite alternate;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.45));
+}
+
+.xmas-ornament::before {
+  content: '';
+  width: 1px;
+  background: linear-gradient(to bottom, rgba(245, 200, 0, 0.15), rgba(245, 200, 0, 0.7));
+}
+
+.xmas-ornament svg { display: block; margin-top: -1px; }
+
+.xmas-ornament--1::before { height: 70px; }
+.xmas-ornament--2::before { height: 26px; }
+.xmas-ornament--2 { animation-duration: 6.5s; animation-delay: -2s; }
+.xmas-ornament--3::before { height: 110px; }
+.xmas-ornament--3 { animation-duration: 4.2s; animation-delay: -1s; }
+
+@keyframes xmas-swing {
+  from { transform: rotate(-4deg); }
+  to   { transform: rotate(4deg); }
+}
+
+/* En móvil: más pequeñas y pegadas al borde para no tapar el texto */
+@media (max-width: 767px) {
+  .xmas-ornaments { right: 0.5rem; gap: 0.6rem; transform: scale(0.72); transform-origin: top right; }
+  .xmas-ornament--1::before { height: 30px; }
+  .xmas-ornament--3::before { height: 52px; }
+}
+
+/* Heroes compactos de las páginas internas: cuerdas más cortas */
+.hero--compact .xmas-ornament--1::before { height: 36px; }
+.hero--compact .xmas-ornament--3::before { height: 58px; }
+
+/* Saludo encima del título */
+.xmas-greeting {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-bottom: 0.9rem;
+  padding: 0.35rem 0.85rem;
+  border: 1px solid rgba(245, 200, 0, 0.45);
+  border-radius: 999px;
+  background: rgba(17, 17, 17, 0.55);
+  color: var(--color-gold, #F5C800);
+  font-family: var(--font-heading, 'Montserrat', sans-serif);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.xmas-greeting__star svg {
+  display: block;
+  animation: xmas-twinkle 2.4s ease-in-out infinite;
+}
+
+/* ---- 4. Pie de página ---- */
+.xmas-footer {
+  color: var(--color-gold, #F5C800) !important;
+  font-family: var(--font-heading, 'Montserrat', sans-serif);
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  margin-bottom: 0.5rem;
+}
+
+/* ---- Movimiento reducido: todo quieto ---- */
+@media (prefers-reduced-motion: reduce) {
+  .xmas-bulb,
+  .xmas-ornament,
+  .xmas-greeting__star svg { animation: none; }
+}

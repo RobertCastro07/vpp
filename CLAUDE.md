@@ -340,6 +340,17 @@ const sucursales = [
 
 ---
 
+## 🎄 TEMA NAVIDEÑO AUTOMÁTICO
+
+`js/navidad.js` (incluido con `defer` en todas las páginas públicas) activa un tema navideño **solo del 1 de diciembre al 6 de enero (Día de Reyes), hora de Panamá**, y se repite cada año sin tocar el código. Fuera de esas fechas no hace nada y ni siquiera carga `css/navidad.css`.
+
+- Decoración (todo en negro y dorado, sin rojo/verde, para respetar la paleta): guirnalda de luces doradas bajo el menú, copos dorados cayendo (14 en móvil / 30 en escritorio, se apagan con `prefers-reduced-motion`), esferas y estrella colgando en cada hero, chip "¡Felices fiestas!" en el hero y mensaje en el pie de página ("…felices fiestas y un próspero AÑO").
+- No toca el texto de la promoción ni el contenido de las páginas: todo se inyecta con JS y es `aria-hidden`/`pointer-events: none`.
+- Probar fuera de temporada: `?navidad=1` (se recuerda en la pestaña); apagar en la pestaña: `?navidad=0`.
+- Cambiar fechas: constantes `INICIO` / `FIN` en `js/navidad.js`. Apagarlo para siempre: `ACTIVO = false`.
+
+---
+
 ## 🔘 COMPONENTES GLOBALES
 
 ### Barra de promoción (encima del navbar, en todas las páginas)
