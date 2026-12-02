@@ -5,7 +5,7 @@
 
 ## 🏢 ¿Qué es este proyecto?
 
-Rediseño completo del sitio web de **Ópticas Visual Point Panamá**, una cadena de ópticas con **8 sucursales** en Panamá. La página anterior estaba desactualizada y no reflejaba la calidad ni los servicios reales de la empresa.
+Rediseño completo del sitio web de **Ópticas Visual Point Panamá**, una cadena de ópticas con **9 sucursales** en Panamá. La página anterior estaba desactualizada y no reflejaba la calidad ni los servicios reales de la empresa.
 
 **Objetivo:** Crear una página web moderna, profesional y optimizada para SEO que muestre todos los servicios, tecnologías, promociones y sucursales de Visual Point, y que posicione bien en Google y en las respuestas de IAs.
 
@@ -144,7 +144,7 @@ Usar una imagen de Unsplash (gratuita, sin derechos) de alta calidad que transmi
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 Tecnología de punta en cristales, aros para todos los estilos
-y exámenes visuales profesionales. 8 sucursales en Panamá.
+y exámenes visuales profesionales. 9 sucursales en Panamá.
 
 [Botón dorado: "Encuentra tu sucursal →"]   [Botón outline: "Ver servicios"]
 
@@ -190,7 +190,7 @@ y exámenes visuales profesionales. 8 sucursales en Panamá.
 - **Hero:** Pantalla completa, imagen impactante, texto animado, 2 botones
 - **Servicios destacados:** 3 tarjetas — Exámenes Visuales, Tecnología en Cristales, Productos
 - **Sección promoción:** "Lleva tus cristales y te regalamos los aros. Así de simple." con botón dorado
-- **Por qué elegirnos:** 8 sucursales, tecnología, atención personalizada (números animados)
+- **Por qué elegirnos:** 9 sucursales, tecnología, atención personalizada (números animados)
 - **Categorías de productos:** Aros Oftálmicos, Aros de Sol, Lentes de Contacto, Accesorios
 - **Tecnologías en cristales:** Grid visual con las principales tecnologías
 - **Newsletter:** Sección de suscripción — "Recibe sorpresas, lanzamientos y mucho más"
@@ -222,12 +222,12 @@ y exámenes visuales profesionales. 8 sucursales en Panamá.
 ### 4. `nosotros.html` — Sobre Nosotros
 - Historia de Visual Point Panamá
 - Misión, visión y valores
-- Números animados: 8 sucursales, años, clientes
+- Números animados: 9 sucursales, años, clientes
 - Equipo (estructura lista, fotos pendientes)
 
-### 5. `sucursales.html` — Nuestras 8 Sucursales
+### 5. `sucursales.html` — Nuestras 9 Sucursales
 - Hero de página
-- Mapa Google Maps con los 8 puntos
+- Mapa Google Maps con los 9 puntos
 - Grid de cards con datos completos
 - 1 columna móvil / 2 tablet / 4 escritorio
 
@@ -239,7 +239,7 @@ y exámenes visuales profesionales. 8 sucursales en Panamá.
 
 ---
 
-## 📍 DATOS COMPLETOS DE LAS 8 SUCURSALES
+## 📍 DATOS COMPLETOS DE LAS 9 SUCURSALES
 
 ```javascript
 const sucursales = [
@@ -315,11 +315,23 @@ const sucursales = [
       domingosFeriados: "11:00 a.m - 6:00 p.m"
     },
     whatsapp: "50764254433"  // Albrook #2
+  },
+  {
+    nombre: "Costa del Este",
+    descripcion: "PENDIENTE — referencia exacta del local (plaza / entre qué tiendas)",
+    horario: "PENDIENTE",
+    whatsapp: "PENDIENTE"  // mientras tanto el sitio usa el WhatsApp central 50760964657
+    // Ubicación (de la invitación de inauguración, 20 oct 2026): 9.015088, -79.476425
+    // Google Maps: https://maps.app.goo.gl/pAk8LXnZUUqg3zVq5
   }
 ];
 ```
 
 **⚠️ Nota:** Albrook Mall tiene DOS sucursales distintas. Mostrarlas separadas y claramente diferenciadas.
+
+**⚠️ Nota:** Costa del Este (Ciudad de Panamá, sucursal #9, la más nueva) y Costa Verde (La Chorrera, Panamá Oeste) son sucursales distintas con nombres parecidos. No confundirlas.
+
+**Estado (2026-12-02):** el sitio pasó de 8 a 9 sucursales. Costa del Este ya aparece en `js/sucursales.js` (tarjeta con badge "¡Nueva!"), el mapa Leaflet de `js/main.js`, la lista del mapa en `index.html`, el selector del formulario de `contacto.html`, el JSON-LD de `sucursales.html` (con `geo` y `hasMap`, sin teléfono ni horario hasta confirmarlos), la presentación `presentacion-vpp.html` + su PDF, y la imagen `images/og/og-image.webp`. Faltan los datos marcados como PENDIENTE arriba; al recibirlos, actualizar `js/sucursales.js`, el JSON-LD de `sucursales.html` (agregar `telephone` y `openingHoursSpecification`), la tabla de WhatsApp de abajo y, si cambia la descripción, `index.html`, `js/main.js` y la diapositiva 06 de la presentación (regenerar el PDF con capturas a 1920×1080 ocultando `.rail,.fs-btn,.hint,.counter-fixed,.logo-chip`).
 
 ---
 
@@ -405,9 +417,9 @@ vpp/
 
 ## 🔍 SEO
 
-**Estado (2026-09-07):** `robots.txt` y `sitemap.xml` en la raíz. Todas las páginas públicas tienen `<link rel="canonical">` apuntando a `https://visualpointopticas.com/...`. `productos.html` (despublicada) y `presentacion-vpp.html` (deck de ventas interno) están en `noindex` y excluidas del sitemap y de `robots.txt`. `sucursales.html` tiene un `@graph` de JSON-LD con las 8 sucursales individuales (horarios estructurados) además del `Optician` general — clave para búsquedas locales tipo "óptica cerca de mí" en Panamá. Meta descriptions ajustadas a ~150-156 caracteres.
+**Estado (2026-09-07):** `robots.txt` y `sitemap.xml` en la raíz. Todas las páginas públicas tienen `<link rel="canonical">` apuntando a `https://visualpointopticas.com/...`. `productos.html` (despublicada) y `presentacion-vpp.html` (deck de ventas interno) están en `noindex` y excluidas del sitemap y de `robots.txt`. `sucursales.html` tiene un `@graph` de JSON-LD con las 9 sucursales individuales (horarios estructurados) además del `Optician` general — clave para búsquedas locales tipo "óptica cerca de mí" en Panamá. Meta descriptions ajustadas a ~150-156 caracteres.
 
-**Pendiente fuera del código (decisivo para el posicionamiento local):** crear/reclamar un Perfil de Negocio de Google (Google Business Profile) por cada una de las 8 sucursales, con dirección exacta, categoría, fotos y reseñas — esto pesa más que el schema on-page para aparecer en el "local pack" de Google en Panamá.
+**Pendiente fuera del código (decisivo para el posicionamiento local):** crear/reclamar un Perfil de Negocio de Google (Google Business Profile) por cada una de las 9 sucursales, con dirección exacta, categoría, fotos y reseñas — esto pesa más que el schema on-page para aparecer en el "local pack" de Google en Panamá.
 
 ```html
 <meta charset="UTF-8">
@@ -426,11 +438,11 @@ vpp/
   "@context": "https://schema.org",
   "@type": "LocalBusiness",
   "name": "Ópticas Visual Point Panamá",
-  "description": "Cadena de ópticas en Panamá con 8 sucursales. Exámenes visuales, tecnología en cristales, aros oftálmicos y de sol, lentes de contacto.",
+  "description": "Cadena de ópticas en Panamá con 9 sucursales. Exámenes visuales, tecnología en cristales, aros oftálmicos y de sol, lentes de contacto.",
   "url": "https://visualpointopticas.com",
   "telephone": "+50760964657",
   "email": "visualpointpanama@gmail.com",
-  "numberOfLocations": 8,
+  "numberOfLocations": 9,
   "address": { "@type": "PostalAddress", "addressCountry": "PA" },
   "sameAs": [
     "https://www.instagram.com/visualpointpanama",
@@ -464,6 +476,7 @@ Facebook:                     VisualPointGroup
 | Costa Verde | +507 6149-5296 |
 | Los Andes | +507 6134-6538 |
 | David, Chiriquí | +507 6073-5877 |
+| Costa del Este | PENDIENTE (por ahora usa el central) |
 | Central (contacto general, index, footer, flotante) | +507 6096-4657 |
 
 ---
@@ -475,6 +488,7 @@ Facebook:                     VisualPointGroup
 - No olvidar el WhatsApp flotante en ninguna página
 - No descuidar móvil
 - No confundir las dos sucursales de Albrook
+- No confundir Costa del Este con Costa Verde
 - No usar colores fuera de la paleta negro/dorado
 
 ---
@@ -486,8 +500,9 @@ Facebook:                     VisualPointGroup
 - [ ] Mobile first en todo
 - [ ] Navbar hamburguesa en móvil
 - [ ] WhatsApp flotante en todas las páginas
-- [ ] 8 sucursales con datos correctos
+- [ ] 9 sucursales con datos correctos
 - [ ] Albrook diferenciado en 2 locales
+- [ ] Costa del Este diferenciada de Costa Verde
 - [ ] SEO completo en todas las páginas
 - [ ] Schema markup en index.html
 - [ ] Logo nítido

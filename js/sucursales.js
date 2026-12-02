@@ -1,7 +1,8 @@
 /* ================================================
    Visual Point Panamá — sucursales.js
-   Datos reales de las 8 sucursales
+   Datos reales de las 9 sucursales
    ⚠️ Albrook tiene DOS locales distintos
+   ⚠️ Costa del Este (Ciudad de Panamá) ≠ Costa Verde (La Chorrera)
 ================================================ */
 
 const SUCURSALES = [
@@ -70,6 +71,18 @@ const SUCURSALES = [
     whatsapp: '50764254433',
     maps: 'https://maps.google.com/?q=Albrook+Mall+Panama',
     badge: 'Albrook #2',
+  },
+  {
+    // Inauguración: 20 de octubre de 2026. No confundir con Costa Verde (La Chorrera).
+    // PENDIENTE: referencia exacta del local, horario y WhatsApp propio de la sucursal.
+    // Mientras tanto se usa el WhatsApp central.
+    id: 9,
+    nombre: 'Costa del Este',
+    descripcion: 'Costa del Este, Ciudad de Panamá.',
+    horario: 'Escríbenos por WhatsApp para confirmar el horario.',
+    whatsapp: '50760964657',
+    maps: 'https://maps.app.goo.gl/pAk8LXnZUUqg3zVq5',
+    badge: '¡Nueva!',
   },
 ];
 

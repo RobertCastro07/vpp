@@ -201,6 +201,7 @@
     { nombre: 'Costa Verde',                       sub: 'Entre Do It y Banco General',                lat:  8.8946, lng: -79.7517 },
     { nombre: 'Los Andes',                         sub: 'Frente a la estación del metro',             lat:  9.0494, lng: -79.5086 },
     { nombre: 'David, Chiriquí',                   sub: 'Al lado del Hotel Ciudad de David',          lat:  8.4292, lng: -82.4254 },
+    { nombre: 'Costa del Este',                    sub: '¡Nueva sucursal!',                           lat:  9.0151, lng: -79.4764 },
   ];
 
   function initLeafletMap() {
