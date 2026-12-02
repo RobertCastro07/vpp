@@ -90,6 +90,12 @@
     if (reduced || !('IntersectionObserver' in window)) return; // ya muestran el valor final
     nums.forEach(function (el) {
       var prev = el.previousElementSibling;
+      // El lector de pantalla oye siempre el valor final, nunca "0" ni los intermedios
+      var sr = document.createElement('span');
+      sr.className = 'cx-sr';
+      sr.textContent = el.getAttribute('data-cx-count');
+      el.setAttribute('aria-hidden', 'true');
+      el.parentNode.insertBefore(sr, el.nextSibling);
       el.style.display = 'inline-block';
       el.style.textAlign = prev && prev.classList.contains('cx-plus') ? 'left' : 'right';
       reservar(el);

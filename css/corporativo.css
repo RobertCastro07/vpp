@@ -783,6 +783,10 @@ html:not(.cx-js) .cx-step__dot,
 .cx-tile__row > div { min-width: 0; }
 .cx-tile__row .cx-tile__txt { max-width: 22rem; }
 .cx-tile--e .cx-tile__big { font-size: clamp(3.4rem, 2.4rem + 4vw, 6.6rem); }
+/* "+150" en una tarjeta angosta (tablet): el tamaño se ajusta al ancho de
+   la tarjeta para que el "+" no quede solo en otra línea */
+.cx-tile--b { container-type: inline-size; }
+.cx-tile--b .cx-tile__big { white-space: nowrap; font-size: min(clamp(3.8rem, 2.6rem + 5vw, 6.6rem), 48cqi); }
 
 @media (hover: hover) {
   .cx-tile:hover { transform: translateY(-4px); box-shadow: 0 22px 40px -24px rgba(15, 14, 13, 0.5); }
@@ -1934,6 +1938,7 @@ html:not(.cx-js) .cx-advice { display: none; }
 .cx .corp-footer__tagline { color: rgba(244, 240, 232, 0.62); max-width: 36rem; }
 .cx .corp-footer__copy { color: rgba(244, 240, 232, 0.55); }
 .cx .corp-footer__copy span { color: rgba(244, 240, 232, 0.75); }
+.cx .corp-footer__contact a { min-height: 44px; }
 
 /* ================================================
    MOVIMIENTO REDUCIDO
