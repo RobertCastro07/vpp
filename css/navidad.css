@@ -1,166 +1,362 @@
 /* ================================================
    Visual Point Panamá — navidad.css
    Solo se carga desde js/navidad.js durante la temporada
-   navideña (1 dic – 6 ene). Paleta negro y dorado.
+   navideña (1 dic – 6 ene). Paleta negro, dorado y blanco
+   cálido. Todo es decorativo: aria-hidden y sin clics.
 ================================================ */
 
-/* ---- 1. Guirnalda de luces bajo el menú ---- */
-.xmas-garland {
-  position: absolute;
-  top: 100%;
-  left: 0;
-  right: 0;
-  height: 26px;
-  margin-top: -1px;
-  pointer-events: none;
-  z-index: -1; /* debajo del menú móvil cuando se abre */
+/* ---- Contenedores que reciben decoración ---- */
+.xmas-host {
+  position: relative;
   overflow: hidden;
 }
 
-.xmas-garland svg { display: block; overflow: visible; }
+.xmas-host > .container {
+  position: relative;
+  z-index: 2;
+}
 
-.xmas-garland__wire {
-  fill: none;
-  stroke: rgba(245, 200, 0, 0.4);
+/* ================================================
+   1. GUIRNALDA DE LUCES
+================================================ */
+.xmas-garland {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 40px;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.xmas-garland svg { display: block; }
+
+.xmas-wire {
+  stroke: rgba(245, 200, 0, 0.45);
   stroke-width: 1;
 }
 
-.xmas-bulb__cap { fill: #6b5600; }
+.xmas-cap { fill: #6b5600; }
+.xmas-core--calido { fill: #FFF4CC; }
+.xmas-core--oro { fill: #F5C800; }
 
-.xmas-bulb ellipse {
-  transition: opacity 0.3s;
+.xmas-halos {
+  opacity: 0.6;
+  animation: xmas-halo 3.4s ease-in-out infinite alternate;
+}
+.xmas-halos--1 { animation-duration: 4.6s; animation-delay: -2.1s; }
+.xmas-halos--2 { animation-duration: 5.8s; animation-delay: -3.7s; }
+
+@keyframes xmas-halo {
+  from { opacity: 0.2; }
+  to   { opacity: 0.9; }
 }
 
-.xmas-bulb--a ellipse { fill: #F5C800; }
-.xmas-bulb--b ellipse { fill: #FFF4CC; }
-.xmas-bulb--c ellipse { fill: #FFD700; }
-
-.xmas-bulb {
-  filter: drop-shadow(0 0 3px rgba(255, 215, 0, 0.85));
-  animation: xmas-twinkle 2.4s ease-in-out infinite;
+/* Bajo el menú: cuelga del borde inferior de la barra y solo se ve arriba
+   de la página (se oculta al hacer scroll y con el menú móvil abierto). */
+.xmas-garland--nav {
+  top: var(--navbar-height);
+  z-index: -1;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.35s ease, visibility 0s linear 0s;
 }
 
-@keyframes xmas-twinkle {
-  0%, 100% { opacity: 1; }
-  50%      { opacity: 0.35; }
+.navbar.scrolled .xmas-garland--nav,
+.navbar:has(.navbar__mobile-menu.open) .xmas-garland--nav {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.35s ease, visibility 0s linear 0.35s;
 }
 
-/* ---- 2. Copos dorados ---- */
-.xmas-snow {
-  position: fixed;
+.navbar.scrolled .xmas-garland--nav .xmas-halos { animation-play-state: paused; }
+
+/* En la sección final: cuelga de la línea dorada superior */
+.xmas-garland--cta {
+  top: 2px;
+  z-index: 1;
+}
+
+/* ================================================
+   2. DESTELLOS Y LUCES DESENFOCADAS (solo en secciones oscuras)
+================================================ */
+.xmas-sparkles {
+  position: absolute;
   inset: 0;
+  z-index: 1;
   pointer-events: none;
   overflow: hidden;
-  z-index: 999; /* debajo del menú (1000) y la barra de promoción */
 }
 
-.xmas-flake {
+.xmas-sparkle {
   position: absolute;
-  top: -12px;
+  opacity: 0.7;
+  background: radial-gradient(circle, #ffffff 0 18%, #FFE680 45%, #F5C800 100%);
+  clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%);
+  animation: xmas-sparkle 4s ease-in-out infinite;
+}
+
+@keyframes xmas-sparkle {
+  0%, 100% { opacity: 0;    transform: scale(0.3) rotate(0deg); }
+  50%      { opacity: 0.95; transform: scale(1) rotate(45deg); }
+}
+
+.xmas-bokeh {
+  position: absolute;
   border-radius: 50%;
-  background: radial-gradient(circle, #FFE680 0%, #F5C800 55%, rgba(245, 200, 0, 0) 75%);
-  will-change: transform;
-  animation-name: xmas-fall;
-  animation-timing-function: linear;
-  animation-iteration-count: infinite;
+  opacity: 0.5;
+  background: radial-gradient(circle, rgba(255, 230, 128, 0.12) 0 58%, rgba(245, 200, 0, 0.3) 66%, transparent 71%);
+  animation: xmas-bokeh 16s ease-in-out infinite alternate;
 }
 
-.xmas-flake--white {
-  background: radial-gradient(circle, #ffffff 0%, rgba(255, 255, 255, 0.8) 50%, rgba(255, 255, 255, 0) 75%);
+@keyframes xmas-bokeh {
+  from { opacity: 0.3; transform: translate3d(0, 0, 0); }
+  to   { opacity: 0.8; transform: translate3d(var(--dx, 10px), var(--dy, -10px), 0); }
 }
 
-@keyframes xmas-fall {
-  0%   { transform: translate3d(0, -2vh, 0); }
-  50%  { transform: translate3d(var(--drift, 20px), 52vh, 0); }
-  100% { transform: translate3d(0, 106vh, 0); }
-}
+.xmas-fuera .xmas-sparkle,
+.xmas-fuera .xmas-bokeh { animation-play-state: paused; }
 
-/* ---- 3. Esferas colgando en el hero ---- */
+/* ================================================
+   3. INSTALACIÓN COLGANTE EN EL HERO
+================================================ */
 .xmas-ornaments {
   position: absolute;
   top: var(--top-offset);
-  right: 4%;
-  z-index: 2;
+  right: 5%;
+  z-index: 1;
   display: flex;
-  gap: 1.4rem;
+  align-items: flex-start;
+  gap: 1.1rem;
   pointer-events: none;
 }
 
+/* Hilos con micro-luces */
+.xmas-ornament::before,
+.xmas-strand {
+  content: '';
+  display: block;
+  width: 7px;
+  background:
+    radial-gradient(circle, #FFF4CC 0 1.2px, rgba(255, 215, 0, 0.45) 2px, transparent 3.5px) center top / 7px 18px repeat-y,
+    linear-gradient(rgba(201, 168, 0, 0.75), rgba(201, 168, 0, 0.75)) center / 1px 100% no-repeat;
+}
+
+.xmas-strand--a { height: 60px; }
+.xmas-strand--b { height: 180px; }
+.xmas-strand--c { height: 120px; }
+
 .xmas-ornament {
-  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
   transform-origin: top center;
   animation: xmas-swing 5s ease-in-out infinite alternate;
-  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.45));
+  filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.5));
 }
 
-.xmas-ornament::before {
-  content: '';
-  width: 1px;
-  background: linear-gradient(to bottom, rgba(245, 200, 0, 0.15), rgba(245, 200, 0, 0.7));
-}
+.xmas-ornament svg { display: block; margin-top: -2px; }
 
-.xmas-ornament svg { display: block; margin-top: -1px; }
-
-.xmas-ornament--1::before { height: 70px; }
-.xmas-ornament--2::before { height: 26px; }
-.xmas-ornament--2 { animation-duration: 6.5s; animation-delay: -2s; }
+.xmas-ornament--1::before { height: 150px; }
+.xmas-ornament--2::before { height: 70px; }
 .xmas-ornament--3::before { height: 110px; }
+.xmas-ornament--2 { animation-duration: 6.5s; animation-delay: -2s; }
 .xmas-ornament--3 { animation-duration: 4.2s; animation-delay: -1s; }
 
 @keyframes xmas-swing {
-  from { transform: rotate(-4deg); }
-  to   { transform: rotate(4deg); }
+  from { transform: rotate(-3deg); }
+  to   { transform: rotate(3deg); }
 }
 
-/* En móvil: más pequeñas y pegadas al borde para no tapar el texto */
+/* Heroes compactos (páginas internas): un poco más cortos */
+.hero--compact .xmas-ornament--1::before { height: 110px; }
+.hero--compact .xmas-strand--b { height: 130px; }
+
+/* Inicio: la instalación va en el espacio oscuro entre el título y la foto */
+@media (min-width: 1280px) {
+  .hero:not(.hero--compact) .xmas-ornaments { right: auto; left: 50%; }
+}
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .hero:not(.hero--compact) .xmas-ornaments { display: none; }
+}
+
+/* Móvil: dos piezas, más pequeñas, pegadas al borde */
 @media (max-width: 767px) {
-  .xmas-ornaments { right: 0.5rem; gap: 0.6rem; transform: scale(0.72); transform-origin: top right; }
-  .xmas-ornament--1::before { height: 30px; }
-  .xmas-ornament--3::before { height: 52px; }
+  .xmas-ornaments { right: 0.75rem; gap: 0.5rem; }
+  .xmas-strand,
+  .xmas-ornament--3 { display: none; }
+  .xmas-ornament--1::before,
+  .hero--compact .xmas-ornament--1::before { height: 64px; }
+  .xmas-ornament--2::before { height: 104px; }
+  .xmas-ornament--1 svg { width: 40px; height: 47px; }
+  .xmas-ornament--2 svg { width: 28px; height: 28px; }
 }
 
-/* Heroes compactos de las páginas internas: cuerdas más cortas */
-.hero--compact .xmas-ornament--1::before { height: 36px; }
-.hero--compact .xmas-ornament--3::before { height: 58px; }
-
-/* Saludo encima del título */
+/* Saludo del día, en su propia línea */
 .xmas-greeting {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  gap: 0.45rem;
-  margin-bottom: 0.9rem;
-  padding: 0.35rem 0.85rem;
-  border: 1px solid rgba(245, 200, 0, 0.45);
-  border-radius: 999px;
-  background: rgba(17, 17, 17, 0.55);
-  color: var(--color-gold, #F5C800);
+  gap: 0.5rem;
+  width: max-content;
+  max-width: 100%;
+  margin: 0 0 0.75rem;
+  color: #FFF4CC;
   font-family: var(--font-heading, 'Montserrat', sans-serif);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  line-height: 1.2;
   text-transform: uppercase;
 }
 
-.xmas-greeting__star svg {
-  display: block;
-  animation: xmas-twinkle 2.4s ease-in-out infinite;
+.xmas-greeting svg {
+  flex-shrink: 0;
+  color: var(--color-gold, #F5C800);
 }
 
-/* ---- 4. Pie de página ---- */
+@media (max-width: 479px) {
+  .xmas-greeting { font-size: 0.62rem; letter-spacing: 0.16em; margin-bottom: 0.6rem; }
+}
+
+/* ================================================
+   4. RESTO DEL SITIO
+================================================ */
+
+/* Brillo de lámina dorada en la barra de promoción (el texto no cambia) */
+.xmas-foil {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.xmas-foil::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 35%;
+  background: linear-gradient(105deg, transparent 0%, rgba(255, 255, 255, 0.55) 50%, transparent 100%);
+  transform: translateX(-120%);
+  animation: xmas-foil 9s ease-in-out infinite;
+}
+
+@keyframes xmas-foil {
+  0%        { transform: translateX(-120%); }
+  35%, 100% { transform: translateX(400%); }
+}
+
+/* Títulos de sección: hilo dorado con un destello al centro */
+html.navidad .section-title { padding-bottom: 1rem; }
+
+html.navidad .section-title::after {
+  width: 96px;
+  height: 1px;
+  bottom: 5px;
+  border-radius: 0;
+  background: linear-gradient(90deg, transparent, #F5C800 30%, #F5C800 70%, transparent);
+}
+
+html.navidad .section-title::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 11px;
+  height: 11px;
+  transform: translateX(-50%);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z' fill='%23F5C800'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+html.navidad .section-title--left::before { left: 42px; transform: none; }
+
+/* Idea de regalo en la tarjeta de aros */
+.xmas-gift {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 44px;
+  margin-top: 1rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid rgba(245, 200, 0, 0.25);
+  color: var(--color-gold, #F5C800);
+  font-size: 0.82rem;
+  line-height: 1.4;
+  text-decoration: none;
+}
+
+.xmas-gift strong { color: #FFF4CC; font-weight: 600; }
+.xmas-gift span:last-child { margin-left: auto; transition: transform 0.25s ease; }
+.xmas-gift:hover span:last-child { transform: translateX(4px); }
+
+/* Aviso de fechas festivas en Sucursales */
+.xmas-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  max-width: 760px;
+  margin: 2rem auto 0;
+  padding: 0.9rem 1.15rem;
+  border: 1px solid rgba(245, 200, 0, 0.35);
+  border-radius: 12px;
+  background: rgba(245, 200, 0, 0.06);
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.xmas-note svg { flex-shrink: 0; margin-top: 0.15rem; color: var(--color-gold, #F5C800); }
+.xmas-note strong { color: var(--color-gold, #F5C800); }
+
+/* Pie de página */
 .xmas-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.6rem;
   color: var(--color-gold, #F5C800) !important;
   font-family: var(--font-heading, 'Montserrat', sans-serif);
   font-weight: 600;
-  letter-spacing: 0.03em;
-  margin-bottom: 0.5rem;
+  letter-spacing: 0.02em;
 }
 
-/* ---- Movimiento reducido: todo quieto ---- */
+html.navidad .footer__bottom span[style*="e74c3c"] { color: var(--color-gold, #F5C800) !important; }
+
+.xmas-pausa {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-bottom: 0.5rem;
+  padding: 0 0.9rem;
+  border: 1px solid rgba(245, 200, 0, 0.3);
+  border-radius: 999px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.6);
+  font: inherit;
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+.xmas-pausa:hover,
+.xmas-pausa:focus-visible { color: var(--color-gold, #F5C800); border-color: var(--color-gold, #F5C800); }
+
+/* ================================================
+   PAUSA Y MOVIMIENTO REDUCIDO
+================================================ */
+html.navidad-quieto .xmas-halos,
+html.navidad-quieto .xmas-sparkle,
+html.navidad-quieto .xmas-bokeh,
+html.navidad-quieto .xmas-ornament,
+html.navidad-quieto .xmas-foil::before { animation-play-state: paused; }
+
 @media (prefers-reduced-motion: reduce) {
-  .xmas-bulb,
+  .xmas-halos,
+  .xmas-sparkle,
+  .xmas-bokeh,
   .xmas-ornament,
-  .xmas-greeting__star svg { animation: none; }
+  .xmas-foil::before { animation: none; }
+  .xmas-garland--nav { transition: none; }
 }
