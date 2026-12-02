@@ -237,6 +237,15 @@ y exámenes visuales profesionales. 9 sucursales en Panamá.
 - Mapa embebido
 - Redes sociales
 
+### 7. `corporativo.html` — Programa Empresarial de Salud Visual (B2B)
+**Estado (2026-12-02):** rediseñada por completo. Página independiente (sin menú ni enlaces al resto del sitio, a propósito), pensada para RR. HH. de empresas, con trato de **usted**.
+
+- **Fuente de verdad:** el PDF oficial "Visual Point — Programa Empresarial". Todo el contenido sale de ahí; no inventar cifras, clientes, testimonios ni beneficios. Los datos de "El reto" citan su fuente en la página (Scientific Reports 2023; OMS 2026).
+- **Contacto:** WhatsApp propio del programa **+507 6030-7492** (Dra. Adriana Acosta, Optómetra), también en el botón flotante de esta página. El número de llamadas del PDF (+507 6069-0894) se omitió por la política de "sin llamadas".
+- **Diseño:** lenguaje editorial propio: Bodoni Moda (títulos, con cifras en `opsz` 14 para que se lean bien), IBM Plex Mono (etiquetas) y Open Sans (texto); fondos tinta `#0f0e0d`, marfil `#f4f0e8` y dorado de marca. Fuentes auto-hospedadas en `fonts/`. Archivos propios: `css/corporativo.css` y `js/corporativo.js` (todo con prefijo `cx-`). Fotos en `images/corporativo/cx-*.webp` (<80KB).
+- **Secciones:** hero con dial de foróptero → El reto (cifras con contador) → El programa (línea de tiempo) → Beneficios (bento) → Pausa 20·20·20 (con pausa guiada de 20 s) → Clientes (marquesina con botón Pausar) → Quiénes somos / Experiencia → +500 aros (lupa interactiva) → Variedad de aros → Asesor de rostro (6 formas que se transforman) → Acompañamiento (chat con mensajes reales de pacientes) → 9 sucursales → Agendar (formulario que arma el mensaje de WhatsApp) → Cierre.
+- **Pruebas que deben seguir pasando:** sin desborde horizontal en 375/768/1280/1440; sin errores de consola; el alto de las secciones no cambia mientras corren los contadores (si cambia, el salto por ancla queda corrido); `prefers-reduced-motion` muestra todo quieto y con los valores finales.
+
 ---
 
 ## 📍 DATOS COMPLETOS DE LAS 9 SUCURSALES
@@ -347,7 +356,7 @@ const sucursales = [
 - **Paleta:** solo negro, dorado y blanco cálido (sin rojo/verde). No toca el texto de la promoción.
 - **Decoración:** guirnalda de luces bajo el menú (solo arriba; al bajar, el borde del menú se vuelve una línea de micro-luces), destellos dorados de 4 puntas solo en secciones oscuras y lejos del texto (nada de "nieve": parecía polvo/moscas volantes, mala señal para una óptica), instalación colgante de esferas de vidrio dorado + estrella + cortina de micro-luces en cada hero, brillo en la barra de promoción, destello en los títulos de sección, guirnalda en el CTA final.
 - **Anti-choques:** las piezas colgantes que tocarían texto (medido sobre las letras reales, nodo por nodo) se ocultan solas; probado en 6 páginas × 13 tamaños (320–1920 px) con 0 choques.
-- **Textos según la fecha** (`saludoDelDia()`): 1–7 dic "Regálale a mamá unos lentes de sol" (Día de las Madres en Panamá es el 8), 8 dic "¡Feliz Día de las Madres!", 9–23 "Estrena lentes estas fiestas", 24 "¡Feliz Nochebuena!", 25 "¡Feliz Navidad!", 26–30 "Recibe el AÑO con lentes nuevos", 31 "¡Feliz Año Nuevo!", 1–5 ene "¡Feliz AÑO!", 6 ene "¡Feliz Día de Reyes!". Corporativo tiene su propio saludo. El saludo solo es enlace (WhatsApp) cuando invita a algo.
+- **Textos según la fecha** (`saludoDelDia()`): 1–7 dic "Regálale a mamá unos lentes de sol" (Día de las Madres en Panamá es el 8), 8 dic "¡Feliz Día de las Madres!", 9–23 "Estrena lentes estas fiestas", 24 "¡Feliz Nochebuena!", 25 "¡Feliz Navidad!", 26–30 "Recibe el AÑO con lentes nuevos", 31 "¡Feliz Año Nuevo!", 1–5 ene "¡Feliz AÑO!", 6 ene "¡Feliz Día de Reyes!". Corporativo tiene su propio saludo, de usted ("Cierre el año / Empiece el AÑO cuidando la visión de su equipo", al WhatsApp del programa) y su propio mensaje en el pie; en celular su hero lleva solo la guirnalda (las esferas taparían el dial). El saludo solo es enlace (WhatsApp) cuando invita a algo.
 - **WhatsApp:** solo los enlaces genéricos (sin mensaje o "…sobre sus servicios", fuera del CTA de citas) llevan "Hola, ¡felices fiestas! Quisiera hacer una consulta.". Promo, sucursales, citas y Corporativo conservan sus mensajes.
 - **Extras:** idea de regalo (lentes de sol) en la tarjeta "Aros y Lentes para Ti"; aviso "Fechas festivas" en Sucursales del 15 dic al 1 ene; mensaje en el pie ("Gracias por confiarnos tu visión en AÑO…"); corazón del pie en dorado.
 - **Accesibilidad y rendimiento:** botón "Pausar animaciones navideñas" (pie + copia al inicio que aparece con el teclado, `aria-pressed`, recordado en localStorage), `prefers-reduced-motion` lo deja todo quieto, animaciones pausadas fuera de pantalla, decoración solo después de cargar el CSS.
@@ -499,6 +508,7 @@ Facebook:                     VisualPointGroup
 | David, Chiriquí | +507 6073-5877 |
 | Costa del Este | PENDIENTE (por ahora usa el central) |
 | Central (contacto general, index, footer, flotante) | +507 6096-4657 |
+| Programa Empresarial (`corporativo.html`, incluido su flotante) | +507 6030-7492 |
 
 ---
 

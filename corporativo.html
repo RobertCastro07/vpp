@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Programa Corporativo Visual Point: convenios de descuento para tu equipo, ferias de salud visual in-situ y atención en 9 sucursales. Solicita tu cotización.">
-  <meta name="keywords" content="convenio corporativo óptica panamá, ferias de salud visual empresarial, descuentos empleados lentes, examen visual empresas panamá, visual point panamá corporativo">
+  <meta name="description" content="Llevamos la óptica a su empresa: examen visual de cortesía, 20% en aros de marca, +150 aros y pago en quincenas para cada colaborador. Agende su jornada.">
+  <meta name="keywords" content="programa empresarial salud visual panamá, jornada de salud visual empresas, examen visual empresas panamá, beneficios lentes colaboradores, óptica corporativa panamá, visual point panamá">
   <meta name="robots" content="index, follow">
   <meta name="author" content="Ópticas Visual Point Panamá">
 
@@ -12,12 +12,12 @@
   <link rel="icon" type="image/svg+xml" href="images/icons/favicon.svg">
   <link rel="alternate icon" href="images/icons/favicon.ico">
   <link rel="apple-touch-icon" href="images/icons/apple-touch-icon.png">
-  <meta name="theme-color" content="#111111">
+  <meta name="theme-color" content="#0f0e0d">
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Programa Corporativo | Ópticas Visual Point Panamá">
-  <meta property="og:description" content="Convenios de descuento para tu equipo, ferias de salud visual empresarial en tus instalaciones y atención en 9 sucursales en Panamá.">
+  <meta property="og:title" content="Programa Empresarial de Salud Visual | Ópticas Visual Point Panamá">
+  <meta property="og:description" content="Equipos enfocados: diagnóstico, corrección y prevención para cada colaborador, en sus instalaciones. Examen de cortesía, +150 aros y pago en quincenas.">
   <meta property="og:image" content="https://visualpointopticas.com/images/og/og-image.webp?v=2">
   <meta property="og:url" content="https://visualpointopticas.com/corporativo">
   <meta property="og:locale" content="es_PA">
@@ -25,8 +25,8 @@
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Programa Corporativo | Ópticas Visual Point Panamá">
-  <meta name="twitter:description" content="Convenios de descuento, ferias de salud visual empresarial in-situ y atención en 9 sucursales en Panamá.">
+  <meta name="twitter:title" content="Programa Empresarial de Salud Visual | Ópticas Visual Point Panamá">
+  <meta name="twitter:description" content="Llevamos la óptica a su empresa: examen de cortesía, 20% en aros de marca y pago en quincenas para cada colaborador.">
   <meta name="twitter:image" content="https://visualpointopticas.com/images/og/og-image.webp?v=2">
 
   <!-- Schema markup -->
@@ -34,30 +34,48 @@
   {
     "@context": "https://schema.org",
     "@type": "Service",
-    "serviceType": "Programa Corporativo de Salud Visual",
+    "name": "Programa Empresarial de Salud Visual",
+    "serviceType": "Jornadas de salud visual para empresas",
+    "description": "Optómetras idóneos evalúan la salud visual de su equipo en sus instalaciones, dan charlas de prevención y ofrecen lentes con beneficios exclusivos para cada colaborador: examen visual de cortesía, 20% de descuento en aros de marca, +150 aros para escoger, aro genérico de cortesía, pago en 4 a 5 quincenas y garantía de adaptación.",
+    "areaServed": { "@type": "Country", "name": "Panamá" },
     "provider": {
       "@type": "Optician",
       "name": "Ópticas Visual Point Panamá",
-      "telephone": "+50760964657",
-      "email": "visualpointpanama@gmail.com"
-    },
-    "areaServed": "PA",
-    "description": "Convenios corporativos con descuentos para empleados, ferias de salud visual empresarial en instalaciones de la empresa y cotización empresarial."
+      "url": "https://visualpointopticas.com",
+      "email": "visualpointpanama@gmail.com",
+      "numberOfLocations": 9,
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "sales",
+        "telephone": "+50760307492",
+        "availableLanguage": "es"
+      }
+    }
   }
   </script>
 
-  <!-- Preload de la imagen hero para LCP rápido -->
-  <link rel="preload" as="image" href="images/hero/corporativo-hero.webp" fetchpriority="high">
+  <!-- Activa las animaciones con JS desde el primer pintado (sin parpadeo) -->
+  <script>document.documentElement.classList.add('cx-js');</script>
 
-  <!-- Fuentes auto-hospedadas -->
-  <link rel="preload" as="font" type="font/woff2" href="fonts/montserrat-latin-variable.woff2" crossorigin>
+  <!-- Recursos críticos -->
+  <link rel="preload" as="image" href="images/corporativo/cx-hero.webp" fetchpriority="high">
+  <link rel="preload" as="font" type="font/woff2" href="fonts/bodonimoda-latin-variable.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="fonts/bodonimoda-italic-latin-variable.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="fonts/ibmplexmono-latin-400.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="fonts/opensans-latin-variable.woff2" crossorigin>
-  <!-- Estilos propios -->
-  <link rel="stylesheet" href="css/styles.css">
 
-  <title>Programa Corporativo | Ópticas Visual Point Panamá</title>
+  <!-- Estilos -->
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/corporativo.css">
+
+  <title>Programa Empresarial de Salud Visual | Ópticas Visual Point Panamá</title>
 </head>
-<body class="corp-standalone">
+<body class="corp-standalone cx">
+
+  <!-- Sprite: dial de eje 0–180° (como la escala de un foróptero) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs><symbol id="cx-dial" viewBox="-30 -30 660 660"><circle cx="300" cy="300" r="262" class="cx-dial__ring"/><path class="cx-dial__minor" d="M561.8 288.6L565.7 288.4M561.0 277.2L568.0 276.6M559.8 265.8L563.7 265.3M555.8 243.3L559.7 242.4M553.1 232.2L559.8 230.4M549.9 221.2L553.7 220.0M542.1 199.7L545.8 198.2M537.5 189.3L543.8 186.3M532.4 179.0L535.9 177.2M521.0 159.2L524.3 157.1M514.6 149.7L520.4 145.7M507.9 140.5L511.0 138.1M493.2 123.0L496.1 120.3M485.3 114.7L490.2 109.8M477.0 106.8L479.7 103.9M459.5 92.1L461.9 89.0M450.3 85.4L454.3 79.6M440.8 79.0L442.9 75.7M421.0 67.6L422.8 64.1M410.7 62.5L413.7 56.2M400.3 57.9L401.8 54.2M378.8 50.1L380.0 46.3M367.8 46.9L369.6 40.2M356.7 44.2L357.6 40.3M334.2 40.2L334.7 36.3M322.8 39.0L323.4 32.0M311.4 38.2L311.6 34.3M288.6 38.2L288.4 34.3M277.2 39.0L276.6 32.0M265.8 40.2L265.3 36.3M243.3 44.2L242.4 40.3M232.2 46.9L230.4 40.2M221.2 50.1L220.0 46.3M199.7 57.9L198.2 54.2M189.3 62.5L186.3 56.2M179.0 67.6L177.2 64.1M159.2 79.0L157.1 75.7M149.7 85.4L145.7 79.6M140.5 92.1L138.1 89.0M123.0 106.8L120.3 103.9M114.7 114.7L109.8 109.8M106.8 123.0L103.9 120.3M92.1 140.5L89.0 138.1M85.4 149.7L79.6 145.7M79.0 159.2L75.7 157.1M67.6 179.0L64.1 177.2M62.5 189.3L56.2 186.3M57.9 199.7L54.2 198.2M50.1 221.2L46.3 220.0M46.9 232.2L40.2 230.4M44.2 243.3L40.3 242.4M40.2 265.8L36.3 265.3M39.0 277.2L32.0 276.6M38.2 288.6L34.3 288.4M38.2 311.4L34.3 311.6M39.0 322.8L32.0 323.4M40.2 334.2L36.3 334.7M44.2 356.7L40.3 357.6M46.9 367.8L40.2 369.6M50.1 378.8L46.3 380.0M57.9 400.3L54.2 401.8M62.5 410.7L56.2 413.7M67.6 421.0L64.1 422.8M79.0 440.8L75.7 442.9M85.4 450.3L79.6 454.3M92.1 459.5L89.0 461.9M106.8 477.0L103.9 479.7M114.7 485.3L109.8 490.2M123.0 493.2L120.3 496.1M140.5 507.9L138.1 511.0M149.7 514.6L145.7 520.4M159.2 521.0L157.1 524.3M179.0 532.4L177.2 535.9M189.3 537.5L186.3 543.8M199.7 542.1L198.2 545.8M221.2 549.9L220.0 553.7M232.2 553.1L230.4 559.8M243.3 555.8L242.4 559.7M265.8 559.8L265.3 563.7M277.2 561.0L276.6 568.0M288.6 561.8L288.4 565.7M311.4 561.8L311.6 565.7M322.8 561.0L323.4 568.0M334.2 559.8L334.7 563.7M356.7 555.8L357.6 559.7M367.8 553.1L369.6 559.8M378.8 549.9L380.0 553.7M400.3 542.1L401.8 545.8M410.7 537.5L413.7 543.8M421.0 532.4L422.8 535.9M440.8 521.0L442.9 524.3M450.3 514.6L454.3 520.4M459.5 507.9L461.9 511.0M477.0 493.2L479.7 496.1M485.3 485.3L490.2 490.2M493.2 477.0L496.1 479.7M507.9 459.5L511.0 461.9M514.6 450.3L520.4 454.3M521.0 440.8L524.3 442.9M532.4 421.0L535.9 422.8M537.5 410.7L543.8 413.7M542.1 400.3L545.8 401.8M549.9 378.8L553.7 380.0M553.1 367.8L559.8 369.6M555.8 356.7L559.7 357.6M559.8 334.2L563.7 334.7M561.0 322.8L568.0 323.4M561.8 311.4L565.7 311.6"/><path class="cx-dial__mid" d="M558.0 254.5L568.9 252.6M546.2 210.4L556.5 206.6M500.7 131.6L509.1 124.5M468.4 99.3L475.5 90.9M389.6 53.8L393.4 43.5M345.5 42.0L347.4 31.1M254.5 42.0L252.6 31.1M210.4 53.8L206.6 43.5M131.6 99.3L124.5 90.9M99.3 131.6L90.9 124.5M53.8 210.4L43.5 206.6M42.0 254.5L31.1 252.6M42.0 345.5L31.1 347.4M53.8 389.6L43.5 393.4M99.3 468.4L90.9 475.5M131.6 500.7L124.5 509.1M210.4 546.2L206.6 556.5M254.5 558.0L252.6 568.9M345.5 558.0L347.4 568.9M389.6 546.2L393.4 556.5M468.4 500.7L475.5 509.1M500.7 468.4L509.1 475.5M546.2 389.6L556.5 393.4M558.0 345.5L568.9 347.4"/><path class="cx-dial__major" d="M562.0 300.0L580.0 300.0M526.9 169.0L542.5 160.0M431.0 73.1L440.0 57.5M300.0 38.0L300.0 20.0M169.0 73.1L160.0 57.5M73.1 169.0L57.5 160.0M38.0 300.0L20.0 300.0M73.1 431.0L57.5 440.0M169.0 526.9L160.0 542.5M300.0 562.0L300.0 580.0M431.0 526.9L440.0 542.5M526.9 431.0L542.5 440.0"/><g class="cx-dial__nums"><text x="600.0" y="300.0">0</text><text x="559.8" y="150.0">30</text><text x="450.0" y="40.2">60</text><text x="300.0" y="0.0">90</text><text x="150.0" y="40.2">120</text><text x="40.2" y="150.0">150</text><text x="0.0" y="300.0">180</text></g></symbol></defs>
+  </svg>
 
   <!-- ================================================
        PRELOADER
@@ -79,6 +97,9 @@
     </div>
   </div>
 
+  <!-- Barra de progreso de lectura -->
+  <div class="cx-progress" aria-hidden="true"><span></span></div>
+
   <!-- ================================================
        TOPBAR MÍNIMO — página independiente, sin navegación
        (esta página se envía directo a contactos empresariales;
@@ -87,392 +108,731 @@
   <header class="corp-topbar" role="banner">
     <div class="container corp-topbar__inner">
       <span class="corp-topbar__logo" aria-label="Visual Point Panamá">
-        <img src="images/logo/logo-lb-trp.svg"
-             alt="Logo Ópticas Visual Point Panamá"
-             width="150" height="52"
-             style="object-fit:contain;">
+        <img src="images/logo/logo-lb-trp.svg" alt="Logo Ópticas Visual Point Panamá" width="150" height="52" style="object-fit:contain;">
       </span>
-
       <div class="corp-topbar__contact">
-        <a href="https://wa.me/50760964657?text=Hola,%20quiero%20información%20sobre%20el%20Programa%20Corporativo%20de%20Visual%20Point"
-           target="_blank" rel="noopener noreferrer" class="btn btn--whatsapp btn--sm">
+        <a href="#agendar" class="cx-btn cx-btn--gold cx-btn--sm cx-hide-xs">Agendar jornada</a>
+        <a href="https://wa.me/50760307492?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20el%20Programa%20Empresarial%20de%20Salud%20Visual."
+           target="_blank" rel="noopener noreferrer" class="cx-btn cx-btn--wa cx-btn--sm">
           <i class="fab fa-whatsapp" aria-hidden="true"></i> WhatsApp
         </a>
       </div>
     </div>
   </header>
 
+  <!-- Índice de secciones (escritorio) -->
+  <nav class="cx-index" aria-label="Secciones de esta página">
+    <a href="#reto" data-cx-index><span>El reto</span></a>
+    <a href="#programa" data-cx-index><span>El programa</span></a>
+    <a href="#beneficios" data-cx-index><span>Beneficios</span></a>
+    <a href="#pausa" data-cx-index><span>Pausa visual</span></a>
+    <a href="#clientes" data-cx-index><span>Clientes</span></a>
+    <a href="#experiencia" data-cx-index><span>Experiencia</span></a>
+    <a href="#aros" data-cx-index><span>Aros</span></a>
+    <a href="#rostro" data-cx-index><span>Asesoría</span></a>
+    <a href="#agendar" data-cx-index><span>Agendar</span></a>
+  </nav>
+
   <main id="main-content">
 
     <!-- ================================================
-         HERO — foto real, formato compacto
+         01 · HERO — Equipos enfocados.
     ================================================ -->
-    <section class="hero hero--compact" aria-label="Programa Corporativo Visual Point">
-
-      <img class="hero__bg-img"
-           src="images/hero/corporativo-hero.webp"
-           alt="Equipo de profesionales de una empresa aliada — Programa Corporativo Visual Point Panamá"
-           loading="eager"
-           fetchpriority="high">
-
-      <div class="hero__overlay" aria-hidden="true"></div>
-
-      <div class="container">
-        <div class="hero__content">
-
-          <p class="hero__eyebrow" data-aos="fade-up">
-            Programa Corporativo
-          </p>
-
-          <h1 class="hero__title" data-aos="fade-up" data-aos-delay="100">
-            <span class="hero__title-line">Salud visual para tu equipo,</span>
-            <span class="hero__title-gold">sin salir de la oficina.</span>
+    <section class="hero cx-hero" id="inicio" aria-labelledby="cx-hero-title">
+      <div class="container cx-hero__grid">
+        <div class="hero__content cx-hero__copy">
+          <p class="cx-label cx-label--dot cx-in" style="--d:0">Programa empresarial de salud visual</p>
+          <h1 id="cx-hero-title" class="cx-display cx-hero__title">
+            <span class="cx-in" style="--d:1">Equipos</span>
+            <em class="cx-in" style="--d:2">enfocados<span class="cx-dot">.</span></em>
           </h1>
-
-          <p class="hero__subtitle" data-aos="fade-up" data-aos-delay="200">
-            Convenios de descuento, ferias de salud visual empresarial en tus instalaciones
-            y atención preferencial en nuestras 9 sucursales de Panamá.
+          <p class="cx-lead cx-in" style="--d:3">
+            Llevamos el cuidado visual a su empresa: diagnóstico, corrección y prevención para cada colaborador.
           </p>
-
-          <div class="hero__actions" data-aos="fade-up" data-aos-delay="300">
-            <a href="#cotizacion" class="btn btn--primary">
-              Solicitar cotización &nbsp;<i class="fas fa-arrow-right"></i>
-            </a>
-            <a href="#beneficios-titulo" class="btn btn--secondary">
-              <i class="fas fa-tags"></i>&nbsp; Ver beneficios
-            </a>
+          <div class="cx-actions cx-in" style="--d:4">
+            <a href="#agendar" class="cx-btn cx-btn--gold">Agendar una jornada <span class="cx-arrow" aria-hidden="true">→</span></a>
+            <a href="#beneficios" class="cx-btn cx-btn--ghost">Ver beneficios</a>
           </div>
+          <ul class="cx-pills cx-in" style="--d:5" aria-label="Incluye">
+            <li>Examen de cortesía</li>
+            <li>+150 aros</li>
+            <li>Pago en quincenas</li>
+          </ul>
+          <p class="cx-trust cx-in" style="--d:6">Ya lo llevamos a Grainger, Credicorp Bank, MSC y otras empresas de Panamá.</p>
+        </div>
 
-          <div class="hero__badges" data-aos="fade-up" data-aos-delay="400">
-            <span class="hero__badge"><i class="fas fa-circle-check"></i> Sin costo de afiliación</span>
-            <span class="hero__badge"><i class="fas fa-map-marker-alt"></i> 9 sucursales en Panamá</span>
+        <figure class="cx-dial cx-in" style="--d:2">
+          <img class="cx-dial__photo" src="images/corporativo/cx-hero.webp" width="880" height="880"
+               alt="Colaboradora con lentes trabajando concentrada frente a su laptop" fetchpriority="high">
+          <svg class="cx-dial__svg" viewBox="-30 -30 660 660" aria-hidden="true" focusable="false">
+            <g class="cx-dial__rot"><use href="#cx-dial" x="-30" y="-30" width="660" height="660"/></g>
+            <path class="cx-dial__arc" d="M55.8 159.0A282 282 0 0 1 544.2 159.0" pathLength="100"/>
+          </svg>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ================================================
+         02 · EL RETO
+    ================================================ -->
+    <section class="cx-sec cx-sec--ivory cx-reto" id="reto" aria-labelledby="reto-t">
+      <div class="container">
+        <div class="cx-reto__head">
+          <div>
+            <p class="cx-label" data-cx>El reto</p>
+            <h2 id="reto-t" class="cx-display cx-h2" data-cx>
+              La vista es la herramienta de trabajo que <em class="cx-mark">casi nadie revisa.</em>
+            </h2>
+            <p class="cx-sub" data-cx>Si su equipo trabaja frente a pantallas, este reto también es de su empresa.</p>
           </div>
+          <div class="cx-snellen" aria-hidden="true">
+            <svg class="cx-e" viewBox="0 0 5 5"><path d="M0 0h5v1H1v1h4v1H1v1h4v1H0z"/></svg>
+            <svg class="cx-e" viewBox="0 0 5 5"><path d="M0 0h5v1H1v1h4v1H1v1h4v1H0z"/></svg>
+            <svg class="cx-e" viewBox="0 0 5 5"><path d="M0 0h5v1H1v1h4v1H1v1h4v1H0z"/></svg>
+            <svg class="cx-e" viewBox="0 0 5 5"><path d="M0 0h5v1H1v1h4v1H1v1h4v1H0z"/></svg>
+          </div>
+        </div>
 
+        <div class="cx-stats">
+          <article class="cx-stat" data-cx>
+            <p class="cx-stat__num"><span data-cx-count="66">66</span><sup>%</sup></p>
+            <p class="cx-stat__txt">de las personas que usan computadoras presenta síntomas de fatiga visual digital: cansancio, visión borrosa, ojo seco.</p>
+            <p class="cx-source">Metaanálisis · Scientific Reports, 2023</p>
+          </article>
+          <article class="cx-stat" data-cx style="--d:1">
+            <p class="cx-stat__num"><small>casi</small> 1 <small>de cada</small> 2</p>
+            <p class="cx-stat__txt">casos de deficiencia visual en el mundo pudo haberse prevenido o sigue sin atenderse.</p>
+            <p class="cx-source">Organización Mundial de la Salud, 2026</p>
+          </article>
+          <article class="cx-stat" data-cx style="--d:2">
+            <p class="cx-stat__num"><small>US$</small><span data-cx-count="411">411</span><small>mil millones</small></p>
+            <p class="cx-stat__txt">se pierden cada año en productividad en el mundo por deficiencias visuales.</p>
+            <p class="cx-source">Organización Mundial de la Salud, 2026</p>
+          </article>
         </div>
       </div>
     </section>
 
     <!-- ================================================
-         BENEFICIOS DEL CONVENIO
+         03 · EL PROGRAMA
     ================================================ -->
-    <section class="section section--dark" aria-labelledby="beneficios-titulo">
+    <section class="cx-sec cx-sec--ink cx-programa" id="programa" aria-labelledby="programa-t">
       <div class="container">
+        <div class="cx-programa__top">
+          <div class="cx-programa__copy">
+            <p class="cx-label" data-cx>El programa</p>
+            <h2 id="programa-t" class="cx-display cx-h2" data-cx>Llevamos la óptica <em class="cx-gold">a su empresa.</em></h2>
+            <p class="cx-sub" data-cx>
+              Con optómetras idóneos evaluamos la salud visual de su equipo, damos charlas de prevención
+              y ofrecemos lentes con beneficios exclusivos para cada colaborador.
+            </p>
+          </div>
+          <div class="cx-arch cx-arch--programa" data-cx>
+            <img src="images/corporativo/cx-programa.webp" width="760" height="950" loading="lazy"
+                 alt="Optómetra examinando la vista de una paciente con un foróptero">
+          </div>
+        </div>
 
-        <div class="section-header">
-          <h2 id="beneficios-titulo" class="section-title" style="color:#fff;" data-aos="fade-up">
-            Beneficios del Convenio
-          </h2>
-          <p style="color:rgba(255,255,255,0.55);" data-aos="fade-up" data-aos-delay="100">
-            Un programa pensado para que tu empresa cuide la visión de su gente,
-            con condiciones especiales y cero complicaciones administrativas.
+        <ol class="cx-steps" data-cx-steps>
+          <li class="cx-step">
+            <span class="cx-step__dot" aria-hidden="true"></span>
+            <span class="cx-step__num">01</span>
+            <h3>Plan a la medida</h3>
+            <p>Diseñamos la jornada según las necesidades de su equipo.</p>
+          </li>
+          <li class="cx-step">
+            <span class="cx-step__dot" aria-hidden="true"></span>
+            <span class="cx-step__num">02</span>
+            <h3>En sus instalaciones</h3>
+            <p>Su equipo se evalúa sin salir del trabajo.</p>
+          </li>
+          <li class="cx-step">
+            <span class="cx-step__dot" aria-hidden="true"></span>
+            <span class="cx-step__num">03</span>
+            <h3>Exámenes y charlas</h3>
+            <p>Exámenes visuales y charlas de buenas prácticas en salud visual.</p>
+          </li>
+          <li class="cx-step">
+            <span class="cx-step__dot" aria-hidden="true"></span>
+            <span class="cx-step__num">04</span>
+            <h3>Corrección y seguimiento</h3>
+            <p>Lentes a la medida, beneficios exclusivos y garantía de adaptación.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ================================================
+         04 · BENEFICIOS PARA CADA COLABORADOR
+    ================================================ -->
+    <section class="cx-sec cx-sec--gold cx-beneficios" id="beneficios" aria-labelledby="beneficios-t">
+      <div class="container">
+        <div class="cx-split-head">
+          <div>
+            <p class="cx-label" data-cx>Beneficios</p>
+            <h2 id="beneficios-t" class="cx-display cx-h2" data-cx>Beneficios para <em>cada colaborador.</em></h2>
+          </div>
+          <p class="cx-sub" data-cx>Lo que recibe cada colaborador durante la jornada de salud visual en su empresa.</p>
+        </div>
+
+        <div class="cx-bento">
+          <article class="cx-tile cx-tile--ink cx-tile--a" data-cx>
+            <span class="cx-tile__n">01</span>
+            <p class="cx-tile__big"><span data-cx-count="20">20</span><sup>%</sup></p>
+            <p class="cx-tile__txt">de descuento en aros de marca al confeccionar sus lentes con nosotros.</p>
+          </article>
+          <article class="cx-tile cx-tile--b" data-cx style="--d:1">
+            <span class="cx-tile__n">02</span>
+            <p class="cx-tile__big"><span class="cx-plus">+</span><span data-cx-count="150">150</span></p>
+            <p class="cx-tile__txt">aros para escoger durante la jornada.</p>
+          </article>
+          <article class="cx-tile cx-tile--c" data-cx style="--d:2">
+            <span class="cx-tile__n">03</span>
+            <svg class="cx-tile__ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M2 16s5.5-9 14-9 14 9 14 9-5.5 9-14 9S2 16 2 16z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="16" cy="16" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+            <p class="cx-tile__title">Examen visual <em>de cortesía</em></p>
+          </article>
+          <article class="cx-tile cx-tile--d" data-cx>
+            <span class="cx-tile__n">04</span>
+            <p class="cx-tile__title">Aro genérico <em>de cortesía</em></p>
+            <p class="cx-tile__txt">al confeccionar cualquier lente oftálmico.</p>
+          </article>
+          <article class="cx-tile cx-tile--e" data-cx style="--d:1">
+            <span class="cx-tile__n">05</span>
+            <div class="cx-tile__row">
+              <p class="cx-tile__big cx-tile__big--range">4 <em>a</em> 5</p>
+              <div>
+                <p class="cx-tile__title"><em>quincenas</em></p>
+                <p class="cx-tile__txt">Facilidades de pago para colaboradores: financiamiento por descuento directo, según el monto total.</p>
+              </div>
+            </div>
+          </article>
+          <article class="cx-tile cx-tile--ink cx-tile--f" data-cx style="--d:2">
+            <span class="cx-tile__n">06</span>
+            <svg class="cx-tile__ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3l11 4v8c0 7-4.8 11.6-11 14C9.8 26.6 5 22 5 15V7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M11 16l3.5 3.5L21.5 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <p class="cx-tile__title">Garantía <em>de adaptación</em></p>
+            <p class="cx-tile__txt">a sus lentes, para cada colaborador.</p>
+          </article>
+        </div>
+
+        <div class="cx-center" data-cx>
+          <a href="#agendar" class="cx-btn cx-btn--ink">Quiero estos beneficios para mi equipo <span class="cx-arrow" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================
+         05 · ERGONOMÍA VISUAL — REGLA 20-20-20 (interactiva)
+    ================================================ -->
+    <section class="cx-sec cx-sec--ivory cx-pausa" id="pausa" aria-labelledby="pausa-t">
+      <div class="container">
+        <div class="cx-split-head">
+          <div>
+            <p class="cx-label" data-cx>Ergonomía visual</p>
+            <h2 id="pausa-t" class="cx-display cx-h2" data-cx>Una pausa que sus ojos <em class="cx-mark">agradecen.</em></h2>
+          </div>
+          <p class="cx-sub" data-cx>
+            La regla 20·20·20, recomendada por la American Optometric Association, es parte de las charlas
+            de buenas prácticas que llevamos a su empresa.
           </p>
         </div>
 
-        <div class="grid-3" style="margin-top:2.5rem;gap:1.75rem;">
-
-          <div class="svc-card" data-aos="fade-up" data-aos-delay="100" style="align-items:flex-start;">
-            <div class="svc-card__icon-wrap" aria-hidden="true">
-              <i class="fas fa-tags"></i>
+        <div class="cx-2020">
+          <article class="cx-20" data-cx>
+            <div class="cx-20__top">
+              <span class="cx-20__num">20</span>
+              <svg class="cx-20__ico cx-ico-clock" viewBox="0 0 64 64" aria-hidden="true">
+                <circle cx="32" cy="32" r="26" class="cx-ico-track"/>
+                <circle cx="32" cy="32" r="26" class="cx-ico-sweep" pathLength="100"/>
+                <path d="M32 32L46 40" class="cx-ico-hand"/>
+                <circle cx="32" cy="32" r="2.5" class="cx-ico-pin"/>
+              </svg>
             </div>
-            <h3>Descuentos para tu Equipo</h3>
-            <p>
-              Precios preferenciales en exámenes visuales, cristales y aros oftálmicos
-              para todos los colaboradores afiliados al convenio, y extensivo a su núcleo familiar.
-            </p>
-          </div>
-
-          <div class="svc-card" data-aos="fade-up" data-aos-delay="175" style="align-items:flex-start;">
-            <div class="svc-card__icon-wrap" aria-hidden="true">
-              <i class="fas fa-truck-medical"></i>
+            <p class="cx-label">Minutos</p>
+            <p class="cx-20__cap">Cada 20 minutos frente a la pantalla…</p>
+          </article>
+          <article class="cx-20" data-cx style="--d:1">
+            <div class="cx-20__top">
+              <span class="cx-20__num">20</span>
+              <svg class="cx-20__ico cx-ico-eye" viewBox="0 0 96 40" aria-hidden="true">
+                <path d="M2 20s7-11 18-11 18 11 18 11-7 11-18 11S2 20 2 20z" class="cx-ico-line"/>
+                <circle cx="20" cy="20" r="5" class="cx-ico-pin"/>
+                <path d="M42 20H86" class="cx-ico-dash"/>
+                <circle cx="90" cy="20" r="4" class="cx-ico-target"/>
+                <text x="64" y="10" class="cx-ico-txt">6 m</text>
+              </svg>
             </div>
-            <h3>Ferias de Salud Visual</h3>
-            <p>
-              Llevamos optometristas y equipo de diagnóstico a las instalaciones de tu empresa
-              para hacer jornadas de exámenes visuales masivos, sin que tu equipo pierda el día.
-            </p>
-          </div>
-
-          <div class="svc-card" data-aos="fade-up" data-aos-delay="250" style="align-items:flex-start;">
-            <div class="svc-card__icon-wrap" aria-hidden="true">
-              <i class="fas fa-map-marker-alt"></i>
+            <p class="cx-label">Pies · 6 metros</p>
+            <p class="cx-20__cap">…mire un punto a unos 6 metros de distancia…</p>
+          </article>
+          <article class="cx-20" data-cx style="--d:2">
+            <div class="cx-20__top">
+              <span class="cx-20__num">20</span>
+              <svg class="cx-20__ico cx-ico-sun" viewBox="0 0 64 64" aria-hidden="true">
+                <g class="cx-ico-rays">
+                  <path d="M32 3v8M32 53v8M3 32h8M53 32h8M11.5 11.5l5.7 5.7M46.8 46.8l5.7 5.7M11.5 52.5l5.7-5.7M46.8 17.2l5.7-5.7"/>
+                </g>
+                <text x="32" y="38" class="cx-ico-txt cx-ico-txt--big">20</text>
+              </svg>
             </div>
-            <h3>9 Sucursales Disponibles</h3>
-            <p>
-              Tus colaboradores pueden atenderse con su beneficio corporativo en cualquiera
-              de nuestras 9 sucursales en Panamá, con solo presentar su código de convenio.
-            </p>
-          </div>
+            <p class="cx-label">Segundos</p>
+            <p class="cx-20__cap">…durante al menos 20 segundos.</p>
+          </article>
+        </div>
 
-          <div class="svc-card" data-aos="fade-up" data-aos-delay="100" style="align-items:flex-start;">
-            <div class="svc-card__icon-wrap" aria-hidden="true">
-              <i class="fas fa-file-invoice-dollar"></i>
+        <!-- Pruébelo: pausa guiada de 20 segundos -->
+        <div class="cx-try" data-cx>
+          <div class="cx-try__dial" aria-hidden="true">
+            <svg class="cx-try__ring" viewBox="0 0 120 120" focusable="false">
+              <circle cx="60" cy="60" r="52" class="cx-try__track"/>
+              <circle cx="60" cy="60" r="52" class="cx-try__bar" pathLength="100"/>
+            </svg>
+            <p class="cx-try__count"><span data-cx-try-count>20</span><small>seg</small></p>
+          </div>
+          <div class="cx-try__body">
+            <p class="cx-label">Pruébelo ahora</p>
+            <p class="cx-try__msg" aria-live="polite" data-cx-try-msg>¿Lleva rato frente a la pantalla? Hagamos la pausa juntos.</p>
+            <div class="cx-try__actions">
+              <button type="button" class="cx-btn cx-btn--gold" data-cx-try-start>Empezar la pausa de 20 segundos</button>
+              <button type="button" class="cx-btn cx-btn--ghost" data-cx-try-stop hidden>Detener</button>
+              <a href="#agendar" class="cx-btn cx-btn--gold" data-cx-try-cta hidden>Llevar esta charla a mi empresa <span class="cx-arrow" aria-hidden="true">→</span></a>
             </div>
-            <h3>Facturación Simplificada</h3>
-            <p>
-              Coordinamos directamente con RRHH la facturación y el proceso de afiliación,
-              sin trámites adicionales para tus colaboradores.
-            </p>
           </div>
+        </div>
 
-          <div class="svc-card" data-aos="fade-up" data-aos-delay="175" style="align-items:flex-start;">
-            <div class="svc-card__icon-wrap" aria-hidden="true">
-              <i class="fas fa-id-badge"></i>
-            </div>
-            <h3>Sin Costo de Afiliación</h3>
-            <p>
-              Afiliar a tu empresa al programa corporativo no tiene costo ni compromiso mínimo
-              de colaboradores para comenzar.
-            </p>
-          </div>
-
-          <div class="svc-card" data-aos="fade-up" data-aos-delay="250" style="align-items:flex-start;">
-            <div class="svc-card__icon-wrap" aria-hidden="true">
-              <i class="fas fa-headset"></i>
-            </div>
-            <h3>Asesor Dedicado</h3>
-            <p>
-              Un asesor de Visual Point acompaña a tu empresa desde la afiliación hasta el
-              seguimiento de cada feria o jornada de salud visual.
-            </p>
-          </div>
-
+        <div class="cx-includes" data-cx>
+          <p class="cx-label">El programa incluye</p>
+          <ul>
+            <li>Diagnóstico en salud visual integral</li>
+            <li>Alternativas de corrección visual</li>
+            <li>Buenas prácticas de ergonomía visual</li>
+          </ul>
         </div>
       </div>
     </section>
 
-    <!-- Divisor ornamental -->
-    <div class="sec-ornament sec-ornament--to-dark" aria-hidden="true">
-      <span class="sec-ornament__line"></span>
-      <svg class="sec-ornament__icon" viewBox="-4 0 68 22" overflow="visible" xmlns="http://www.w3.org/2000/svg">
-        <path d="M-4 10 L0 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-        <rect x="1" y="2" width="24" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/>
-        <path d="M25 10.5 Q32 6 39 10.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-        <rect x="39" y="2" width="24" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/>
-        <path d="M63 9 L68 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-      </svg>
-      <span class="sec-ornament__line"></span>
-    </div>
+    <!-- ================================================
+         06 · CLIENTES
+    ================================================ -->
+    <section class="cx-sec cx-sec--ink cx-clientes" id="clientes" aria-labelledby="clientes-t">
+      <div class="container cx-split-head">
+        <div>
+          <p class="cx-label" data-cx>Clientes</p>
+          <h2 id="clientes-t" class="cx-display cx-h2" data-cx>Ya confían <em class="cx-gold">en nosotros.</em></h2>
+        </div>
+        <p class="cx-sub" data-cx>Algunas de las empresas a las que hemos llevado nuestro programa de salud visual.</p>
+      </div>
+
+      <div class="cx-marquee" data-cx>
+        <div class="cx-marquee__track">
+          <ul class="cx-marquee__list">
+            <li>Grainger</li><li><em>Credicorp Bank</em></li><li>MSC</li><li><em>Dash</em></li>
+          </ul>
+          <ul class="cx-marquee__list" aria-hidden="true">
+            <li>Grainger</li><li><em>Credicorp Bank</em></li><li>MSC</li><li><em>Dash</em></li>
+          </ul>
+        </div>
+      </div>
+      <div class="cx-marquee cx-marquee--rev" data-cx>
+        <div class="cx-marquee__track">
+          <ul class="cx-marquee__list">
+            <li><em>Terminal Internacional de Manzanillo</em></li><li>Empresas Carbone</li><li><em>iQor</em></li>
+          </ul>
+          <ul class="cx-marquee__list" aria-hidden="true">
+            <li><em>Terminal Internacional de Manzanillo</em></li><li>Empresas Carbone</li><li><em>iQor</em></li>
+          </ul>
+        </div>
+      </div>
+      <div class="container cx-clientes__foot">
+        <p class="cx-label">Entre otras empresas de Panamá</p>
+        <button type="button" class="cx-pause" data-cx-marquee-toggle aria-pressed="false">
+          <span class="cx-pause__ico" aria-hidden="true"></span><span data-cx-marquee-label>Pausar</span>
+        </button>
+      </div>
+    </section>
 
     <!-- ================================================
-         FERIAS DE SALUD VISUAL EMPRESARIAL — split editorial
+         07 · LA EXPERIENCIA VISUAL POINT
     ================================================ -->
-    <section class="ferias-section" aria-labelledby="ferias-titulo">
+    <section class="cx-sec cx-sec--ivory cx-experiencia" id="experiencia" aria-labelledby="experiencia-t">
       <div class="container">
-
-        <div class="ferias-grid">
-
-          <div class="ferias-media" data-aos="fade-right">
-            <img src="images/corporativo/ferias-optica.webp"
-                 alt="Optometrista de Visual Point realizando un examen visual a un empleado en su oficina"
-                 loading="lazy" width="1000" height="850">
-            <div class="ferias-media__frame" aria-hidden="true"></div>
-            <div class="ferias-media__badge">
-              <i class="fas fa-user-doctor" aria-hidden="true"></i>
-              Optometristas certificados en sitio
-            </div>
+        <div class="cx-split-head">
+          <div>
+            <p class="cx-label" data-cx>Quiénes somos</p>
+            <h2 id="experiencia-t" class="cx-display cx-h2" data-cx>Tecnología, vanguardia y calidad <em class="cx-mark">en cada atención.</em></h2>
           </div>
+          <p class="cx-sub" data-cx>
+            En Ópticas Visual Point Panamá contamos con optómetras idóneos y asesores ópticos certificados,
+            preparados para atender lo que cada caso requiere. Nuestros equipos de última generación permiten
+            un diagnóstico fiable y completo.
+          </p>
+        </div>
 
-          <div data-aos="fade-left" data-aos-delay="100">
-            <p style="font-family:var(--font-heading);font-size:0.75rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--color-gold);margin-bottom:0.75rem;">
-              Llevamos la óptica a tu empresa
-            </p>
-            <h2 id="ferias-titulo" class="section-title section-title--left" style="color:#fff;">
-              Ferias de Salud Visual Empresarial
-            </h2>
-            <p style="color:rgba(255,255,255,0.55);margin-top:1.1rem;max-width:480px;">
-              Organizamos una feria de salud visual dentro de tus instalaciones: exámenes
-              gratuitos para tu equipo, en un solo día, sin que nadie tenga que salir de la oficina.
-            </p>
+        <ul class="cx-tech" data-cx>
+          <li>
+            <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="10" r="5"/><path d="M6 27c1.5-5.5 5.2-8 10-8 2.3 0 4.3.6 5.9 1.8M20 25l3 3 5-6"/></svg>
+            Optómetras idóneos
+          </li>
+          <li>
+            <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="12" r="8"/><path d="M12.5 12l2.5 2.5 4.5-5M11 19l-2 10 7-3 7 3-2-10"/></svg>
+            Asesores ópticos certificados
+          </li>
+          <li>
+            <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12"/><path d="M16 4l6 10M28 16l-12 0M22 26.4L16 16M10 26.4l6-10.4M4 16h12M10 5.6l6 10.4"/></svg>
+            Equipos de última generación
+          </li>
+        </ul>
 
-            <div class="ferias-timeline">
-              <div class="ferias-timeline__item">
-                <span class="ferias-timeline__num">1</span>
-                <h4>Coordinamos contigo</h4>
-                <p>Tu asesor agenda fecha, horario y el espacio necesario junto a RRHH.</p>
-              </div>
-              <div class="ferias-timeline__item">
-                <span class="ferias-timeline__num">2</span>
-                <h4>Llevamos el equipo</h4>
-                <p>Optometristas certificados y equipo de diagnóstico portátil llegan a tu empresa.</p>
-              </div>
-              <div class="ferias-timeline__item">
-                <span class="ferias-timeline__num">3</span>
-                <h4>Examinamos al equipo</h4>
-                <p>Exámenes visuales individuales, rápidos y sin interrumpir la jornada laboral.</p>
-              </div>
-              <div class="ferias-timeline__item">
-                <span class="ferias-timeline__num">4</span>
-                <h4>Seguimiento en sucursal</h4>
-                <p>Quien necesite cristales o aros continúa su compra con descuento corporativo en cualquier sucursal.</p>
-              </div>
-            </div>
+        <div class="cx-exp-head" data-cx>
+          <h3 class="cx-display cx-h3">La experiencia <em>Visual Point.</em></h3>
+          <p>Para nosotros es importante comprender las necesidades y expectativas de cada paciente.</p>
+        </div>
 
-            <a href="#cotizacion" class="btn btn--primary" style="margin-top:2rem;">
-              <i class="fas fa-calendar-check"></i> Agendar una feria
-            </a>
-          </div>
-
+        <div class="cx-exp">
+          <figure class="cx-exp__card" data-cx>
+            <div class="cx-arch"><img src="images/corporativo/cx-exp-1.webp" width="560" height="840" loading="lazy" alt="Asesor de Visual Point entregando sus lentes a un cliente en la sucursal"></div>
+            <figcaption>
+              <span class="cx-label">01</span>
+              <h3>Atención cercana</h3>
+              <p>Escuchamos para entender lo que cada paciente necesita y espera.</p>
+            </figcaption>
+          </figure>
+          <figure class="cx-exp__card" data-cx style="--d:1">
+            <div class="cx-arch"><img src="images/corporativo/cx-exp-2.webp" width="560" height="840" loading="lazy" alt="Optómetra de Visual Point conversando con un paciente antes de su examen visual"></div>
+            <figcaption>
+              <span class="cx-label">02</span>
+              <h3>Optómetras idóneos</h3>
+              <p>Prevención y diagnóstico de miopía, astigmatismo y vista cansada; adaptación de lentes y otras ayudas ópticas.</p>
+            </figcaption>
+          </figure>
+          <figure class="cx-exp__card" data-cx style="--d:2">
+            <div class="cx-arch"><img src="images/corporativo/cx-exp-3.webp" width="560" height="840" loading="lazy" alt="Asesora de Visual Point ajustando unos lentes a una paciente"></div>
+            <figcaption>
+              <span class="cx-label">03</span>
+              <h3>Asesoría personalizada</h3>
+              <p>El aro adecuado según prescripción, fisonomía, colorimetría de la piel, estilo y necesidades.</p>
+            </figcaption>
+          </figure>
         </div>
       </div>
     </section>
 
     <!-- ================================================
-         EMPRESAS ALIADAS
-         Oculta temporalmente (2026-09-08) a pedido del usuario:
-         faltan logos reales de empresas con convenio. No quitar
-         del código, solo reactivar este bloque cuando los tenga.
+         08 · +500 MODELOS — lupa interactiva ("enfocar")
     ================================================ -->
-    <!--
-    <section class="brands-section" aria-labelledby="aliadas-titulo">
+    <section class="cx-sec cx-sec--ink cx-aros" id="aros" aria-labelledby="aros-t">
+      <div class="cx-lens" data-cx-lens>
+        <img class="cx-lens__bg" src="images/corporativo/cx-aros-pared.webp" width="1280" height="769" loading="lazy" alt="" aria-hidden="true">
+        <div class="cx-lens__focus" aria-hidden="true">
+          <img src="images/corporativo/cx-aros-pared.webp" width="1280" height="769" loading="lazy" alt="">
+        </div>
+        <div class="cx-lens__ring" aria-hidden="true">
+          <svg viewBox="-30 -30 660 660" focusable="false"><use href="#cx-dial" x="-30" y="-30" width="660" height="660"/><circle cx="300" cy="300" r="262" class="cx-lens__rim"/></svg>
+        </div>
+        <p class="cx-lens__hint" aria-hidden="true"><span class="cx-only-touch">Deslice para enfocar</span><span class="cx-only-mouse">Mueva el cursor para enfocar</span></p>
+      </div>
+
+      <div class="container cx-aros__copy">
+        <p class="cx-label" data-cx>Productos</p>
+        <p class="cx-aros__big cx-display" data-cx><span class="cx-plus cx-gold">+</span><span data-cx-count="500">500</span></p>
+        <h2 id="aros-t" class="cx-display cx-h2" data-cx>modelos de aros <em class="cx-gold">en cada sucursal.</em></h2>
+        <p class="cx-sub" data-cx>Cristales de las marcas más reconocidas a nivel internacional, con altos estándares de calidad.</p>
+        <div class="cx-guarantees" data-cx>
+          <p><strong>3 meses</strong><span>de garantía en aros</span></p>
+          <p><strong>1 mes</strong><span>para ajustes por adaptación</span></p>
+        </div>
+      </div>
+
       <div class="container">
-
-        <p id="aliadas-titulo" class="brands-eyebrow" data-aos="fade-up">Empresas que Confían en Nosotros</p>
-
-        <div class="brands-strip" data-aos="fade-up" data-aos-delay="80">
-          <div class="brand-item" style="opacity:0.6;">
-            <span style="font-family:var(--font-heading);font-weight:700;color:var(--color-text-light);font-size:0.85rem;">
-              <i class="fas fa-building" aria-hidden="true"></i>&nbsp; Tu Empresa Aquí
-            </span>
-          </div>
-        </div>
-        <p style="text-align:center;font-size:0.8rem;color:var(--color-text-light);margin-top:1rem;">
-          ¿Tu empresa ya tiene convenio con Visual Point? Escríbenos para incluir su logo aquí.
-        </p>
-
+        <ul class="cx-keywords" aria-label="Lo que nos distingue">
+          <li>Variedad</li><li>Vanguardia</li><li>Tecnología</li><li>Calidad</li><li>Precio</li>
+        </ul>
       </div>
     </section>
-    -->
 
-    <!-- Divisor ornamental -->
-    <div class="sec-ornament sec-ornament--to-dark" aria-hidden="true">
-      <span class="sec-ornament__line"></span>
-      <svg class="sec-ornament__icon" viewBox="-4 0 68 22" overflow="visible" xmlns="http://www.w3.org/2000/svg">
-        <path d="M-4 10 L0 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-        <rect x="1" y="2" width="24" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/>
-        <path d="M25 10.5 Q32 6 39 10.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-        <rect x="39" y="2" width="24" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/>
-        <path d="M63 9 L68 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-      </svg>
-      <span class="sec-ornament__line"></span>
-    </div>
+    <!-- Variedad de aros -->
+    <section class="cx-sec cx-sec--ivory cx-variedad" aria-labelledby="variedad-t">
+      <div class="container">
+        <div class="cx-split-head">
+          <div>
+            <p class="cx-label" data-cx>Colección</p>
+            <h2 id="variedad-t" class="cx-display cx-h2" data-cx>Variedad <em>de aros.</em></h2>
+          </div>
+          <p class="cx-sub" data-cx>Aros para cada estilo y cada necesidad: estos son los tipos que encontrará en Visual Point.</p>
+        </div>
+        <ul class="cx-products">
+          <li class="cx-product" data-cx>
+            <div class="cx-product__img"><img src="images/corporativo/cx-aro-acetato.webp" width="507" height="340" loading="lazy" alt="Aro de acetato rojo y negro"></div>
+            <h3>Aros de acetato</h3>
+            <p>Sofisticados y atemporales. Colores brillantes y duraderos; hipoalergénicos, ligeros, ecológicos y resistentes al sudor.</p>
+          </li>
+          <li class="cx-product" data-cx style="--d:1">
+            <div class="cx-product__img"><img src="images/corporativo/cx-aro-metal.webp" width="620" height="332" loading="lazy" alt="Aro de metal dorado con ceja gris"></div>
+            <h3>Aros de metal</h3>
+            <p>Siluetas metálicas en formas y acabados variados: un toque discreto que aporta refinamiento al rostro.</p>
+          </li>
+          <li class="cx-product" data-cx style="--d:2">
+            <div class="cx-product__img"><img src="images/corporativo/cx-aro-deportivos.webp" width="620" height="261" loading="lazy" alt="Lentes deportivos de varios colores"></div>
+            <h3>Aros deportivos</h3>
+            <p>Libertad para practicar su deporte preferido. Diseños funcionales, versátiles, cómodos y seguros.</p>
+          </li>
+          <li class="cx-product" data-cx>
+            <div class="cx-product__img"><img src="images/corporativo/cx-aro-al-aire.webp" width="620" height="202" loading="lazy" alt="Aro al aire con varillas doradas"></div>
+            <h3>Aros al aire</h3>
+            <p>Minimalistas y ultralivianos. Ideales para un estilo contemporáneo y elegante.</p>
+          </li>
+          <li class="cx-product" data-cx style="--d:1">
+            <div class="cx-product__img"><img src="images/corporativo/cx-aro-sol.webp" width="620" height="251" loading="lazy" alt="Lentes de sol negros"></div>
+            <h3>Lentes de sol</h3>
+            <p>Protección, calidad visual y estilo: filtro UV certificado y opciones polarizadas que reducen reflejos y realzan el contraste.</p>
+          </li>
+          <li class="cx-product" data-cx style="--d:2">
+            <div class="cx-product__img"><img src="images/corporativo/cx-aro-seguridad.webp" width="620" height="267" loading="lazy" alt="Aro de seguridad con espuma protectora"></div>
+            <h3>Aros de seguridad</h3>
+            <p>Se ajustan perfectamente al rostro; modelos con espuma protectora alrededor de ojos y cejas para una cobertura óptima.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
 
     <!-- ================================================
-         FORMULARIO DE COTIZACIÓN EMPRESARIAL — foto + card flotante
+         09 · ASESORÍA DE IMAGEN — el aro correcto para cada rostro (interactivo)
     ================================================ -->
-    <section class="cotizacion-photo" id="cotizacion" aria-labelledby="cotizacion-titulo">
+    <section class="cx-sec cx-sec--ink cx-rostro" id="rostro" aria-labelledby="rostro-t">
+      <div class="container cx-rostro__grid">
+        <div class="cx-rostro__head">
+          <p class="cx-label" data-cx>Asesoría de imagen</p>
+          <h2 id="rostro-t" class="cx-display cx-h2" data-cx>El aro correcto <em class="cx-gold">para cada rostro.</em></h2>
+          <p class="cx-sub" data-cx>
+            Nuestros asesores ópticos eligen con usted el aro ideal según su prescripción, la fisonomía del rostro,
+            la colorimetría de la piel y su estilo.
+          </p>
+        </div>
 
-      <img class="cotizacion-photo__bg"
-           src="images/corporativo/cotizacion-bg.webp"
-           alt=""
-           loading="lazy" aria-hidden="true">
-      <div class="cotizacion-photo__overlay" aria-hidden="true"></div>
+        <figure class="cx-face" data-cx>
+          <svg class="cx-face__svg" viewBox="0 0 400 420" aria-hidden="true" focusable="false">
+            <g class="cx-face__guides">
+              <path d="M200 16V396" class="cx-face__axis"/>
+              <path d="M2 115H398" class="cx-face__line" data-guide="0"/>
+              <path d="M2 200H398" class="cx-face__line" data-guide="1"/>
+              <path d="M2 285H398" class="cx-face__line" data-guide="2"/>
+              <text x="2" y="108">FRENTE</text>
+              <text x="2" y="193">PÓMULOS</text>
+              <text x="2" y="278">MANDÍBULA</text>
+            </g>
+            <path class="cx-face__outline" d=""/>
+            <g class="cx-face__spans"></g>
+            <g class="cx-face__glasses"></g>
+          </svg>
+          <figcaption class="cx-face__caption" aria-hidden="true">
+            <span class="cx-label">Rostro</span> <em data-cx-face-name>ovalado</em>
+          </figcaption>
+        </figure>
 
-      <div class="container cotizacion-photo__inner">
-        <div class="grid-2" style="gap:3rem;align-items:flex-start;">
-
-          <div data-aos="fade-right">
-            <p style="font-family:var(--font-heading);font-size:0.75rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--color-gold);margin-bottom:0.75rem;">
-              Hablemos de tu Empresa
-            </p>
-            <h2 id="cotizacion-titulo" class="section-title section-title--left" style="color:#fff;">
-              Solicita tu Cotización
-            </h2>
-            <p style="color:rgba(255,255,255,0.6);margin-top:1rem;max-width:420px;">
-              Cuéntanos sobre tu empresa y un asesor de Visual Point se pondrá en contacto
-              para diseñar un convenio a la medida de tu equipo.
-            </p>
-
-            <div style="margin-top:2rem;display:flex;flex-direction:column;gap:1rem;">
-              <div class="footer__contact-item">
-                <i class="fas fa-envelope" aria-hidden="true"></i>
-                <a href="mailto:visualpointpanama@gmail.com">visualpointpanama@gmail.com</a>
-              </div>
-              <a href="https://wa.me/50760964657?text=Hola,%20quiero%20información%20sobre%20el%20Programa%20Corporativo%20de%20Visual%20Point"
-                 target="_blank" rel="noopener noreferrer"
-                 class="btn btn--whatsapp" style="align-self:flex-start;margin-top:0.5rem;">
-                <i class="fab fa-whatsapp"></i> Consultar por WhatsApp
-              </a>
-            </div>
-          </div>
-
-          <form class="contact-form cotizacion-form-card" data-aos="fade-left" data-aos-delay="100">
-
-            <div class="form-group">
-              <label for="corp-nombre">Nombre completo</label>
-              <input type="text" id="corp-nombre" name="nombre" required autocomplete="name">
-            </div>
-
-            <div class="form-group">
-              <label for="corp-empresa">Empresa</label>
-              <input type="text" id="corp-empresa" name="empresa" required autocomplete="organization">
-            </div>
-
-            <div class="form-group">
-              <label for="corp-cargo">Cargo</label>
-              <input type="text" id="corp-cargo" name="cargo" autocomplete="organization-title">
-            </div>
-
-            <div class="form-group">
-              <label for="corp-email">Correo electrónico</label>
-              <input type="email" id="corp-email" name="email" required autocomplete="email">
-            </div>
-
-            <div class="form-group">
-              <label for="corp-telefono">Teléfono</label>
-              <input type="tel" id="corp-telefono" name="telefono" required autocomplete="tel">
-            </div>
-
-            <div class="form-group">
-              <label for="corp-colaboradores">Cantidad de colaboradores</label>
-              <select id="corp-colaboradores" name="colaboradores" required>
-                <option value="" disabled selected>Selecciona un rango</option>
-                <option value="1-10">1 a 10</option>
-                <option value="11-50">11 a 50</option>
-                <option value="51-150">51 a 150</option>
-                <option value="151-500">151 a 500</option>
-                <option value="500+">Más de 500</option>
-              </select>
-            </div>
-
-            <div class="form-group">
-              <label for="corp-mensaje">Mensaje (opcional)</label>
-              <textarea id="corp-mensaje" name="mensaje" placeholder="Cuéntanos qué necesita tu empresa: feria de salud visual, convenio de descuentos, ambos..."></textarea>
-            </div>
-
-            <button type="submit" class="btn btn--primary" style="width:100%;justify-content:center;">
-              <i class="fas fa-paper-plane"></i> Solicitar Cotización
+        <div class="cx-rostro__pick">
+          <p class="cx-label cx-rostro__hint" data-cx>Toque una forma de rostro</p>
+          <div class="cx-shapes" role="group" aria-label="Formas de rostro" data-cx>
+            <button type="button" class="cx-shape" data-face="cuadrado" aria-pressed="false">
+              <svg class="cx-shape__ico" viewBox="0 0 400 420" aria-hidden="true"></svg>
+              <span class="cx-shape__n">01</span><span class="cx-shape__t">Cuadrado</span>
+              <span class="cx-shape__d">Aros redondos u ovalados que suavizan los ángulos.</span>
             </button>
-          </form>
-
+            <button type="button" class="cx-shape" data-face="redondo" aria-pressed="false">
+              <svg class="cx-shape__ico" viewBox="0 0 400 420" aria-hidden="true"></svg>
+              <span class="cx-shape__n">02</span><span class="cx-shape__t">Redondo</span>
+              <span class="cx-shape__d">Aros rectangulares o angulares que aportan definición.</span>
+            </button>
+            <button type="button" class="cx-shape" data-face="ovalado" aria-pressed="true">
+              <svg class="cx-shape__ico" viewBox="0 0 400 420" aria-hidden="true"></svg>
+              <span class="cx-shape__n">03</span><span class="cx-shape__t">Ovalado</span>
+              <span class="cx-shape__d">Le favorece casi cualquier forma de aro.</span>
+            </button>
+            <button type="button" class="cx-shape" data-face="corazon" aria-pressed="false">
+              <svg class="cx-shape__ico" viewBox="0 0 400 420" aria-hidden="true"></svg>
+              <span class="cx-shape__n">04</span><span class="cx-shape__t">Corazón</span>
+              <span class="cx-shape__d">Aros ligeros o al aire, más anchos en la parte inferior.</span>
+            </button>
+            <button type="button" class="cx-shape" data-face="triangular" aria-pressed="false">
+              <svg class="cx-shape__ico" viewBox="0 0 400 420" aria-hidden="true"></svg>
+              <span class="cx-shape__n">05</span><span class="cx-shape__t">Triangular</span>
+              <span class="cx-shape__d">Aros con presencia arriba, de ceja marcada u ojo de gato.</span>
+            </button>
+            <button type="button" class="cx-shape" data-face="diamante" aria-pressed="false">
+              <svg class="cx-shape__ico" viewBox="0 0 400 420" aria-hidden="true"></svg>
+              <span class="cx-shape__n">06</span><span class="cx-shape__t">Diamante</span>
+              <span class="cx-shape__d">Aros ovalados u ojo de gato que suavizan los pómulos.</span>
+            </button>
+          </div>
+          <div class="cx-advice" aria-hidden="true" data-cx>
+            <p class="cx-label">Le favorecen</p>
+            <p class="cx-advice__txt" data-cx-advice>Le favorece casi cualquier forma de aro.</p>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- ================================================
-         CTA FINAL
+         10 · ACOMPAÑAMIENTO
     ================================================ -->
-    <section class="cta-section" aria-labelledby="corp-cta-titulo">
-      <div class="container">
-        <div data-aos="fade-up">
-          <p style="font-family:var(--font-heading);font-size:0.75rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--color-gold);margin-bottom:0.75rem;">
-            Programa Corporativo Visual Point
-          </p>
-          <h2 id="corp-cta-titulo">Dale a tu equipo la visión que se merece.</h2>
-          <p>
-            Afiliar a tu empresa no tiene costo. Escríbenos y diseñamos el convenio
-            que mejor se adapte a tu equipo.
-          </p>
-          <div class="btn-group">
-            <a href="#cotizacion" class="btn btn--primary">
-              <i class="fas fa-file-invoice"></i> Solicitar Cotización
-            </a>
-            <a href="https://wa.me/50760964657?text=Hola,%20quiero%20información%20sobre%20el%20Programa%20Corporativo%20de%20Visual%20Point"
-               target="_blank" rel="noopener noreferrer"
-               class="btn btn--whatsapp">
-              <i class="fab fa-whatsapp"></i> WhatsApp
-            </a>
+    <section class="cx-sec cx-sec--ivory cx-acomp" id="acompanamiento" aria-labelledby="acomp-t">
+      <div class="container cx-acomp__grid">
+        <div class="cx-phone" data-cx>
+          <div class="cx-phone__screen">
+            <div class="cx-phone__notch" aria-hidden="true"></div>
+            <div class="cx-phone__head">
+              <span class="cx-phone__avatar" aria-hidden="true">VP</span>
+              <div><strong>Visual Point Panamá</strong><small>Mensajes reales de pacientes</small></div>
+            </div>
+            <ol class="cx-chat" data-cx-chat aria-label="Mensajes reales de pacientes">
+              <li class="cx-bubble">100/100. Muy cómodos los lentes</li>
+              <li class="cx-bubble">Muchas gracias</li>
+              <li class="cx-bubble">Gracias por el excelente servicio y la atención. Muy satisfecho con los anteojos</li>
+              <li class="cx-bubble">Siempre agradecida de la atención y servicio con ustedes</li>
+              <li class="cx-bubble">Mi esposo quedó fascinado con sus lentes, ve de maravilla</li>
+            </ol>
+            <div class="cx-phone__input" aria-hidden="true"><span>Mensaje</span><span class="cx-phone__send">→</span></div>
           </div>
         </div>
+
+        <div class="cx-acomp__copy">
+          <p class="cx-label" data-cx>Acompañamiento</p>
+          <h2 id="acomp-t" class="cx-display cx-h2" data-cx>Seguimos cerca, <em>después de la consulta.</em></h2>
+          <ol class="cx-list">
+            <li data-cx><span class="cx-list__n">01</span><div><h3>Escuchamos su opinión</h3><p>Valoramos cada comentario: nos ayuda a mejorar la calidad del servicio.</p></div></li>
+            <li data-cx style="--d:1"><span class="cx-list__n">02</span><div><h3>Ajustes y garantía</h3><p>Un mes para ajustes por adaptación y tres meses de garantía en aros.</p></div></li>
+            <li data-cx style="--d:2"><span class="cx-list__n">03</span><div><h3>Promociones todo el año</h3><p>Compartimos nuestro calendario de promociones para que su equipo ahorre durante todo el año.</p></div></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================
+         11 · 9 SUCURSALES
+    ================================================ -->
+    <section class="cx-sec cx-sec--gold cx-sucursales" aria-labelledby="sucursales-t">
+      <div class="container cx-sucursales__grid">
+        <div class="cx-sucursales__head" data-cx>
+          <p class="cx-sucursales__nine cx-display" aria-hidden="true">9</p>
+          <h2 id="sucursales-t" class="cx-display cx-h2"><span class="cx-sr">9 </span>sucursales <em>en Panamá.</em></h2>
+        </div>
+        <div class="cx-sucursales__lists">
+          <div data-cx>
+            <p class="cx-label">Ciudad de Panamá</p>
+            <ul>
+              <li><strong>Albrook Mall</strong> · 2.º piso, frente a Zara</li>
+              <li><strong>Albrook Mall</strong> · pasillo del Dinosaurio</li>
+              <li><strong>Altaplaza Mall</strong></li>
+              <li><strong>Costa del Este</strong> · Green Plaza <span class="cx-tag">Nueva</span></li>
+              <li><strong>Los Andes</strong> · frente al metro</li>
+              <li><strong>Los Pueblos</strong></li>
+              <li><strong>Supercentro El Dorado</strong></li>
+            </ul>
+          </div>
+          <div class="cx-sucursales__pair">
+            <div data-cx style="--d:1">
+              <p class="cx-label">Panamá Oeste</p>
+              <ul><li><strong>Westland Mall</strong> · Arraiján</li></ul>
+            </div>
+            <div data-cx style="--d:2">
+              <p class="cx-label">Chiriquí</p>
+              <ul><li><strong>David</strong></li></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================
+         12 · AGENDEMOS LA JORNADA
+    ================================================ -->
+    <section class="cx-sec cx-sec--ivory cx-agendar" id="agendar" aria-labelledby="agendar-t">
+      <div class="container cx-agendar__grid">
+        <div class="cx-agendar__copy">
+          <p class="cx-label" data-cx>Contacto</p>
+          <h2 id="agendar-t" class="cx-display cx-h2" data-cx>Agendemos <em class="cx-mark">la jornada.</em></h2>
+          <p class="cx-sub" data-cx>
+            Escríbanos con el número de colaboradores y la ubicación de su empresa, y le proponemos fecha y formato.
+          </p>
+
+          <form class="cx-form" data-cx-form novalidate data-cx>
+            <div class="cx-field">
+              <label for="cx-empresa">Empresa</label>
+              <input id="cx-empresa" name="empresa" type="text" required autocomplete="organization">
+            </div>
+            <div class="cx-field">
+              <label for="cx-nombre">Su nombre</label>
+              <input id="cx-nombre" name="nombre" type="text" required autocomplete="name">
+            </div>
+            <div class="cx-field cx-field--half">
+              <label for="cx-colab">Número de colaboradores</label>
+              <input id="cx-colab" name="colaboradores" type="number" inputmode="numeric" min="1" required placeholder="Ej. 40">
+            </div>
+            <div class="cx-field cx-field--half">
+              <label for="cx-ubic">Ubicación de la empresa</label>
+              <input id="cx-ubic" name="ubicacion" type="text" required placeholder="Ej. Costa del Este">
+            </div>
+            <div class="cx-field">
+              <label for="cx-msg">Comentario <span>(opcional)</span></label>
+              <textarea id="cx-msg" name="comentario" rows="3"></textarea>
+            </div>
+            <p class="cx-form__error" role="alert" hidden></p>
+            <button type="submit" class="cx-btn cx-btn--ink cx-btn--block">
+              <i class="fab fa-whatsapp" aria-hidden="true"></i> Enviar por WhatsApp
+            </button>
+            <p class="cx-form__note">Se abrirá WhatsApp con su mensaje listo para enviar.</p>
+          </form>
+        </div>
+
+        <aside class="cx-agendar__side" aria-label="Datos de contacto">
+          <ul class="cx-contact" data-cx>
+            <li>
+              <span class="cx-contact__ico" aria-hidden="true"><i class="fab fa-whatsapp"></i></span>
+              <span class="cx-contact__txt"><span class="cx-label">WhatsApp</span>
+              <a href="https://wa.me/50760307492?text=Hola%2C%20quiero%20agendar%20una%20jornada%20de%20salud%20visual%20para%20mi%20empresa." target="_blank" rel="noopener noreferrer">+507 6030-7492</a></span>
+            </li>
+            <li>
+              <span class="cx-contact__ico" aria-hidden="true"><i class="fas fa-envelope"></i></span>
+              <span class="cx-contact__txt"><span class="cx-label">Correo</span>
+              <a href="mailto:visualpointpanama@gmail.com">visualpointpanama@gmail.com</a></span>
+            </li>
+            <li>
+              <span class="cx-contact__ico" aria-hidden="true"><i class="fab fa-instagram"></i></span>
+              <span class="cx-contact__txt"><span class="cx-label">Instagram</span>
+              <a href="https://www.instagram.com/visualpointpanama" target="_blank" rel="noopener noreferrer">@visualpointpanama</a></span>
+            </li>
+            <li>
+              <span class="cx-contact__ico" aria-hidden="true"><i class="fab fa-facebook-f"></i></span>
+              <span class="cx-contact__txt"><span class="cx-label">Facebook</span>
+              <a href="https://www.facebook.com/VisualPointGroup" target="_blank" rel="noopener noreferrer">Ópticas Visual Point Panamá</a></span>
+            </li>
+          </ul>
+
+          <a class="cx-qr" href="https://wa.me/50760307492?text=Hola%2C%20quiero%20agendar%20una%20jornada%20de%20salud%20visual%20para%20mi%20empresa." target="_blank" rel="noopener noreferrer" data-cx>
+            <span class="cx-qr__box"><svg aria-hidden="true" focusable="false" viewBox="0 0 57 57" class="cx-qr__code"><path stroke="#0f0e0d" d="M0 0.5h7m1 0h1m1 0h1m3 0h1m4 0h6m1 0h1m3 0h5m1 0h1m2 0h1m2 0h1m2 0h3m2 0h7m-57 1h1m5 0h1m1 0h3m1 0h3m1 0h4m1 0h1m1 0h1m2 0h5m1 0h4m2 0h1m2 0h1m1 0h1m3 0h1m2 0h1m5 0h1m-57 1h1m1 0h3m1 0h1m1 0h2m4 0h1m3 0h1m1 0h1m6 0h4m1 0h1m3 0h1m2 0h2m1 0h6m2 0h1m1 0h3m1 0h1m-57 1h1m1 0h3m1 0h1m2 0h1m2 0h5m1 0h2m2 0h2m2 0h3m2 0h2m1 0h1m1 0h1m1 0h1m2 0h1m1 0h1m3 0h1m2 0h1m1 0h3m1 0h1m-57 1h1m1 0h3m1 0h1m2 0h2m1 0h1m1 0h1m2 0h3m1 0h1m2 0h7m3 0h4m4 0h3m2 0h1m2 0h1m1 0h3m1 0h1m-57 1h1m5 0h1m1 0h6m2 0h3m2 0h2m2 0h2m3 0h1m1 0h2m4 0h2m3 0h4m3 0h1m5 0h1m-57 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-49 1h3m1 0h2m3 0h1m3 0h3m2 0h1m3 0h1m3 0h3m3 0h6m2 0h1m-47 1h3m1 0h1m1 0h3m4 0h3m2 0h2m4 0h7m1 0h2m1 0h1m3 0h3m1 0h1m1 0h1m1 0h3m2 0h3m-57 1h1m1 0h2m4 0h1m1 0h2m1 0h3m1 0h1m1 0h3m1 0h1m2 0h3m1 0h3m1 0h1m6 0h2m5 0h1m3 0h1m1 0h1m1 0h1m-56 1h1m2 0h9m2 0h3m3 0h3m1 0h2m4 0h4m1 0h1m1 0h2m5 0h6m4 0h1m-55 1h2m2 0h1m1 0h1m2 0h4m2 0h1m2 0h1m1 0h2m1 0h1m2 0h1m1 0h1m3 0h1m1 0h4m1 0h2m1 0h3m1 0h2m1 0h1m1 0h1m1 0h2m-56 1h2m2 0h1m1 0h2m1 0h1m2 0h2m1 0h1m1 0h1m1 0h1m1 0h1m2 0h3m1 0h1m1 0h3m1 0h1m1 0h2m3 0h1m4 0h2m5 0h1m2 0h1m-57 1h1m1 0h3m2 0h1m1 0h1m2 0h1m1 0h1m1 0h1m1 0h3m2 0h1m2 0h3m2 0h1m1 0h2m2 0h1m1 0h1m1 0h2m1 0h2m2 0h2m1 0h1m1 0h4m-53 1h5m1 0h1m2 0h1m1 0h2m1 0h2m3 0h2m2 0h1m1 0h2m1 0h1m5 0h2m1 0h1m4 0h3m1 0h1m2 0h3m-56 1h1m2 0h1m1 0h1m1 0h3m1 0h2m3 0h1m2 0h4m1 0h1m1 0h3m1 0h2m4 0h2m2 0h1m1 0h1m1 0h2m1 0h6m1 0h1m-55 1h1m1 0h1m1 0h5m4 0h2m1 0h3m3 0h3m1 0h1m1 0h3m1 0h2m7 0h3m2 0h2m1 0h3m1 0h1m2 0h1m-57 1h1m1 0h2m1 0h1m1 0h3m1 0h1m2 0h4m2 0h1m1 0h1m4 0h1m1 0h4m2 0h1m1 0h1m2 0h6m2 0h1m5 0h3m-54 1h4m1 0h1m1 0h2m1 0h3m1 0h3m1 0h1m1 0h4m3 0h2m1 0h1m1 0h2m1 0h1m1 0h1m5 0h1m3 0h3m1 0h1m-52 1h3m2 0h2m1 0h1m1 0h5m1 0h3m1 0h3m1 0h2m4 0h1m2 0h1m2 0h2m1 0h1m1 0h2m2 0h3m1 0h5m-55 1h3m1 0h2m2 0h1m1 0h2m2 0h9m1 0h1m2 0h1m1 0h1m4 0h2m4 0h2m6 0h1m2 0h1m1 0h2m-56 1h1m2 0h1m2 0h1m4 0h2m2 0h2m2 0h6m1 0h1m1 0h4m2 0h1m1 0h1m1 0h4m1 0h2m1 0h3m4 0h3m-57 1h1m4 0h2m1 0h1m1 0h4m1 0h1m1 0h3m2 0h1m4 0h1m1 0h2m3 0h1m2 0h2m1 0h2m2 0h3m1 0h1m1 0h3m1 0h2m-56 1h3m1 0h2m1 0h5m1 0h2m5 0h4m1 0h1m2 0h2m2 0h1m2 0h2m2 0h2m1 0h1m1 0h2m1 0h1m1 0h1m1 0h4m-55 1h1m3 0h4m3 0h4m1 0h1m2 0h1m3 0h3m1 0h2m4 0h1m1 0h1m2 0h1m4 0h1m1 0h1m1 0h1m-47 1h5m2 0h3m4 0h1m1 0h2m1 0h2m1 0h3m3 0h2m1 0h1m1 0h1m1 0h1m3 0h5m3 0h2m1 0h1m1 0h4m-53 1h7m1 0h3m4 0h2m3 0h1m1 0h6m1 0h1m4 0h2m3 0h1m1 0h2m1 0h5m-53 1h5m3 0h3m2 0h1m1 0h2m2 0h1m2 0h3m1 0h1m3 0h3m1 0h1m2 0h1m2 0h3m2 0h1m2 0h1m3 0h3m1 0h1m-55 1h3m1 0h1m1 0h2m5 0h3m4 0h1m1 0h1m1 0h1m1 0h1m1 0h3m2 0h1m5 0h1m1 0h1m1 0h2m1 0h1m1 0h1m1 0h1m-53 1h2m2 0h1m3 0h1m1 0h1m1 0h1m1 0h1m2 0h1m1 0h8m3 0h2m3 0h3m3 0h2m1 0h2m2 0h1m3 0h5m-57 1h9m3 0h4m5 0h2m1 0h7m1 0h2m1 0h2m1 0h2m6 0h9m-53 1h2m3 0h1m2 0h1m2 0h9m2 0h1m1 0h1m5 0h3m1 0h2m1 0h2m2 0h3m1 0h1m2 0h2m2 0h1m1 0h1m-56 1h1m3 0h3m1 0h1m1 0h3m1 0h1m1 0h1m2 0h1m1 0h3m1 0h3m3 0h2m1 0h3m3 0h2m2 0h2m1 0h1m2 0h3m-54 1h1m1 0h2m1 0h1m3 0h4m1 0h1m1 0h1m3 0h1m1 0h1m2 0h5m3 0h2m7 0h4m2 0h3m2 0h2m1 0h1m-57 1h2m2 0h1m1 0h1m3 0h1m2 0h2m7 0h1m5 0h1m3 0h1m1 0h1m1 0h3m2 0h1m1 0h1m2 0h1m2 0h1m4 0h1m-55 1h1m1 0h1m7 0h1m1 0h1m1 0h4m5 0h2m9 0h2m3 0h4m1 0h1m1 0h5m3 0h2m-56 1h3m3 0h1m1 0h1m1 0h1m2 0h2m2 0h1m4 0h3m1 0h2m1 0h1m2 0h1m2 0h3m3 0h2m2 0h1m2 0h2m1 0h3m-54 1h2m2 0h2m2 0h1m3 0h2m2 0h1m1 0h2m1 0h2m1 0h2m3 0h1m3 0h1m2 0h1m2 0h2m1 0h4m1 0h3m3 0h4m-55 1h1m3 0h1m3 0h1m1 0h1m1 0h1m2 0h3m1 0h1m2 0h2m8 0h1m1 0h1m1 0h1m1 0h2m1 0h4m1 0h1m2 0h4m-53 1h1m1 0h2m1 0h1m1 0h3m1 0h1m1 0h3m3 0h3m13 0h5m1 0h2m2 0h1m1 0h3m1 0h3m-56 1h2m4 0h1m2 0h1m1 0h5m1 0h2m2 0h1m6 0h1m1 0h2m1 0h2m3 0h1m4 0h1m5 0h1m1 0h1m1 0h1m1 0h1m-54 1h3m3 0h1m3 0h2m2 0h1m2 0h2m1 0h3m2 0h2m1 0h4m1 0h1m3 0h1m1 0h3m10 0h1m1 0h1m-57 1h1m2 0h4m2 0h1m3 0h1m5 0h2m1 0h3m1 0h5m4 0h1m7 0h4m1 0h2m4 0h2m-55 1h1m2 0h2m2 0h2m3 0h1m2 0h2m2 0h1m1 0h3m2 0h1m2 0h1m1 0h3m1 0h2m2 0h1m1 0h9m1 0h4m-53 1h1m1 0h2m1 0h2m1 0h2m1 0h1m3 0h2m6 0h1m1 0h1m1 0h2m1 0h1m2 0h2m1 0h1m5 0h2m2 0h1m2 0h2m1 0h1m-55 1h2m1 0h2m2 0h1m1 0h1m1 0h2m2 0h1m1 0h1m1 0h1m1 0h3m5 0h1m2 0h1m1 0h2m2 0h5m1 0h1m4 0h2m2 0h3m-57 1h1m1 0h1m2 0h3m1 0h1m3 0h3m2 0h4m1 0h2m2 0h2m1 0h1m1 0h1m1 0h1m1 0h4m3 0h1m1 0h2m1 0h1m2 0h1m3 0h1m-56 1h5m2 0h1m1 0h1m1 0h1m1 0h2m2 0h3m5 0h2m1 0h4m3 0h1m4 0h2m1 0h3m1 0h5m2 0h2m-50 1h1m1 0h1m2 0h2m1 0h2m2 0h1m2 0h4m1 0h8m1 0h1m3 0h1m2 0h2m1 0h1m2 0h6m1 0h1m-48 1h1m1 0h2m1 0h1m3 0h4m1 0h5m3 0h1m1 0h1m1 0h1m1 0h1m2 0h4m2 0h1m1 0h2m3 0h3m1 0h1m-57 1h7m5 0h3m3 0h1m1 0h1m3 0h3m1 0h1m1 0h1m3 0h1m1 0h1m2 0h1m1 0h1m4 0h1m1 0h1m1 0h1m1 0h1m-53 1h1m5 0h1m2 0h4m2 0h2m1 0h1m2 0h2m1 0h3m3 0h1m1 0h2m1 0h2m1 0h3m1 0h1m1 0h1m3 0h1m3 0h4m-56 1h1m1 0h3m1 0h1m1 0h1m1 0h1m2 0h1m2 0h1m2 0h1m2 0h9m1 0h1m1 0h1m1 0h1m2 0h1m2 0h2m4 0h5m2 0h1m-56 1h1m1 0h3m1 0h1m1 0h1m4 0h1m6 0h1m3 0h1m5 0h1m1 0h1m1 0h2m5 0h2m2 0h1m1 0h1m1 0h2m1 0h2m-54 1h1m1 0h3m1 0h1m1 0h3m3 0h2m1 0h1m3 0h2m1 0h1m2 0h1m1 0h2m2 0h1m5 0h1m6 0h1m1 0h3m2 0h2m-55 1h1m5 0h1m3 0h2m1 0h3m1 0h1m1 0h4m1 0h3m1 0h1m1 0h1m5 0h1m1 0h1m1 0h3m1 0h2m1 0h3m1 0h1m1 0h2m-55 1h7m2 0h1m2 0h2m2 0h5m1 0h3m1 0h2m1 0h1m1 0h2m8 0h3m3 0h2m1 0h3m2 0h1"/></svg><span class="cx-qr__dot" aria-hidden="true"><i class="fab fa-whatsapp"></i></span></span>
+            <span class="cx-qr__txt">
+              <span class="cx-label"><span class="cx-qr__led" aria-hidden="true"></span> WhatsApp directo</span>
+              <span class="cx-qr__title">Escanee el código con su celular</span>
+              <span class="cx-qr__hint">o haga clic aquí para abrir el chat <span aria-hidden="true">→</span></span>
+            </span>
+          </a>
+
+          <p class="cx-sign" data-cx><em>Dra. Adriana Acosta</em> <span class="cx-label">Optómetra</span></p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ================================================
+         13 · CIERRE
+    ================================================ -->
+    <section class="cx-sec cx-sec--gold cx-cierre" aria-labelledby="cierre-t">
+      <svg class="cx-cierre__dial" viewBox="-30 -30 660 660" aria-hidden="true" focusable="false"><use href="#cx-dial" x="-30" y="-30" width="660" height="660"/></svg>
+      <div class="container cx-cierre__inner">
+        <h2 id="cierre-t" class="cx-display cx-cierre__title" data-cx>Nos vemos <em>en su empresa.</em></h2>
+        <img class="cx-cierre__logo" src="images/logo/logo-negro.svg" width="240" height="112" alt="Visual Point Óptica Panamá" loading="lazy" data-cx>
+        <p class="cx-label" data-cx>¡Servimos, no competimos!</p>
+        <a href="https://wa.me/50760307492?text=Hola%2C%20quiero%20agendar%20una%20jornada%20de%20salud%20visual%20para%20mi%20empresa."
+           target="_blank" rel="noopener noreferrer" class="cx-btn cx-btn--ink" data-cx>
+          <i class="fab fa-whatsapp" aria-hidden="true"></i> Agendar por WhatsApp
+        </a>
       </div>
     </section>
 
@@ -483,23 +843,16 @@
   ================================================ -->
   <footer class="corp-footer" role="contentinfo">
     <div class="container corp-footer__inner">
-
       <span aria-label="Visual Point Panamá">
-        <img src="images/logo/logo-lb-trp.svg"
-             alt="Logo Ópticas Visual Point Panamá" width="140" height="49"
-             style="object-fit:contain;">
+        <img src="images/logo/logo-lb-trp.svg" alt="Logo Ópticas Visual Point Panamá" width="140" height="49" style="object-fit:contain;">
       </span>
-
       <p class="corp-footer__tagline">
-        Expertos en salud visual con 9 sucursales en Panamá.
-        Tu visión es nuestra misión desde hace más de 10 años.
+        Programa Empresarial de Salud Visual · 9 sucursales en Panamá.
       </p>
-
       <div class="corp-footer__contact">
         <a href="mailto:visualpointpanama@gmail.com"><i class="fas fa-envelope" aria-hidden="true"></i> visualpointpanama@gmail.com</a>
-        <a href="https://wa.me/50760964657?text=Hola,%20quiero%20información%20sobre%20el%20Programa%20Corporativo%20de%20Visual%20Point" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp" aria-hidden="true"></i> WhatsApp</a>
+        <a href="https://wa.me/50760307492?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20el%20Programa%20Empresarial%20de%20Salud%20Visual." target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp" aria-hidden="true"></i> +507 6030-7492</a>
       </div>
-
       <div class="footer__payments-list" aria-label="Métodos de pago aceptados" style="justify-content:center;margin-top:0.5rem;">
         <span class="payment-badge">Visa</span>
         <span class="payment-badge">Mastercard</span>
@@ -510,25 +863,24 @@
         <span class="payment-badge">JCB</span>
         <span class="payment-badge">PayPal</span>
       </div>
-
       <p class="corp-footer__copy">
         &copy; 2026 <span>Ópticas Visual Point Panamá</span>. Todos los derechos reservados.
       </p>
     </div>
   </footer>
 
-  <!-- WhatsApp flotante -->
-  <a href="https://wa.me/50760964657?text=Hola,%20me%20interesa%20información%20sobre%20sus%20servicios"
+  <!-- WhatsApp flotante (en esta página va al contacto del programa empresarial) -->
+  <a href="https://wa.me/50760307492?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20el%20Programa%20Empresarial%20de%20Salud%20Visual."
      target="_blank" rel="noopener noreferrer"
      class="whatsapp-float"
-     aria-label="Contactar a Visual Point Panamá por WhatsApp">
+     aria-label="Escribir por WhatsApp al Programa Empresarial de Visual Point">
     <i class="fab fa-whatsapp" aria-hidden="true"></i>
   </a>
 
   <!-- Scripts -->
   <script src="js/main.js"></script>
+  <script src="js/corporativo.js" defer></script>
   <!-- Tema navideño: se activa solo del 1 dic al 6 ene (ver js/navidad.js) -->
   <script src="js/navidad.js" defer></script>
-
 </body>
 </html>

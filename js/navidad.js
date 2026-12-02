@@ -23,6 +23,7 @@
   var FIN = { mes: 1, dia: 6 };      // 6 de enero (Reyes), inclusive
 
   var WA_CENTRAL = '50760964657';
+  var WA_CORP = '50760307492'; // Programa Empresarial (corporativo.html)
   var WA_FIESTAS = 'Hola, busco lentes nuevos o un regalo para estas fiestas. ¿Me pueden ayudar?';
   var WA_REGALO = 'Hola, busco unos lentes de sol para regalar. ¿Qué opciones tienen?';
   var WA_MAMA = 'Hola, busco unos lentes de sol para regalarle a mi mamá. ¿Qué opciones tienen?';
@@ -61,15 +62,16 @@
   var reducido = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var movil = window.matchMedia && window.matchMedia('(max-width: 767px)').matches;
   var quieto = seguro(function () { return localStorage.getItem('vp-navidad-quieto'); }) === '1';
+  var esCorp = !!(document.body && document.body.classList.contains('corp-standalone'));
 
   // ---- Textos según el día ----
   // Devuelve { texto, wa, cta } — cta=true muestra una flecha (es una invitación)
   function saludoDelDia() {
-    if (document.body.classList.contains('corp-standalone')) {
-      var corp = mes === 1 ? 'Empieza el ' + anio + ' cuidando la visión de tu equipo'
-                           : 'Cierra el año cuidando la visión de tu equipo';
-      var enlaceCorp = document.querySelector('a[href*="Programa%20Corporativo"]');
-      return { texto: corp, wa: enlaceCorp ? enlaceCorp.href : wa(WA_FIESTAS), cta: true };
+    if (esCorp) { // página B2B: trato de usted y el WhatsApp del programa
+      var corp = mes === 1 ? 'Empiece el ' + anio + ' cuidando la visión de su equipo'
+                           : 'Cierre el año cuidando la visión de su equipo';
+      var enlaceCorp = document.querySelector('a[href*="wa.me/' + WA_CORP + '"]');
+      return { texto: corp, wa: enlaceCorp ? enlaceCorp.href : 'https://wa.me/' + WA_CORP, cta: true };
     }
     if (mes === 12) {
       if (dia <= 7) return { texto: 'Regálale a mamá unos lentes de sol', wa: wa(WA_MAMA), cta: true };
@@ -85,6 +87,10 @@
   }
 
   function textoFooter() {
+    if (esCorp) {
+      if (mes === 1) return '¡Feliz y próspero ' + anio + '! Gracias por confiarnos la visión de su equipo.';
+      return 'Gracias por confiarnos la visión de su equipo en ' + anio + '. ¡Feliz Navidad y un próspero ' + (anio + 1) + '!';
+    }
     if (mes === 1) return '¡Feliz y próspero ' + anio + '! Gracias por seguir confiando en nosotros.';
     return 'Gracias por confiarnos tu visión en ' + anio + '. ¡Feliz Navidad y un próspero ' + (anio + 1) + '!';
   }
@@ -234,11 +240,11 @@
       if (!hr.width || !hr.height) return;
       var cajas = cajasDeTexto(host);
       var esInicio = host.matches('.hero:not(.hero--compact)') && window.innerWidth >= 1024;
-      var esCorp = document.body.classList.contains('corp-standalone') && host.matches('.hero');
+      var esHeroCorp = document.body.classList.contains('corp-standalone') && host.matches('.hero');
       function libre(x, y, s) {
         if (x + s > hr.width || y + s > hr.height) return false;
         if (esInicio && x > hr.width * 0.66) return false; // no sobre el rostro de la foto
-        if (esCorp && y > hr.height * 0.15) return false;  // solo la franja de arriba, nunca sobre las personas
+        if (esHeroCorp && y > hr.height * 0.15) return false;  // solo la franja de arriba, nunca sobre las personas
         var r = { left: hr.left + x, top: hr.top + y, right: hr.left + x + s, bottom: hr.top + y + s };
         return !choca(r, cajas, 16);
       }
@@ -336,7 +342,7 @@
       el.href = s.wa;
       el.target = '_blank';
       el.rel = 'noopener noreferrer';
-      el.setAttribute('aria-label', s.texto + ': escríbenos por WhatsApp (se abre en una pestaña nueva)');
+      el.setAttribute('aria-label', s.texto + (esCorp ? ': escríbanos' : ': escríbenos') + ' por WhatsApp (se abre en una pestaña nueva)');
     }
     el.innerHTML = destelloSimple(12) + '<span>' + s.texto + (s.cta ? '\u00a0<span aria-hidden="true">→</span>' : '') + '</span>';
     contenido.insertBefore(el, contenido.firstChild);

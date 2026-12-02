@@ -199,6 +199,11 @@ html.navidad .corp-topbar { position: relative; }
 @media (min-width: 1024px) {
   .corp-standalone .xmas-ornaments { right: 1.5%; }
 }
+/* Corporativo en celular: el dial con la foto ocupa la parte de arriba;
+   las esferas colgarían encima de él, así que basta con la guirnalda */
+@media (max-width: 767px) {
+  .cx-hero .xmas-ornaments { display: none; }
+}
 
 /* Celular y tablet: dos piezas pegadas al borde */
 @media (max-width: 1023px) {
