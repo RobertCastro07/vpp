@@ -2,7 +2,7 @@
    Visual Point Panamá — sucursales.js
    Datos reales de las 9 sucursales
    ⚠️ Albrook tiene DOS locales distintos
-   ⚠️ Costa del Este (Ciudad de Panamá) ≠ Costa Verde (La Chorrera)
+   ⚠️ Costa Verde ya no existe: se mudó a Westland Mall (Arraiján) el 29 ago 2026
 ================================================ */
 
 const SUCURSALES = [
@@ -41,11 +41,14 @@ const SUCURSALES = [
   },
   {
     id: 5,
-    nombre: 'Costa Verde',
-    descripcion: 'Entre Do It y Banco General.',
-    horario: 'Lun–Sáb: 9:30 a.m – 7:00 p.m | Dom y Feriados: Cerrado',
+    // Antes "Costa Verde" (La Chorrera). Se mudó a Westland Mall el 29 ago 2026 (mismo equipo).
+    // PENDIENTE: confirmar horario en Westland y que el WhatsApp siga siendo el mismo de Costa Verde.
+    nombre: 'Westland Mall',
+    descripcion: 'Entrada 1, pasillo amarillo, al lado de la panadería Mambo, frente a Caja de Ahorros.',
+    horario: 'Escríbenos por WhatsApp para confirmar el horario.',
     whatsapp: '50761495296',
-    maps: 'https://maps.google.com/?q=Costa+Verde+Panama',
+    maps: 'https://maps.google.com/?q=Westland+Mall+Arraijan+Panama',
+    badge: 'Antes en Costa Verde',
   },
   {
     id: 6,
@@ -73,7 +76,7 @@ const SUCURSALES = [
     badge: 'Albrook #2',
   },
   {
-    // Inauguración: 20 de octubre de 2026. No confundir con Costa Verde (La Chorrera).
+    // Local a pie de calle (edificio con letrero propio), abierto desde oct 2026.
     // PENDIENTE: referencia exacta del local, horario y WhatsApp propio de la sucursal.
     // Mientras tanto se usa el WhatsApp central.
     id: 9,

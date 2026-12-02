@@ -198,7 +198,7 @@
     { nombre: 'Albrook Mall — Pasillo Central',    sub: 'Frente a Zara planta superior',              lat:  8.9746, lng: -79.5523 },
     { nombre: 'Albrook Mall — Pasillo Dinosaurio', sub: 'Pasillo del Dinosaurio',                     lat:  8.9742, lng: -79.5519 },
     { nombre: 'Los Pueblos',                       sub: 'Entre Súper 99 y Credichips',                lat:  9.0465, lng: -79.4493 },
-    { nombre: 'Costa Verde',                       sub: 'Entre Do It y Banco General',                lat:  8.8946, lng: -79.7517 },
+    { nombre: 'Westland Mall',                     sub: 'Entrada 1, al lado de la panadería Mambo',   lat:  8.9295, lng: -79.6975 }, // pin aproximado
     { nombre: 'Los Andes',                         sub: 'Frente a la estación del metro',             lat:  9.0494, lng: -79.5086 },
     { nombre: 'David, Chiriquí',                   sub: 'Al lado del Hotel Ciudad de David',          lat:  8.4292, lng: -82.4254 },
     { nombre: 'Costa del Este',                    sub: '¡Nueva sucursal!',                           lat:  9.0151, lng: -79.4764 },

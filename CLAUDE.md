@@ -280,13 +280,11 @@ const sucursales = [
     whatsapp: "50761119098"
   },
   {
-    nombre: "Costa Verde",
-    descripcion: "Entre Do It y Banco General",
-    horario: {
-      lunesASabado: "9:30 a.m - 7:00 p.m",
-      domingosFeriados: "Cerrado"
-    },
-    whatsapp: "50761495296"
+    nombre: "Westland Mall",  // antes "Costa Verde" (La Chorrera); se mudó el 29 ago 2026
+    descripcion: "Entrada 1, pasillo amarillo, al lado de la panadería Mambo, frente a Caja de Ahorros.",
+    // Local PB-G12, Vista Alegre, Arraiján, Panamá Oeste (Aviso de Operación de VPP Costa Verde, S.A.)
+    horario: "PENDIENTE",     // el de Costa Verde (L-S 9:30-7:00) ya no aplica
+    whatsapp: "50761495296"   // el mismo de Costa Verde — PENDIENTE confirmar
   },
   {
     nombre: "Los Andes",
@@ -318,7 +316,8 @@ const sucursales = [
   },
   {
     nombre: "Costa del Este",
-    descripcion: "PENDIENTE — referencia exacta del local (plaza / entre qué tiendas)",
+    // Local a pie de calle (edificio con letrero propio), abierto desde oct 2026. Correo: vppcostadeleste@gmail.com
+    descripcion: "PENDIENTE — dirección / referencia exacta",
     horario: "PENDIENTE",
     whatsapp: "PENDIENTE"  // mientras tanto el sitio usa el WhatsApp central 50760964657
     // Ubicación (de la invitación de inauguración, 20 oct 2026): 9.015088, -79.476425
@@ -329,9 +328,11 @@ const sucursales = [
 
 **⚠️ Nota:** Albrook Mall tiene DOS sucursales distintas. Mostrarlas separadas y claramente diferenciadas.
 
-**⚠️ Nota:** Costa del Este (Ciudad de Panamá, sucursal #9, la más nueva) y Costa Verde (La Chorrera, Panamá Oeste) son sucursales distintas con nombres parecidos. No confundirlas.
+**⚠️ Nota:** Costa Verde ya no existe como sucursal: se mudó a **Westland Mall** (Arraiján) el 29 de agosto de 2026, con el mismo equipo y la misma sociedad (VPP Costa Verde, S.A.). En el sitio aparece como "Westland Mall" con el badge "Antes en Costa Verde". No volver a poner "Costa Verde" ni "La Chorrera" como ubicación.
 
-**Estado (2026-12-02):** el sitio pasó de 8 a 9 sucursales. Costa del Este ya aparece en `js/sucursales.js` (tarjeta con badge "¡Nueva!"), el mapa Leaflet de `js/main.js`, la lista del mapa en `index.html`, el selector del formulario de `contacto.html`, el JSON-LD de `sucursales.html` (con `geo` y `hasMap`, sin teléfono ni horario hasta confirmarlos), la presentación `presentacion-vpp.html` + su PDF, y la imagen `images/og/og-image.webp`. Faltan los datos marcados como PENDIENTE arriba; al recibirlos, actualizar `js/sucursales.js`, el JSON-LD de `sucursales.html` (agregar `telephone` y `openingHoursSpecification`), la tabla de WhatsApp de abajo y, si cambia la descripción, `index.html`, `js/main.js` y la diapositiva 06 de la presentación (regenerar el PDF con capturas a 1920×1080 ocultando `.rail,.fs-btn,.hint,.counter-fixed,.logo-chip`).
+**Estado (2026-12-02):** Costa Verde → Westland Mall actualizado en todo el sitio (pin del mapa en `js/main.js` es aproximado: 8.9295, -79.6975; verificar). Westland quedó sin horario en el JSON-LD hasta confirmarlo.
+
+**Estado (2026-12-02, antes):** el sitio pasó de 8 a 9 sucursales. Costa del Este ya aparece en `js/sucursales.js` (tarjeta con badge "¡Nueva!"), el mapa Leaflet de `js/main.js`, la lista del mapa en `index.html`, el selector del formulario de `contacto.html`, el JSON-LD de `sucursales.html` (con `geo` y `hasMap`, sin teléfono ni horario hasta confirmarlos), la presentación `presentacion-vpp.html` + su PDF, y la imagen `images/og/og-image.webp`. Faltan los datos marcados como PENDIENTE arriba; al recibirlos, actualizar `js/sucursales.js`, el JSON-LD de `sucursales.html` (agregar `telephone` y `openingHoursSpecification`), la tabla de WhatsApp de abajo y, si cambia la descripción, `index.html`, `js/main.js` y la diapositiva 06 de la presentación (regenerar el PDF con capturas a 1920×1080 ocultando `.rail,.fs-btn,.hint,.counter-fixed,.logo-chip`).
 
 ---
 
@@ -473,7 +474,7 @@ Facebook:                     VisualPointGroup
 | Albrook Mall — Pasillo Central (Albrook #1) | +507 6091-1977 |
 | Albrook Mall — Pasillo del Dinosaurio (Albrook #2) | +507 6425-4433 |
 | Los Pueblos | +507 6111-9098 |
-| Costa Verde | +507 6149-5296 |
+| Westland Mall (antes Costa Verde) | +507 6149-5296 (PENDIENTE confirmar que siga igual) |
 | Los Andes | +507 6134-6538 |
 | David, Chiriquí | +507 6073-5877 |
 | Costa del Este | PENDIENTE (por ahora usa el central) |
@@ -488,7 +489,7 @@ Facebook:                     VisualPointGroup
 - No olvidar el WhatsApp flotante en ninguna página
 - No descuidar móvil
 - No confundir las dos sucursales de Albrook
-- No confundir Costa del Este con Costa Verde
+- No volver a poner "Costa Verde": esa sucursal ahora es Westland Mall
 - No usar colores fuera de la paleta negro/dorado
 
 ---
@@ -502,7 +503,7 @@ Facebook:                     VisualPointGroup
 - [ ] WhatsApp flotante en todas las páginas
 - [ ] 9 sucursales con datos correctos
 - [ ] Albrook diferenciado en 2 locales
-- [ ] Costa del Este diferenciada de Costa Verde
+- [ ] Costa Verde reemplazada por Westland Mall en todo el sitio
 - [ ] SEO completo en todas las páginas
 - [ ] Schema markup en index.html
 - [ ] Logo nítido
