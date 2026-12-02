@@ -383,7 +383,7 @@ const sucursales = [
 - Newsletter: campo email + botón "Suscribirme"
 - Métodos de pago: Visa, MasterCard, AmEx, Diners, Discover, China Union Pay, JCB, PayPal
 - Redes: Instagram + Facebook
-- Copyright: © 2025 Visual Point Panamá
+- Copyright: © 2026 Visual Point Panamá
 
 ---
 
