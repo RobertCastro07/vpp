@@ -2692,6 +2692,134 @@ p {
   border-radius: 999px;
 }
 
+/* Tarjeta destacada (sucursal con fotos): ocupa la fila completa,
+   galería deslizable + datos. En móvil la galería va arriba. */
+.branch-card--featured {
+  grid-column: 1 / -1;
+  padding: 0;
+}
+
+.branch-card__body {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 1.75rem 1.5rem;
+}
+
+.branch-card__gallery {
+  position: relative;
+  background: #0b0b0b;
+  overflow: hidden;
+}
+
+/* Proporción mínima 4:3; si el texto de al lado es más alto, la galería se estira */
+.branch-card__gallery::before {
+  content: '';
+  display: block;
+  padding-top: 75%;
+}
+
+.branch-card__track {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+
+.branch-card__track::-webkit-scrollbar { display: none; }
+
+.branch-card__track:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: -2px;
+}
+
+.branch-card__track img {
+  flex: 0 0 100%;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+.branch-card__nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(245,200,0,0.45);
+  background: rgba(17,17,17,0.6);
+  color: var(--color-gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  transition: background var(--transition), opacity var(--transition);
+}
+
+.branch-card__nav--prev { left: 0.75rem; }
+.branch-card__nav--prev svg { transform: rotate(180deg); }
+.branch-card__nav--next { right: 0.75rem; }
+.branch-card__nav:hover:not(:disabled) { background: rgba(17,17,17,0.85); }
+.branch-card__nav:disabled { opacity: 0; pointer-events: none; }
+
+.branch-card__dots {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.8rem;
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  pointer-events: none;
+}
+
+.branch-card__dots span {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.55);
+  transition: width var(--transition), background var(--transition);
+}
+
+.branch-card__dots span.is-active {
+  width: 18px;
+  background: var(--color-gold);
+}
+
+@media (min-width: 768px) {
+  .branch-card--featured {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .branch-card--featured .branch-card__body {
+    justify-content: center;
+    padding: 2rem 1.75rem;
+  }
+  .branch-card--featured .branch-card__actions .btn { white-space: nowrap; }
+}
+
+@media (min-width: 1024px) {
+  .branch-card--featured { grid-template-columns: 1.3fr 1fr; }
+  .branch-card__gallery::before { padding-top: 66.667%; }
+  .branch-card--featured .branch-card__body { padding: 2.5rem; }
+  .branch-card--featured .branch-card__name { font-size: 1.45rem; }
+  .branch-card--featured .branch-card__info { font-size: 0.92rem; }
+  .branch-card--featured .branch-card__actions .btn { flex: 0 1 auto; padding-left: 1.4rem; padding-right: 1.4rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .branch-card__track { scroll-behavior: auto; }
+}
+
 /* ================================================
    DIVISORES ORNAMENTALES ENTRE SECCIONES
 ================================================ */
@@ -3985,6 +4113,19 @@ main {
   font-size: 0.78rem;
   color: var(--color-text-light);
   line-height: 1.4;
+}
+.map-location-new {
+  display: inline-block;
+  margin-left: 0.35rem;
+  padding: 0.05rem 0.45rem;
+  border-radius: 4px;
+  background: var(--color-gold);
+  color: var(--color-primary);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  vertical-align: 0.12em;
 }
 
 /* ---- Respeto a preferencias de movimiento reducido ---- */

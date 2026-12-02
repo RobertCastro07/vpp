@@ -25,7 +25,7 @@ const SUCURSALES = [
   {
     id: 3,
     nombre: 'Albrook Mall — Pasillo Central',
-    descripcion: 'Pasillo central, frente a Zara planta superior.',
+    descripcion: 'Pasillo central, segundo piso, frente a Zara.',
     horario: 'Lun–Sáb: 10:00 a.m – 7:00 p.m | Dom y Feriados: 11:00 a.m – 6:00 p.m',
     whatsapp: '50760911977',
     maps: 'https://maps.google.com/?q=Albrook+Mall+Panama',
@@ -77,17 +77,77 @@ const SUCURSALES = [
   },
   {
     // Local a pie de calle (edificio con letrero propio), abierto desde oct 2026.
-    // PENDIENTE: referencia exacta del local, horario y WhatsApp propio de la sucursal.
-    // Mientras tanto se usa el WhatsApp central.
+    // PENDIENTE: horario y WhatsApp propio de la sucursal (mientras tanto, WhatsApp central).
     id: 9,
     nombre: 'Costa del Este',
-    descripcion: 'Costa del Este, Ciudad de Panamá.',
+    descripcion: 'Green Plaza, Av. Centenario, frente a Leonardo Pizza.',
     horario: 'Escríbenos por WhatsApp para confirmar el horario.',
     whatsapp: '50760964657',
     maps: 'https://maps.app.goo.gl/pAk8LXnZUUqg3zVq5',
     badge: '¡Nueva!',
+    // Con fotos, la tarjeta se muestra destacada (ancho completo + galería).
+    fotos: [
+      { src: 'images/sucursales/costa-del-este-1.webp', alt: 'Sala de exhibición de Visual Point Costa del Este con aros Kate Spade, Longchamp, Ferragamo y Nine West' },
+      { src: 'images/sucursales/costa-del-este-2.webp', alt: 'Kids Zone de Visual Point Costa del Este: aros para niños y área de juegos' },
+      { src: 'images/sucursales/costa-del-este-3.webp', alt: 'Examen visual con autorrefractómetro en Visual Point Costa del Este' },
+      { src: 'images/sucursales/costa-del-este-4.webp', alt: 'Prueba virtual de aros en pantalla táctil en Visual Point Costa del Este' },
+      { src: 'images/sucursales/costa-del-este-5.webp', alt: 'Simulador de tratamientos en cristales en la pantalla de Visual Point Costa del Este' },
+    ],
   },
 ];
+
+const CHEVRON_SVG = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
+
+function renderBranchGallery(s) {
+  const imgs = s.fotos.map(function (f, k) {
+    return `<img src="${f.src}" alt="${f.alt}" width="960" height="720" loading="lazy" decoding="async"${k ? ' aria-hidden="true"' : ''}>`;
+  }).join('');
+  const dots = s.fotos.map(function (_, k) {
+    return `<span class="${k === 0 ? 'is-active' : ''}"></span>`;
+  }).join('');
+  return `
+    <div class="branch-card__gallery" role="region" aria-roledescription="carrusel" aria-label="Fotos de la sucursal ${s.nombre}">
+      <div class="branch-card__track" tabindex="0">${imgs}</div>
+      <button type="button" class="branch-card__nav branch-card__nav--prev" aria-label="Foto anterior" disabled>${CHEVRON_SVG}</button>
+      <button type="button" class="branch-card__nav branch-card__nav--next" aria-label="Foto siguiente">${CHEVRON_SVG}</button>
+      <div class="branch-card__dots" aria-hidden="true">${dots}</div>
+    </div>`;
+}
+
+function initBranchGalleries(root) {
+  root.querySelectorAll('.branch-card__gallery').forEach(function (gal) {
+    const track = gal.querySelector('.branch-card__track');
+    const imgs = Array.prototype.slice.call(track.querySelectorAll('img'));
+    const dots = gal.querySelectorAll('.branch-card__dots span');
+    const prev = gal.querySelector('.branch-card__nav--prev');
+    const next = gal.querySelector('.branch-card__nav--next');
+
+    function current() {
+      return Math.round(track.scrollLeft / Math.max(1, track.clientWidth));
+    }
+    function sync() {
+      const i = current();
+      dots.forEach(function (d, k) { d.classList.toggle('is-active', k === i); });
+      imgs.forEach(function (img, k) {
+        if (k === i) img.removeAttribute('aria-hidden'); else img.setAttribute('aria-hidden', 'true');
+      });
+      prev.disabled = i <= 0;
+      next.disabled = i >= imgs.length - 1;
+    }
+    function go(delta) {
+      track.scrollTo({ left: (current() + delta) * track.clientWidth, behavior: 'smooth' });
+    }
+
+    prev.addEventListener('click', function () { go(-1); });
+    next.addEventListener('click', function () { go(1); });
+    let raf = 0;
+    track.addEventListener('scroll', function () {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(sync);
+    }, { passive: true });
+    window.addEventListener('resize', sync);
+  });
+}
 
 function renderBranchCards() {
   const container = document.getElementById('sucursales-grid');
@@ -98,9 +158,9 @@ function renderBranchCards() {
       ? `<span class="branch-card__badge">${s.badge}</span>`
       : '';
     const num = String(i + 1).padStart(2, '0');
+    const featured = Array.isArray(s.fotos) && s.fotos.length > 0;
 
-    return `
-      <article class="branch-card" data-aos="fade-up" data-aos-delay="${(i % 4) * 75}">
+    const content = `
         <span class="branch-card__num" aria-hidden="true">${num}</span>
         <div class="branch-card__pin" aria-hidden="true">
           <i class="fas fa-location-dot"></i>
@@ -125,11 +185,21 @@ function renderBranchCards() {
              class="btn btn--outline-gold">
             <i class="fas fa-map"></i> Cómo llegar
           </a>
-        </div>
-      </article>
-    `;
+        </div>`;
+
+    if (featured) {
+      return `
+      <article class="branch-card branch-card--featured" data-aos="fade-up">
+        ${renderBranchGallery(s)}
+        <div class="branch-card__body">${content}</div>
+      </article>`;
+    }
+    return `
+      <article class="branch-card" data-aos="fade-up" data-aos-delay="${(i % 4) * 75}">${content}
+      </article>`;
   }).join('');
 
+  initBranchGalleries(container);
   if (typeof AOS !== 'undefined') AOS.refresh();
 }
 

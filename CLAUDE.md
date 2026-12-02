@@ -263,7 +263,7 @@ const sucursales = [
   },
   {
     nombre: "Albrook Mall — Pasillo Central",
-    descripcion: "Pasillo central, frente a Zara planta superior.",
+    descripcion: "Pasillo central, segundo piso, frente a Zara.",
     horario: {
       lunesASabado: "10:00 a.m - 7:00 p.m",
       domingosFeriados: "11:00 a.m - 6:00 p.m"
@@ -317,7 +317,7 @@ const sucursales = [
   {
     nombre: "Costa del Este",
     // Local a pie de calle (edificio con letrero propio), abierto desde oct 2026. Correo: vppcostadeleste@gmail.com
-    descripcion: "PENDIENTE — dirección / referencia exacta",
+    descripcion: "Green Plaza, Av. Centenario, frente a Leonardo Pizza.",
     horario: "PENDIENTE",
     whatsapp: "PENDIENTE"  // mientras tanto el sitio usa el WhatsApp central 50760964657
     // Ubicación (de la invitación de inauguración, 20 oct 2026): 9.015088, -79.476425
@@ -329,6 +329,10 @@ const sucursales = [
 **⚠️ Nota:** Albrook Mall tiene DOS sucursales distintas. Mostrarlas separadas y claramente diferenciadas.
 
 **⚠️ Nota:** Costa Verde ya no existe como sucursal: se mudó a **Westland Mall** (Arraiján) el 29 de agosto de 2026, con el mismo equipo y la misma sociedad (VPP Costa Verde, S.A.). En el sitio aparece como "Westland Mall" con el badge "Antes en Costa Verde". No volver a poner "Costa Verde" ni "La Chorrera" como ubicación.
+
+**Estado (2026-12-02, fotos y direcciones):** las direcciones salen de la lista oficial de sucursales que pasó el usuario (Costa del Este: "Green Plaza, Av. Centenario, frente a Leonardo Pizza"; Albrook #1: "Segundo piso, frente a Zara"). Esa misma lista pone a Westland "Entre Do It y Banco General", que es la referencia vieja de Costa Verde; el sitio usa la de los posts del traslado ("Entrada 1, pasillo amarillo, al lado de la panadería Mambo, frente a Caja de Ahorros") hasta que el usuario confirme cuál es la correcta.
+
+**Fotos reales de sucursales:** una sucursal con `fotos: [{src, alt}]` en `js/sucursales.js` se muestra como tarjeta destacada (`.branch-card--featured`): ocupa la fila completa, con galería deslizable (scroll-snap + flechas + puntos) a la izquierda y los datos a la derecha; en móvil la galería va arriba. Hoy solo Costa del Este tiene fotos (`images/sucursales/costa-del-este-1..5.webp`, recortadas a 4:3, 960×720, <80KB, sacadas de la sesión profesional en la carpeta "Fotos CDE" del Drive). Para otra sucursal: mismo recorte y peso, y agregar `fotos`.
 
 **Estado (2026-12-02):** Costa Verde → Westland Mall actualizado en todo el sitio (pin del mapa en `js/main.js` es aproximado: 8.9295, -79.6975; verificar). Westland quedó sin horario en el JSON-LD hasta confirmarlo.
 
