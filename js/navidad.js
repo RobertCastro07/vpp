@@ -25,8 +25,10 @@
   var WA_CENTRAL = '50760964657';
   var WA_FIESTAS = 'Hola, busco lentes nuevos o un regalo para estas fiestas. ¿Me pueden ayudar?';
   var WA_REGALO = 'Hola, busco unos lentes de sol para regalar. ¿Qué opciones tienen?';
+  var WA_MAMA = 'Hola, busco unos lentes de sol para regalarle a mi mamá. ¿Qué opciones tienen?';
 
   function seguro(fn) { try { return fn(); } catch (e) { return null; } }
+  function wa(texto) { return 'https://wa.me/' + WA_CENTRAL + '?text=' + encodeURIComponent(texto); }
   var params = seguro(function () { return new URLSearchParams(window.location.search); });
 
   // ---- Fecha en Panamá (UTC-5, sin horario de verano) ----
@@ -60,18 +62,25 @@
   var quieto = seguro(function () { return localStorage.getItem('vp-navidad-quieto'); }) === '1';
 
   // ---- Textos según el día ----
+  // Devuelve { texto, wa, cta } — cta=true muestra una flecha (es una invitación)
   function saludoDelDia() {
-    if (mes === 12) {
-      if (dia <= 7) return 'Estrena lentes estas fiestas';
-      if (dia === 8) return '¡Feliz Día de las Madres!';
-      if (dia <= 23) return 'Estrena lentes para el 24 y el 31';
-      if (dia === 24) return '¡Feliz Nochebuena!';
-      if (dia === 25) return '¡Feliz Navidad!';
-      if (dia <= 30) return 'Recibe el ' + (anio + 1) + ' con lentes nuevos';
-      return '¡Feliz Año Nuevo!';
+    if (document.body.classList.contains('corp-standalone')) {
+      var corp = mes === 1 ? 'Empieza el ' + anio + ' cuidando la visión de tu equipo'
+                           : 'Cierra el año cuidando la visión de tu equipo';
+      var enlaceCorp = document.querySelector('a[href*="Programa%20Corporativo"]');
+      return { texto: corp, wa: enlaceCorp ? enlaceCorp.href : wa(WA_FIESTAS), cta: true };
     }
-    if (mes === 1) return dia === 6 ? '¡Feliz Día de Reyes!' : '¡Feliz ' + anio + '!';
-    return '¡Felices fiestas!';
+    if (mes === 12) {
+      if (dia <= 7) return { texto: 'Regálale a mamá unos lentes de sol', wa: wa(WA_MAMA), cta: true };
+      if (dia === 8) return { texto: '¡Feliz Día de las Madres!', wa: wa(WA_FIESTAS) };
+      if (dia <= 23) return { texto: 'Estrena lentes estas fiestas', wa: wa(WA_FIESTAS), cta: true };
+      if (dia === 24) return { texto: '¡Feliz Nochebuena!', wa: wa(WA_FIESTAS) };
+      if (dia === 25) return { texto: '¡Feliz Navidad!', wa: wa(WA_FIESTAS) };
+      if (dia <= 30) return { texto: 'Recibe el ' + (anio + 1) + ' con lentes nuevos', wa: wa(WA_FIESTAS), cta: true };
+      return { texto: '¡Feliz Año Nuevo!', wa: wa(WA_FIESTAS) };
+    }
+    if (mes === 1) return { texto: dia === 6 ? '¡Feliz Día de Reyes!' : '¡Feliz ' + anio + '!', wa: wa(WA_FIESTAS) };
+    return { texto: '¡Felices fiestas!', wa: wa(WA_FIESTAS) };
   }
 
   function textoFooter() {
@@ -147,6 +156,8 @@
       '<path class="xmas-wire" fill="none" d="' + d + '"/>' + grupos + nucleos + '</svg>';
   }
 
+  var alRedimensionar = []; // tareas que se repiten si cambia el ancho
+
   function montarGuirnalda(padre, clase) {
     var cont = document.createElement('div');
     cont.className = 'xmas-garland ' + clase;
@@ -155,60 +166,97 @@
     var h = movil ? 30 : 40, ancho = 0;
     function dibujar() {
       var w = Math.round(cont.clientWidth || window.innerWidth);
-      if (!w || w === ancho) return; // solo si cambia el ancho (no por la barra del navegador)
+      if (!w || w === ancho) return;
       ancho = w;
       cont.innerHTML = svgGuirnalda(w, h);
     }
     dibujar();
-    var t;
-    window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(dibujar, 200); });
+    alRedimensionar.push(dibujar);
   }
 
-  // ---- 1. Guirnalda bajo el menú (solo arriba de la página) ----
-  function guirnaldaMenu() {
-    var navbar = document.getElementById('navbar');
-    if (navbar) montarGuirnalda(navbar, 'xmas-garland--nav');
+  // ---- Geometría: dónde hay texto (para no taparlo) ----
+  var SEL_TEXTO = 'h1, h2, h3, p, li, label';
+  var SEL_CAJA = '.btn, .hero__badge, .xmas-greeting, input, select, textarea, .map-badge';
+
+  function cajasDeTexto(host) {
+    var cajas = [];
+    host.querySelectorAll(SEL_TEXTO).forEach(function (el) {
+      if (el.closest('.xmas-ornaments, .xmas-sparkles')) return;
+      var rango = document.createRange();
+      rango.selectNodeContents(el);
+      Array.prototype.forEach.call(rango.getClientRects(), function (r) { if (r.width && r.height) cajas.push(r); });
+    });
+    host.querySelectorAll(SEL_CAJA).forEach(function (el) {
+      var r = el.getBoundingClientRect();
+      if (r.width && r.height) cajas.push(r);
+    });
+    return cajas;
   }
 
-  // ---- 2. Destellos y luces desenfocadas en secciones oscuras ----
+  function choca(r, cajas, margen) {
+    return cajas.some(function (c) {
+      return r.left - margen < c.right && r.right + margen > c.left && r.top - margen < c.bottom && r.bottom + margen > c.top;
+    });
+  }
+
+  // ---- Destellos en secciones oscuras, lejos del texto ----
   function rnd(a, b) { return a + Math.random() * (b - a); }
 
   function destellos(host, total) {
-    if (host.querySelector('.xmas-sparkles')) return;
+    if (host.querySelector(':scope > .xmas-sparkles')) return;
     host.classList.add('xmas-host');
     var capa = document.createElement('div');
     capa.className = 'xmas-sparkles';
     capa.setAttribute('aria-hidden', 'true');
     var html = '';
     for (var i = 0; i < total; i++) {
-      var pos = 'left:' + rnd(2, 97).toFixed(1) + '%;top:' + rnd(6, 92).toFixed(1) + '%;';
-      if (i % 3 === 2) {
-        var s = Math.round(rnd(16, 40));
-        html += '<span class="xmas-bokeh" style="' + pos + 'width:' + s + 'px;height:' + s + 'px;' +
-          'animation-duration:' + rnd(12, 20).toFixed(1) + 's;animation-delay:-' + rnd(0, 20).toFixed(1) + 's;' +
-          '--dx:' + Math.round(rnd(-15, 15)) + 'px;--dy:' + Math.round(rnd(-18, 6)) + 'px"></span>';
-      } else {
-        var s2 = Math.round(rnd(5, 10));
-        html += '<span class="xmas-sparkle" style="' + pos + 'width:' + s2 + 'px;height:' + s2 + 'px;' +
-          'animation-duration:' + rnd(2.8, 5.6).toFixed(1) + 's;animation-delay:-' + rnd(0, 6).toFixed(1) + 's"></span>';
-      }
+      var s = Math.round(rnd(8, 12));
+      html += '<span class="xmas-sparkle" style="width:' + s + 'px;height:' + s + 'px;' +
+        'animation-duration:' + rnd(4, 7).toFixed(1) + 's;animation-delay:-' + rnd(0, 7).toFixed(1) + 's"></span>';
     }
     capa.innerHTML = html;
     var overlay = host.querySelector(':scope > .hero__overlay');
     if (overlay) host.insertBefore(capa, overlay.nextSibling);
     else host.insertBefore(capa, host.firstChild);
 
-    // Pausar cuando la sección no está a la vista
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (e) {
-        capa.classList.toggle('xmas-fuera', !e[0].isIntersecting);
-      }).observe(host);
+    function ubicar() {
+      var hr = host.getBoundingClientRect();
+      if (!hr.width || !hr.height) return;
+      var cajas = cajasDeTexto(host);
+      var esInicio = host.matches('.hero:not(.hero--compact)') && window.innerWidth >= 1024;
+      capa.querySelectorAll('.xmas-sparkle').forEach(function (el) {
+        var s = el.offsetWidth || 10, puesto = false;
+        for (var intento = 0; intento < 30 && !puesto; intento++) {
+          var x = rnd(0.02, 0.97) * hr.width, y = rnd(0.06, 0.92) * hr.height;
+          if (esInicio && x > hr.width * 0.66) continue; // no sobre el rostro de la foto
+          var r = { left: hr.left + x, top: hr.top + y, right: hr.left + x + s, bottom: hr.top + y + s };
+          if (choca(r, cajas, 16)) continue;
+          el.style.left = x.toFixed(0) + 'px';
+          el.style.top = y.toFixed(0) + 'px';
+          el.style.display = '';
+          puesto = true;
+        }
+        if (!puesto) el.style.display = 'none';
+      });
     }
+    ubicar();
+    alRedimensionar.push(ubicar);
+    observarVisibilidad(host);
   }
 
-  // ---- 3. Instalación colgante en el hero ----
+  // Pausa todas las animaciones de una sección cuando no está a la vista
+  function observarVisibilidad(host) {
+    if (!('IntersectionObserver' in window) || host.__xmasObs) return;
+    host.__xmasObs = new IntersectionObserver(function (entradas) {
+      var ultima = entradas[entradas.length - 1];
+      host.classList.toggle('xmas-fuera', !ultima.isIntersecting);
+    });
+    host.__xmasObs.observe(host);
+  }
+
+  // ---- Instalación colgante en el hero (se oculta la pieza que tape texto) ----
   function instalacion(host) {
-    if (host.querySelector('.xmas-ornaments')) return;
+    if (host.querySelector(':scope > .xmas-ornaments')) return;
     var cont = document.createElement('div');
     cont.className = 'xmas-ornaments';
     cont.setAttribute('aria-hidden', 'true');
@@ -221,19 +269,41 @@
       '<span class="xmas-strand xmas-strand--c"></span>';
     var capa = host.querySelector(':scope > .xmas-sparkles');
     host.insertBefore(cont, capa ? capa.nextSibling : host.firstChild);
+
+    function revisar() {
+      var cajas = cajasDeTexto(host);
+      cont.querySelectorAll('.xmas-ornament, .xmas-strand').forEach(function (pieza) {
+        pieza.classList.remove('xmas-oculto');
+        var r = pieza.getBoundingClientRect();
+        if (r.width && choca(r, cajas, 10)) pieza.classList.add('xmas-oculto');
+      });
+    }
+    revisar();
+    alRedimensionar.push(revisar);
   }
 
-  // Saludo del día en su propia línea, encima del contenido del hero
+  // Saludo del día: en su propia línea y tocable (abre WhatsApp)
   function saludo(host) {
     var contenido = host.querySelector('.hero__content');
     if (!contenido || contenido.querySelector('.xmas-greeting')) return;
-    var p = document.createElement('p');
-    p.className = 'xmas-greeting';
-    p.innerHTML = destelloSimple(11) + '<span>' + saludoDelDia() + '</span>' + destelloSimple(11);
-    contenido.insertBefore(p, contenido.firstChild);
+    var s = saludoDelDia();
+    var a = document.createElement('a');
+    a.className = 'xmas-greeting';
+    a.href = s.wa;
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    a.innerHTML = destelloSimple(12) + '<span>' + s.texto + (s.cta ? ' <span aria-hidden="true">→</span>' : '') + '</span>';
+    contenido.insertBefore(a, contenido.firstChild);
   }
 
-  // ---- 4. Detalles en el resto del sitio ----
+  // ---- Resto del sitio ----
+  function guirnaldasSuperiores() {
+    var navbar = document.getElementById('navbar');
+    if (navbar) montarGuirnalda(navbar, 'xmas-garland--nav');
+    var corp = document.querySelector('.corp-topbar');
+    if (corp) montarGuirnalda(corp, 'xmas-garland--corp');
+  }
+
   function brilloPromo() {
     var bar = document.getElementById('promo-bar') || document.querySelector('.promo-bar');
     if (!bar || bar.querySelector('.xmas-foil')) return;
@@ -245,29 +315,41 @@
 
   function seccionFinal() {
     document.querySelectorAll('.cta-section').forEach(function (cta) {
+      if (cta.querySelector(':scope > .xmas-garland')) return;
       montarGuirnalda(cta, 'xmas-garland--cta');
-      destellos(cta, movil ? 6 : 10);
+      destellos(cta, movil ? 4 : 6);
     });
   }
 
+  // Solo los enlaces genéricos (sin mensaje o con "…sus servicios"); los que tienen
+  // su propio contexto (promo, sucursal, corporativo, CTA de citas) no se tocan.
   function whatsappFestivo() {
-    var sel = '.whatsapp-float, .cta-section a[href*="wa.me/' + WA_CENTRAL + '"], .footer a[href*="wa.me/' + WA_CENTRAL + '"]';
-    document.querySelectorAll(sel).forEach(function (a) {
-      a.href = 'https://wa.me/' + WA_CENTRAL + '?text=' + encodeURIComponent(WA_FIESTAS);
+    if (document.body.classList.contains('corp-standalone')) return; // página B2B: sin mensaje de compras
+    document.querySelectorAll('a[href*="wa.me/' + WA_CENTRAL + '"]').forEach(function (a) {
+      if (a.closest('.cta-section, .xmas-greeting, .xmas-gift')) return;
+      var texto = decodeURIComponent((a.href.split('text=')[1] || '').replace(/\+/g, ' '));
+      if (texto && texto.indexOf('sobre sus servicios') === -1) return;
+      a.href = wa(WA_FIESTAS);
     });
   }
 
   function ideaRegalo() {
     var card = document.querySelector('.svc-card--featured');
     if (!card || card.querySelector('.xmas-gift')) return;
+    var boton = card.querySelector('.btn');
     var a = document.createElement('a');
     a.className = 'xmas-gift';
-    a.href = 'https://wa.me/' + WA_CENTRAL + '?text=' + encodeURIComponent(WA_REGALO);
+    a.href = wa(WA_REGALO);
     a.target = '_blank';
     a.rel = 'noopener noreferrer';
     a.innerHTML = '<i class="fas fa-gift" aria-hidden="true"></i>' +
-      '<span><strong>Ideal para regalar:</strong> lentes de sol. Busco un regalo</span><span aria-hidden="true">→</span>';
-    card.appendChild(a);
+      '<span>¿Buscas un regalo? Unos lentes de sol de marca nunca fallan <span aria-hidden="true">→</span></span>';
+    if (boton) {
+      card.insertBefore(a, boton);
+      boton.style.marginTop = '0.9rem';
+    } else {
+      card.appendChild(a);
+    }
   }
 
   function avisoSucursales() {
@@ -285,49 +367,79 @@
   }
 
   function footer() {
-    var bottom = document.querySelector('.footer__bottom .container');
-    if (!bottom || bottom.querySelector('.xmas-footer')) return;
+    if (document.querySelector('.xmas-footer')) return null;
     var p = document.createElement('p');
     p.className = 'xmas-footer';
     p.innerHTML = destelloSimple(10) + '<span>' + textoFooter() + '</span>' + destelloSimple(10);
-    bottom.insertBefore(p, bottom.firstChild);
-
-    if (reducido) return; // ya está todo quieto
-    var b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'xmas-pausa';
-    function pintar() {
-      b.setAttribute('aria-pressed', quieto ? 'true' : 'false');
-      b.textContent = quieto ? 'Reanudar animaciones navideñas' : 'Pausar animaciones navideñas';
-    }
-    b.addEventListener('click', function () {
-      quieto = !quieto;
-      root.classList.toggle('navidad-quieto', quieto);
-      seguro(function () { localStorage.setItem('vp-navidad-quieto', quieto ? '1' : '0'); });
-      pintar();
-    });
-    pintar();
-    p.insertAdjacentElement('afterend', b);
+    var bottom = document.querySelector('.footer__bottom .container');
+    var copyCorp = document.querySelector('.corp-footer__copy');
+    if (bottom) bottom.insertBefore(p, bottom.firstChild);
+    else if (copyCorp) copyCorp.parentNode.insertBefore(p, copyCorp);
+    else return null;
+    return p;
   }
 
-  // ---- Arranque: decorar solo cuando el CSS ya cargó ----
+  // Control de pausa (WCAG 2.2.2): uno visible en el pie y otro al inicio,
+  // invisible hasta que recibe el foco con el teclado.
+  function controlesPausa(despuesDe) {
+    if (reducido) return; // con movimiento reducido ya está todo quieto
+    var botones = [];
+    function crear(clase) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = clase;
+      b.textContent = 'Pausar animaciones navideñas';
+      b.addEventListener('click', function () {
+        quieto = !quieto;
+        root.classList.toggle('navidad-quieto', quieto);
+        seguro(function () { localStorage.setItem('vp-navidad-quieto', quieto ? '1' : '0'); });
+        botones.forEach(function (x) { x.setAttribute('aria-pressed', quieto ? 'true' : 'false'); });
+      });
+      b.setAttribute('aria-pressed', quieto ? 'true' : 'false');
+      botones.push(b);
+      return b;
+    }
+    document.body.insertBefore(crear('xmas-pausa xmas-pausa--salto'), document.body.firstChild);
+    var visible = crear('xmas-pausa');
+    if (despuesDe) despuesDe.insertAdjacentElement('afterend', visible);
+    else (document.querySelector('footer') || document.body).appendChild(visible);
+  }
+
+  // ---- Arranque: decorar solo cuando el CSS cargó y el DOM está listo ----
   var listo = false;
   function decorar() {
     if (listo) return;
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', decorar);
+      return;
+    }
     listo = true;
-    guirnaldaMenu();
-    var heroes = document.querySelectorAll('.hero, main > section.section--dark:first-child');
-    heroes.forEach(function (h) {
-      destellos(h, movil ? 9 : 16);
-      instalacion(h);
-      saludo(h);
-    });
+    guirnaldasSuperiores();
     brilloPromo();
+    document.querySelectorAll('.hero, main > section.section--dark:first-child').forEach(function (h) {
+      saludo(h);
+      destellos(h, movil ? 5 : 8);
+      instalacion(h);
+    });
     seccionFinal();
     whatsappFestivo();
     ideaRegalo();
     avisoSucursales();
-    footer();
+    controlesPausa(footer());
+
+    // Recalcular posiciones al cambiar el ancho, al cargar las fuentes y
+    // cuando terminan las animaciones de entrada (AOS).
+    function recalcular() { alRedimensionar.forEach(function (fn) { fn(); }); }
+    var t, anchoPrevio = window.innerWidth;
+    window.addEventListener('resize', function () {
+      if (window.innerWidth === anchoPrevio) return; // la barra del navegador móvil no cuenta
+      anchoPrevio = window.innerWidth;
+      clearTimeout(t);
+      t = setTimeout(recalcular, 200);
+    });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(recalcular);
+    setTimeout(recalcular, 1600);
+    setTimeout(recalcular, 3200);
   }
 
   var script = document.currentScript || document.querySelector('script[src*="navidad.js"]');
