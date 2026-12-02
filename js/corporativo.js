@@ -272,7 +272,7 @@
     if (boton) {
       boton.addEventListener('click', function () {
         var pausado = sec.classList.toggle('is-paused');
-        boton.setAttribute('aria-pressed', pausado ? 'true' : 'false');
+        boton.setAttribute('data-paused', pausado ? 'true' : 'false');
         if (etiqueta) etiqueta.textContent = pausado ? 'Reanudar' : 'Pausar';
       });
     }
@@ -501,7 +501,25 @@
       timer = setInterval(siguiente, CICLO);
     }
     function pausarAuto() { clearInterval(timer); timer = 0; sec.classList.remove('is-auto'); }
-    function detenerAuto() { auto = false; pausarAuto(); }
+    // Botón Pausar / Reanudar del recorrido automático (WCAG 2.2.2)
+    var toggle = $('[data-cx-face-toggle]', sec);
+    var toggleTxt = $('[data-cx-face-label]', sec);
+    function marcarToggle() {
+      if (!toggle) return;
+      toggle.setAttribute('data-paused', auto ? 'false' : 'true');
+      if (toggleTxt) toggleTxt.textContent = auto ? 'Pausar' : 'Reanudar';
+    }
+    function detenerAuto() { auto = false; pausarAuto(); marcarToggle(); }
+    if (toggle) {
+      if (reduced) toggle.hidden = true;
+      toggle.addEventListener('click', function () {
+        if (auto) { detenerAuto(); return; }
+        auto = true;
+        marcarToggle();
+        siguiente();
+        iniciarAuto();
+      });
+    }
     sec.addEventListener('focusin', function (e) { if (e.target.closest('.cx-shapes')) detenerAuto(); });
 
     var inicial = $('.cx-shape[aria-pressed="true"]', sec) || botones[0];
