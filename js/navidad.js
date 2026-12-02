@@ -176,7 +176,7 @@
   }
 
   // ---- Geometría: dónde hay texto (para no taparlo) ----
-  var SEL_CAJA = '.btn, .hero__badge, input, select, textarea, .map-badge';
+  var SEL_CAJA = '.btn, .hero__badge, .hero__eyebrow, input, select, textarea, .map-badge';
 
   // Rectángulos de las letras de verdad (nodo por nodo): los títulos usan <span>
   // en bloque, y medir el bloque daba anchos de 700px que escondían adornos de más.
@@ -238,7 +238,7 @@
       function libre(x, y, s) {
         if (x + s > hr.width || y + s > hr.height) return false;
         if (esInicio && x > hr.width * 0.66) return false; // no sobre el rostro de la foto
-        if (esCorp && y > hr.height * 0.25) return false;  // solo arriba, sobre las personas no
+        if (esCorp && y > hr.height * 0.15) return false;  // solo la franja de arriba, nunca sobre las personas
         var r = { left: hr.left + x, top: hr.top + y, right: hr.left + x + s, bottom: hr.top + y + s };
         return !choca(r, cajas, 16);
       }
@@ -332,7 +332,7 @@
       el.rel = 'noopener noreferrer';
       el.setAttribute('aria-label', s.texto + ': escríbenos por WhatsApp (se abre en una pestaña nueva)');
     }
-    el.innerHTML = destelloSimple(12) + '<span>' + s.texto + (s.cta ? ' <span aria-hidden="true">→</span>' : '') + '</span>';
+    el.innerHTML = destelloSimple(12) + '<span>' + s.texto + (s.cta ? '\u00a0<span aria-hidden="true">→</span>' : '') + '</span>';
     contenido.insertBefore(el, contenido.firstChild);
   }
 
@@ -386,7 +386,7 @@
     a.target = '_blank';
     a.rel = 'noopener noreferrer';
     a.innerHTML = '<i class="fas fa-gift" aria-hidden="true"></i>' +
-      '<span>¿Buscas un regalo? Unos lentes de sol de marca nunca fallan <span aria-hidden="true">→</span></span>';
+      '<span>¿Buscas un regalo? Unos lentes de sol de marca nunca fallan\u00a0<span aria-hidden="true">→</span></span>';
     if (boton) {
       card.insertBefore(a, boton);
       boton.style.marginTop = '0.9rem';
