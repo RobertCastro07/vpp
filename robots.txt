@@ -4,5 +4,7 @@ Disallow: /productos.html
 Disallow: /productos
 Disallow: /presentacion-vpp.html
 Disallow: /presentacion-vpp
+Disallow: /programa-empresarial.html
+Disallow: /programa-empresarial
 
 Sitemap: https://visualpointopticas.com/sitemap.xml

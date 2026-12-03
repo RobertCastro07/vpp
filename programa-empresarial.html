@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1920">
+<meta name="robots" content="noindex, nofollow">
+<title>Programa Empresarial de Salud Visual · Visual Point Panamá</title>
+<meta name="author" content="Ópticas Visual Point Panamá">
+<meta name="description" content="Jornadas de salud visual en su empresa: diagnóstico, corrección y prevención">
+<meta name="subject" content="Jornadas de salud visual en su empresa: diagnóstico, corrección y prevención">
+<meta name="keywords" content="salud visual, óptica, empresas, colaboradores, Panamá, Visual Point">
+<meta name="creator" content="Visual Point Panamá">
+<!--
+  Presentación "Programa Empresarial de Salud Visual" (16 páginas, 1920×1080).
+  Es la fuente del PDF programa-empresarial.pdf. No es una página pública del sitio
+  (noindex y bloqueada en robots.txt). Para regenerar el PDF, ver CLAUDE.md.
+  Tipografía: Montserrat (títulos, cifras, etiquetas) + Open Sans (texto), sin itálicas.
+-->
+<style>
+@font-face { font-family: 'Montserrat'; font-style: normal; font-weight: 400 800; src: url('fonts/montserrat-latin-variable.woff2') format('woff2'); }
+@font-face { font-family: 'Open Sans'; font-style: normal; font-weight: 400 600; src: url('fonts/opensans-latin-variable.woff2') format('woff2'); }
+
+@page { size: 1920px 1080px; margin: 0; }
+
+:root {
+  --ink: #0f0e0d;
+  --ink-2: #1b1917;
+  --ivory: #f4f0e8;
+  --ivory-2: #e9e3d6;
+  --gold: #F5C800;
+  --gold-deep: #C9A800;
+  --muted: #5c574f;
+  --muted-inv: rgba(244, 240, 232, 0.74);
+  --line: rgba(15, 14, 13, 0.16);
+  --line-inv: rgba(244, 240, 232, 0.16);
+  --head: 'Montserrat', 'Segoe UI', Arial, sans-serif;
+  --sans: 'Open Sans', 'Segoe UI', Arial, sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font-family: var(--sans); color: var(--ink); background: #3a3733; -webkit-font-smoothing: antialiased; }
+img { display: block; }
+a { color: inherit; text-decoration: none; }
+ul, ol { list-style: none; }
+h1, h2, h3, p { font-weight: inherit; }
+
+/* ---------- Página ---------- */
+.s {
+  position: relative;
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+  break-after: page;
+  page-break-after: always;
+}
+.s:last-child { break-after: auto; page-break-after: auto; }
+@media screen {
+  body { padding: 40px 0; }
+  .s { margin: 0 auto 40px; box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35); }
+}
+.s--ink { background: var(--ink); color: var(--ivory); --lg-a: var(--gold); --lg-t: var(--ivory); }
+.s--ivory { background: var(--ivory); color: var(--ink); --lg-a: var(--gold); --lg-t: var(--ink); }
+.s--gold { background: var(--gold); color: var(--ink); --lg-a: var(--ink); --lg-t: var(--ink); }
+
+/* Logo (símbolo con arco y texto en colores por página) */
+.lg-a { fill: var(--lg-a); }
+.lg-t { fill: var(--lg-t); }
+.logo { display: block; width: 174px; height: 61px; overflow: visible; }
+
+/* Encabezado de cada página */
+.top {
+  position: absolute;
+  left: 120px; right: 120px; top: 56px;
+  height: 61px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.where {
+  font: 700 18px/1 var(--head);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+.where__n { font-weight: 800; letter-spacing: 0.06em; }
+.where__n span { opacity: 0.5; font-weight: 600; }
+
+/* ---------- Tipografía ---------- */
+.label {
+  font: 700 19px/1.25 var(--head);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.label--dot { display: inline-flex; align-items: center; gap: 14px; }
+.label--dot::before { content: ''; width: 11px; height: 11px; border-radius: 50%; background: var(--gold); }
+.h2 {
+  font: 800 92px/1.06 var(--head);
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+.lead { font: 400 29px/1.5 var(--sans); }
+.s--ink .lead { color: var(--muted-inv); }
+.s--ivory .lead { color: var(--muted); }
+.gold { color: var(--gold); }
+.mark {
+  background-image: linear-gradient(var(--gold), var(--gold));
+  background-repeat: no-repeat;
+  background-position: 0 86%;
+  background-size: 100% 0.32em;
+  padding: 0 0.04em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.num-tag { font: 700 19px/1 var(--head); letter-spacing: 0.08em; }
+
+/* ======================================================
+   01 · PORTADA
+====================================================== */
+.p1__copy { position: absolute; left: 120px; top: 228px; width: 820px; }
+.p1__title {
+  margin-top: 40px;
+  font: 800 152px/0.98 var(--head);
+  letter-spacing: -0.035em;
+}
+.p1__title span { display: block; }
+.p1__lead { margin-top: 48px; max-width: 700px; font-size: 32px; }
+.dial { position: absolute; color: var(--ivory); }
+.dial__photo { position: absolute; left: 15.15%; top: 15.15%; width: 69.7%; height: 69.7%; border-radius: 50%; overflow: hidden; }
+.dial__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+.dial svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.p1 .dial { left: 970px; top: 82px; width: 860px; height: 860px; }
+.cx-dial__ring { fill: none; stroke: currentColor; stroke-opacity: 0.3; stroke-width: 1.2; }
+.cx-dial__minor { fill: none; stroke: currentColor; stroke-opacity: 0.34; stroke-width: 1.2; }
+.cx-dial__mid { fill: none; stroke: currentColor; stroke-opacity: 0.58; stroke-width: 1.4; }
+.cx-dial__major { fill: none; stroke: var(--dial-accent, currentColor); stroke-width: 2.4; }
+.cx-dial__nums text { fill: currentColor; fill-opacity: 0.7; font: 600 14px var(--head); text-anchor: middle; dominant-baseline: central; }
+.dial__arc { fill: none; stroke: var(--gold); stroke-width: 3; stroke-linecap: round; }
+.p1 .dial { --dial-accent: var(--gold); }
+.p1__logo { position: absolute; left: 120px; bottom: 76px; width: 236px; height: 83px; }
+.p1__social { position: absolute; right: 120px; bottom: 76px; text-align: right; font: 600 21px/1.6 var(--sans); }
+.p1__social .k { font: 700 15px/1 var(--head); letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted-inv); margin-right: 12px; }
+
+/* ======================================================
+   02 · EL RETO
+====================================================== */
+.p2__head { position: absolute; left: 120px; top: 208px; width: 1420px; }
+.p2__sub { margin-top: 34px; }
+.snellen { position: absolute; right: 120px; top: 196px; width: 130px; display: flex; flex-direction: column; align-items: center; gap: 24px; }
+.snellen svg { display: block; fill: var(--ink); }
+.snellen svg:nth-child(1) { width: 128px; }
+.snellen svg:nth-child(2) { width: 80px; transform: rotate(90deg); }
+.snellen svg:nth-child(3) { width: 52px; transform: rotate(180deg); }
+.snellen svg:nth-child(4) { width: 34px; transform: rotate(270deg); }
+.stats { position: absolute; left: 120px; right: 120px; top: 600px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 90px; }
+.stat { position: relative; padding-top: 44px; border-top: 1.5px solid var(--line); }
+.stat::before { content: ''; position: absolute; left: 0; top: -3px; width: 64px; height: 4px; background: var(--gold); }
+.stat__num { font: 800 150px/0.9 var(--head); letter-spacing: -0.04em; display: flex; align-items: baseline; gap: 14px; white-space: nowrap; }
+.stat__num small { font: 700 40px/1 var(--head); letter-spacing: -0.01em; }
+.stat__num sup { font: 800 64px/1 var(--head); align-self: flex-start; margin-left: -6px; }
+.stat__txt { margin-top: 34px; font: 400 26px/1.5 var(--sans); }
+.source { margin-top: 20px; font: 600 19px/1.4 var(--sans); color: var(--muted); }
+
+/* ======================================================
+   03 · EL PROGRAMA
+====================================================== */
+.p3__copy { position: absolute; left: 120px; top: 196px; width: 1000px; }
+.p3__copy .lead { margin-top: 34px; max-width: 880px; }
+.pills { display: flex; gap: 16px; margin-top: 40px; }
+.pill { font: 600 22px/1 var(--head); padding: 17px 26px; border: 1.5px solid rgba(244, 240, 232, 0.4); border-radius: 999px; }
+.arch { position: absolute; overflow: hidden; border-radius: 999px 999px 0 0; }
+.arch img { width: 100%; height: 100%; object-fit: cover; }
+.p3 .arch { left: 1236px; top: 150px; width: 564px; height: 580px; }
+.steps { position: absolute; left: 120px; right: 120px; top: 796px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 48px; }
+.steps::before { content: ''; position: absolute; left: 0; right: 0; top: 7px; height: 2px; background: var(--gold); }
+.step { position: relative; padding-top: 50px; }
+.step::before { content: ''; position: absolute; left: 0; top: 0; width: 16px; height: 16px; border-radius: 50%; background: var(--gold); }
+.step .num-tag { color: var(--gold); }
+.step h3 { margin-top: 14px; font: 700 33px/1.2 var(--head); letter-spacing: -0.01em; }
+.step p { margin-top: 12px; font: 400 22px/1.5 var(--sans); color: var(--muted-inv); }
+
+/* ======================================================
+   04 · ERGONOMÍA VISUAL
+====================================================== */
+.p4__head { position: absolute; left: 120px; top: 204px; width: 1120px; }
+.side { position: absolute; right: 120px; width: 540px; font: 400 25px/1.55 var(--sans); }
+.s--ivory .side { color: var(--muted); }
+.s--ink .side { color: var(--muted-inv); }
+.p4 .side { top: 262px; }
+.c20 { position: absolute; left: 120px; right: 120px; top: 468px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 90px; }
+.c20 article { position: relative; padding-top: 40px; border-top: 1.5px solid var(--line); }
+.c20__top { display: flex; align-items: center; justify-content: space-between; }
+.c20__num { font: 800 184px/0.86 var(--head); letter-spacing: -0.05em; }
+.c20__ico { width: 118px; height: 118px; overflow: visible; }
+.c20__ico--eye { width: 170px; height: 72px; }
+.c20 .label { margin-top: 26px; }
+.c20__cap { margin-top: 10px; font: 600 31px/1.3 var(--head); letter-spacing: -0.01em; }
+.ico-track { fill: none; stroke: var(--ink); stroke-opacity: 0.16; stroke-width: 5; }
+.ico-sweep { fill: none; stroke: var(--gold); stroke-width: 5; stroke-dasharray: 34 100; stroke-linecap: round; transform: rotate(-90deg); transform-origin: 32px 32px; }
+.ico-hand { stroke: var(--ink); stroke-width: 4; stroke-linecap: round; }
+.ico-pin { fill: var(--ink); }
+.ico-line { fill: none; stroke: var(--ink); stroke-width: 3; }
+.ico-dash { stroke: var(--ink); stroke-width: 2.5; stroke-dasharray: 3 5; }
+.ico-target { fill: var(--gold); stroke: var(--ink); stroke-width: 2; }
+.ico-txt { font: 700 11px var(--head); fill: var(--ink); text-anchor: middle; }
+.ico-txt--big { font: 800 17px var(--head); }
+.ico-rays path { stroke: var(--gold); stroke-width: 4; stroke-linecap: round; }
+.includes { position: absolute; left: 120px; right: 120px; bottom: 72px; padding-top: 28px; border-top: 1.5px solid var(--line); }
+.includes .label { color: var(--muted); }
+.includes ul { display: flex; gap: 64px; margin-top: 16px; font: 600 26px/1.3 var(--sans); }
+.includes li { display: flex; align-items: center; gap: 14px; white-space: nowrap; }
+.includes li::before { content: ''; width: 12px; height: 12px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 1.5px var(--ink); }
+
+/* ======================================================
+   05 · BENEFICIOS
+====================================================== */
+.p5__head { position: absolute; left: 120px; top: 190px; width: 1100px; }
+.p5 .side { top: 236px; width: 500px; }
+.bento {
+  position: absolute; left: 120px; right: 120px; top: 432px; height: 560px;
+  display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: 1fr 1fr;
+  border: 2px solid var(--ink);
+}
+.tile { position: relative; padding: 26px 32px 30px; border-right: 2px solid var(--ink); border-bottom: 2px solid var(--ink); display: flex; flex-direction: column; }
+.tile:nth-child(3), .tile:nth-child(6) { border-right: 0; }
+.tile:nth-child(n+4) { border-bottom: 0; }
+.tile--ink { background: var(--ink); color: var(--ivory); }
+.tile--w2 { grid-column: span 2; }
+.tile .num-tag { font-size: 17px; opacity: 0.7; }
+.tile__ico { position: absolute; right: 30px; top: 24px; width: 46px; height: 46px; }
+.tile__big { font: 800 170px/0.82 var(--head); letter-spacing: -0.05em; }
+.tile__big small { font-size: 0.42em; letter-spacing: -0.02em; vertical-align: 0.95em; margin-left: 4px; }
+.tile__title { font: 700 40px/1.12 var(--head); letter-spacing: -0.015em; }
+.tile__txt { font: 400 22px/1.45 var(--sans); }
+.tile--ink .tile__txt { color: var(--muted-inv); }
+.t1 { flex-direction: row; align-items: flex-end; gap: 36px; }
+.t1 .num-tag { position: absolute; left: 32px; top: 26px; }
+.t1 .tile__big { color: var(--gold); font-size: 210px; }
+.t1 .tile__txt { max-width: 330px; margin-bottom: 8px; }
+.t2 .tile__big { margin-top: auto; font-size: 150px; }
+.t2 .tile__big small { vertical-align: 0.75em; margin: 0 4px 0 0; font-size: 0.5em; }
+.t2 .tile__txt, .t4 .tile__txt, .t6 .tile__txt { margin-top: 14px; }
+.t3 .tile__title, .t4 .tile__title, .t6 .tile__title { margin-top: auto; }
+.t5 { flex-direction: row; align-items: flex-end; gap: 40px; }
+.t5 .num-tag { position: absolute; left: 32px; top: 26px; }
+.t5 .tile__big { font-size: 190px; white-space: nowrap; }
+.t5 .tile__big small { font: 700 52px/1 var(--head); vertical-align: 0.4em; margin: 0 10px; letter-spacing: 0; }
+.t5__copy { margin-bottom: 8px; }
+.t5__copy .tile__txt { margin-top: 10px; max-width: 330px; }
+
+/* ======================================================
+   06 · CLIENTES
+====================================================== */
+.p6__head { position: absolute; left: 120px; top: 214px; width: 1100px; }
+.p6 .side { top: 222px; width: 500px; }
+.names { position: absolute; left: 120px; right: 120px; top: 468px; font: 700 84px/1.3 var(--head); letter-spacing: -0.025em; }
+.names p { white-space: nowrap; }
+.names i { font-style: normal; color: var(--gold); margin: 0 0.28em; }
+.p6__foot { position: absolute; left: 120px; right: 120px; bottom: 74px; padding-top: 30px; border-top: 1.5px solid var(--line-inv); color: var(--muted-inv); }
+
+/* ======================================================
+   07 · QUIÉNES SOMOS
+====================================================== */
+.p7 .arch { left: 120px; top: 186px; width: 640px; height: 720px; }
+.p7__copy { position: absolute; left: 880px; right: 120px; top: 196px; }
+.p7__copy .lead { margin-top: 36px; max-width: 900px; font-size: 27px; }
+.creds { margin-top: 44px; padding-top: 38px; border-top: 1.5px solid var(--line); display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; }
+.creds svg { width: 52px; height: 52px; fill: none; stroke: var(--ink); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.creds p { margin-top: 18px; font: 600 25px/1.3 var(--head); }
+
+/* ======================================================
+   08 · MISIÓN Y VISIÓN
+====================================================== */
+.p8__frame { position: absolute; inset: 0; width: 1920px; height: 1080px; fill: none; stroke: var(--ivory); stroke-width: 2.5; }
+.p8__frame .dot { fill: var(--gold); stroke: none; }
+.lens { position: absolute; top: 290px; width: 620px; height: 620px; border-radius: 50%; border: 2.5px solid var(--ivory); display: flex; flex-direction: column; align-items: center; justify-content: flex-start; text-align: center; padding: 150px 84px 0; background: radial-gradient(circle at 50% 40%, #232120, #141312 72%); }
+.lens--l { left: 290px; }
+.lens--r { left: 1010px; }
+.lens h2 { font: 700 64px/1.1 var(--head); letter-spacing: -0.02em; color: var(--gold); }
+.lens p { margin-top: 26px; font: 400 25px/1.55 var(--sans); color: var(--ivory); }
+
+/* ======================================================
+   09 · SUCURSALES
+====================================================== */
+.p9__copy { position: absolute; left: 120px; top: 150px; width: 700px; }
+.p9__nine { font: 800 250px/0.8 var(--head); letter-spacing: -0.05em; }
+.p9__title { margin-top: 22px; font: 800 58px/1.1 var(--head); letter-spacing: -0.02em; }
+.branches { margin-top: 38px; }
+.branches .label { font-size: 17px; margin-bottom: 12px; }
+.branches li { font: 400 24px/1.62 var(--sans); }
+.branches b { font-weight: 600; }
+.badge { display: inline-block; margin-left: 10px; padding: 6px 12px 5px; border-radius: 999px; background: var(--ink); color: var(--gold); font: 800 13px/1 var(--head); letter-spacing: 0.12em; text-transform: uppercase; vertical-align: 3px; }
+.branches__row { display: flex; gap: 90px; margin-top: 26px; }
+.p9__foot { position: absolute; left: 120px; bottom: 70px; font: 700 18px/1 var(--head); letter-spacing: 0.12em; text-transform: uppercase; padding-bottom: 8px; border-bottom: 2px solid var(--ink); }
+.map { position: absolute; left: 800px; top: 300px; width: 1040px; height: auto; overflow: visible; }
+.map .prov { fill: var(--ink); fill-opacity: 0.09; stroke: var(--gold); stroke-width: 3; stroke-linejoin: round; }
+.map .prov--on { fill-opacity: 1; }
+.map .lead-line { stroke: var(--ink); stroke-width: 2.4; }
+.map .pin circle { fill: var(--gold); stroke: var(--ink); stroke-width: 3.5; }
+.map .pin text { font: 800 26px var(--head); fill: var(--ink); text-anchor: middle; dominant-baseline: central; }
+.map .city { font: 700 36px var(--head); fill: var(--ink); }
+.map .sea { font: 600 30px var(--sans); fill: var(--ink); fill-opacity: 0.6; }
+
+/* ======================================================
+   10 · PRODUCTOS
+====================================================== */
+.p10__bg { position: absolute; inset: -40px; width: 2000px; height: 1160px; object-fit: cover; opacity: 0.55; }
+.p10__shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(15, 14, 13, 0.96) 0%, rgba(15, 14, 13, 0.9) 40%, rgba(15, 14, 13, 0.45) 75%, rgba(15, 14, 13, 0.55) 100%); }
+.p10__copy { position: absolute; left: 120px; top: 160px; width: 900px; }
+.p10__big { font: 800 290px/0.84 var(--head); letter-spacing: -0.055em; }
+.p10__big span { color: var(--gold); font-size: 0.55em; vertical-align: 0.6em; margin-right: 6px; }
+.p10__title { margin-top: 30px; font: 800 66px/1.08 var(--head); letter-spacing: -0.02em; }
+.p10__copy .lead { margin-top: 26px; max-width: 760px; font-size: 26px; }
+.guar { display: flex; gap: 56px; margin-top: 40px; }
+.guar li { padding-left: 22px; border-left: 3px solid var(--gold); }
+.guar strong { display: block; font: 800 46px/1 var(--head); letter-spacing: -0.02em; }
+.guar span { display: block; margin-top: 10px; font: 400 21px/1.3 var(--sans); color: var(--muted-inv); }
+.p10 .dial { left: 1100px; top: 190px; width: 620px; height: 620px; --dial-accent: var(--gold); color: var(--gold); }
+.p10 .dial__photo { box-shadow: 0 0 0 3px var(--gold); }
+.p10 .dial__photo img { object-position: 50% 50%; }
+.values { position: absolute; left: 0; right: 0; bottom: 46px; height: 84px; display: flex; align-items: center; justify-content: space-between; padding: 0 120px; border-top: 1.5px solid var(--line-inv); border-bottom: 1.5px solid var(--line-inv); background: rgba(15, 14, 13, 0.6); font: 700 20px/1 var(--head); letter-spacing: 0.22em; text-transform: uppercase; }
+.values i { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); }
+
+/* ======================================================
+   11 · VARIEDAD DE AROS
+====================================================== */
+.p11__head { position: absolute; left: 120px; top: 186px; }
+.frames { position: absolute; left: 120px; right: 120px; top: 330px; display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 80px; row-gap: 40px; }
+.frame__img { height: 190px; display: flex; align-items: center; justify-content: flex-start; }
+.frame__img img { max-width: 440px; max-height: 190px; width: auto; height: auto; }
+.frame h3 { margin-top: 18px; font: 700 32px/1.2 var(--head); letter-spacing: -0.01em; }
+.frame p { margin-top: 8px; font: 400 21px/1.5 var(--sans); color: var(--muted); }
+
+/* ======================================================
+   12 · ASESORÍA DE IMAGEN
+====================================================== */
+.face { position: absolute; left: 120px; top: 200px; width: 760px; height: 608px; overflow: visible; }
+.face .outline { fill: rgba(244, 240, 232, 0.05); stroke: var(--ivory); stroke-width: 2.5; }
+.face .axis { stroke: var(--ivory); stroke-opacity: 0.28; stroke-width: 1.5; stroke-dasharray: 4 6; }
+.face .guide { stroke: var(--ivory); stroke-opacity: 0.4; stroke-width: 1.5; stroke-dasharray: 5 6; }
+.face .span { stroke: var(--gold); stroke-width: 2; }
+.face .span-dot { fill: var(--gold); }
+.face .gl { fill: rgba(245, 200, 0, 0.12); stroke: var(--gold); stroke-width: 4.5; stroke-linejoin: round; }
+.face .gl-line { fill: none; }
+.face text { font: 700 19px var(--head); fill: var(--ivory); fill-opacity: 0.8; letter-spacing: 0.1em; }
+.face__cap { position: absolute; left: 120px; top: 846px; width: 456px; text-align: center; display: flex; align-items: baseline; justify-content: center; gap: 16px; }
+.face__cap .label { color: var(--muted-inv); }
+.face__cap strong { font: 700 44px/1 var(--head); color: var(--gold); }
+.p12__copy { position: absolute; left: 900px; right: 120px; top: 192px; }
+.p12__copy .h2 { font-size: 84px; }
+.p12__copy .lead { margin-top: 28px; font-size: 25px; }
+.shapes { margin-top: 30px; display: grid; grid-template-columns: 1fr 1fr; column-gap: 56px; }
+.shape { display: flex; gap: 22px; align-items: flex-start; padding: 20px 0; border-top: 1.5px solid var(--line-inv); }
+.shape svg { flex: none; width: 52px; height: 62px; overflow: visible; }
+.shape svg .o { fill: none; stroke: var(--ivory); stroke-width: 2; vector-effect: non-scaling-stroke; }
+.shape svg .g { fill: none; stroke: var(--gold); stroke-width: 2; vector-effect: non-scaling-stroke; }
+.shape .num-tag { font-size: 15px; color: var(--gold); }
+.shape h3 { margin-top: 6px; font: 700 28px/1.15 var(--head); }
+.shape p { margin-top: 6px; font: 400 20px/1.42 var(--sans); color: var(--muted-inv); }
+
+/* ======================================================
+   13 · EXPERIENCIA
+====================================================== */
+.p13__head { position: absolute; left: 120px; top: 196px; width: 620px; }
+.p13__head .h2 { font-size: 80px; text-wrap: nowrap; }
+.p13__note { position: absolute; left: 120px; top: 760px; width: 560px; font: 400 26px/1.55 var(--sans); color: var(--muted); }
+.exp { position: absolute; left: 770px; right: 120px; top: 164px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 42px; }
+.exp .arch { position: relative; width: 100%; height: 560px; }
+.exp .num-tag { display: block; margin-top: 28px; color: var(--gold-deep); }
+.exp h3 { margin-top: 10px; font: 700 31px/1.2 var(--head); letter-spacing: -0.01em; }
+.exp p { margin-top: 10px; font: 400 21px/1.5 var(--sans); color: var(--muted); }
+
+/* ======================================================
+   14 · ACOMPAÑAMIENTO
+====================================================== */
+.phone { position: absolute; left: 230px; top: 150px; width: 400px; height: 840px; border-radius: 64px; background: #050505; padding: 16px; box-shadow: 0 0 0 2px #2c2a27; }
+.phone__screen { position: relative; width: 100%; height: 100%; border-radius: 50px; overflow: hidden; background: #efe9dd; display: flex; flex-direction: column; color: var(--ink); }
+.phone__notch { position: absolute; left: 50%; top: 14px; width: 120px; height: 34px; margin-left: -60px; border-radius: 20px; background: #050505; }
+.phone__head { padding: 68px 22px 16px; background: #faf7f0; display: flex; align-items: center; gap: 14px; border-bottom: 1px solid rgba(15, 14, 13, 0.08); }
+.phone__av { width: 46px; height: 46px; border-radius: 50%; background: var(--gold); display: grid; place-items: center; font: 800 17px/1 var(--head); }
+.phone__name { font: 700 19px/1.2 var(--head); }
+.phone__name small { display: block; margin-top: 3px; font: 400 15px/1.2 var(--sans); color: var(--muted); }
+.chat { flex: 1; padding: 26px 18px; display: flex; flex-direction: column; justify-content: flex-end; gap: 14px; }
+.bubble { align-self: flex-start; max-width: 300px; padding: 13px 17px; border-radius: 4px 18px 18px 18px; background: #fff; font: 400 19px/1.4 var(--sans); box-shadow: 0 1px 0 rgba(15, 14, 13, 0.08); }
+.composer { display: flex; align-items: center; gap: 12px; padding: 12px 16px 26px; background: #faf7f0; }
+.composer span { flex: 1; height: 50px; border-radius: 25px; background: #fff; border: 1px solid rgba(15, 14, 13, 0.12); padding: 0 20px; display: flex; align-items: center; font: 400 18px var(--sans); color: #8a8378; }
+.composer b { width: 50px; height: 50px; border-radius: 50%; background: var(--gold); display: grid; place-items: center; }
+.p14__copy { position: absolute; left: 770px; right: 120px; top: 196px; }
+.p14__copy .h2 { font-size: 80px; text-wrap: nowrap; }
+.follow { margin-top: 56px; border-top: 1.5px solid var(--line-inv); }
+.follow li { display: grid; grid-template-columns: 90px 1fr; padding: 30px 0; border-bottom: 1.5px solid var(--line-inv); }
+.follow .num-tag { color: var(--gold); padding-top: 12px; }
+.follow h3 { font: 700 40px/1.15 var(--head); letter-spacing: -0.015em; }
+.follow p { margin-top: 10px; font: 400 23px/1.5 var(--sans); color: var(--muted-inv); }
+
+/* ======================================================
+   15 · CONTACTO
+====================================================== */
+.p15__copy { position: absolute; left: 120px; top: 190px; width: 1000px; }
+.p15__copy .lead { margin-top: 26px; max-width: 760px; font-size: 28px; }
+.contact { margin-top: 40px; width: 900px; border-top: 1.5px solid var(--line); }
+.contact li { display: flex; align-items: center; gap: 22px; height: 74px; border-bottom: 1.5px solid var(--line); font: 600 26px/1 var(--sans); }
+.contact svg { flex: none; width: 30px; height: 30px; fill: none; stroke: var(--ink); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.contact .wa { display: inline-block; padding: 7px 14px 6px; border-radius: 999px; background: var(--gold); font: 700 16px/1 var(--head); letter-spacing: 0.04em; }
+.contact .sep { width: 7px; height: 7px; border-radius: 50%; background: var(--muted); opacity: 0.6; }
+.contact .alt { font-weight: 400; color: var(--muted); }
+.doctor { margin-top: 38px; display: flex; align-items: baseline; gap: 20px; }
+.doctor strong { font: 700 44px/1 var(--head); letter-spacing: -0.015em; }
+.doctor .label { color: var(--muted); }
+.qr { position: absolute; left: 1250px; top: 250px; width: 480px; display: block; }
+.qr__box { position: relative; display: block; width: 480px; height: 480px; padding: 40px; border-radius: 44px; background: #fffdf8; box-shadow: 0 0 0 1.5px rgba(15, 14, 13, 0.1); }
+.qr__box svg { display: block; width: 100%; height: 100%; }
+.qr__dot { position: absolute; left: 50%; top: 50%; width: 60px; height: 60px; margin: -30px 0 0 -30px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 7px #fffdf8, 0 0 0 10px var(--ink); }
+.qr .label { margin-top: 30px; justify-content: center; display: flex; }
+
+/* ======================================================
+   16 · GRACIAS
+====================================================== */
+.p16 .dial { left: 435px; top: 85px; width: 1050px; height: 1050px; color: var(--ink); opacity: 0.22; }
+.p16__copy { position: absolute; left: 0; right: 0; top: 260px; text-align: center; }
+.p16__title { font: 800 150px/1.02 var(--head); letter-spacing: -0.035em; }
+.p16__logo { width: 300px; height: 106px; margin: 64px auto 0; }
+.p16__motto { margin-top: 26px; }
+.p16__foot { position: absolute; left: 0; right: 0; bottom: 66px; display: flex; justify-content: center; align-items: center; gap: 26px; font: 600 22px/1 var(--sans); }
+.p16__foot i { width: 6px; height: 6px; border-radius: 50%; background: var(--ink); opacity: 0.5; }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="vp-logo" viewBox="0 72 1200 418"><path class="lg-a" fill-rule="evenodd" d="M521.79 77.25c-48.97 4.66-62.94 6.66-93.91 13.44-57.92 12.68-120.5 35.12-168.58 60.46-23.8 12.55-43.53 24.4-43.53 26.14 0 .38.24.69.53.69s5.6-2.3 11.77-5.13c26.56-12.14 43.74-18.96 67.18-26.67 63.46-20.88 151.42-36.17 230.84-40.13 14.85-.73 47.71-.73 60.24 0 12.1.72 31.74 2.33 41.26 3.39 9.02 1 42.02 6.52 57.2 9.57 67.97 13.67 142.5 36 226.8 68 18.63 7.06 30.34 11.22 31.63 11.22.56 0 1.01-.22 1.01-.49 0-1.12-9.45-7.37-29.1-19.24-58.1-35.07-117.89-61.38-178.96-78.75C702.66 90.22 659 82.1 623.54 78.8c-6.13-.58-13.42-1.28-16.2-1.58-2.81-.3-20.7-.62-40.25-.73-31.67-.17-36.2-.1-45.3.77m-336.4 142.18c-6.97 2.28-10.8 8.9-8.91 15.36 2.04 6.96 9.08 10.5 16.56 8.32 4.36-1.27 6.8-4.1 8.03-9.3 1.23-5.24-1.53-10.7-6.78-13.4-2.17-1.12-6.89-1.64-8.9-.98m4.56 55.54c-2.36.37-9.15.86-15.06 1.1-9.64.39-10.9.54-12.15 1.47-1.5 1.12-2.16 3.9-1.15 4.92.33.33 3.32.67 7.25.82l6.68.25.48 2.79c.55 3.3.5 51.66-.07 64.03l-.4 8.6-6.7.15c-7.55.16-7.94.37-7.64 4.06l.16 1.88 26.45.12 26.45.14v-2.44c0-1.34-.27-2.7-.6-3.04-.42-.41-2.78-.6-7.3-.6h-6.67l-.28-40.89c-.15-22.48-.42-41.62-.61-42.52-.33-1.55-.47-1.64-2.44-1.58a72 72 0 0 0-6.4.74"/><path class="lg-t" fill-rule="evenodd" d="m560.67 212.08-15.3.52v3.09c0 1.7.22 3.42.47 3.82.55.86 4.65 1.44 10.52 1.5l4.18.05.25 136.97-6.57.35c-8.45.45-8.85.68-8.85 5.08v3.28h57.16l-.01-3.16c0-1.74-.22-3.5-.47-3.9-.35-.55-2.3-.86-7.5-1.22l-7.04-.48-.33-16.23c-.18-8.93-.34-31.6-.35-50.38-.02-34.88-.65-72.39-1.28-76.28-.23-1.38-.71-2.36-1.35-2.7-1.5-.8-6.8-.87-23.53-.3m-456.08.77c-.14.21-.41 1.8-.6 3.52-.35 3.07-.33 3.15 1 3.66.75.28 4.7.53 8.8.54 7.15.03 11.87.46 12.57 1.15.42.43-4.22 14.6-19.16 58.51-13.46 39.54-13.38 39.33-14.05 38.66-.25-.26-8.52-22.32-18.36-49.03l-17.9-48.56 11.38-.39c6.27-.2 11.48-.47 11.59-.58s.01-1.76-.22-3.66l-.41-3.47-35.94-.12c-29.1-.11-36.12 0-36.86.53-.55.41-1 1.58-1.17 2.99-.4 3.6.35 3.9 11.13 4.28l8.88.32 4.03 10.67c2.22 5.87 13.88 36.85 25.91 68.85s22.73 59.88 23.77 61.97c2.05 4.07 4.04 6.57 5.24 6.57 2.38 0 2.05.89 27.8-75.12 13.47-39.76 21.34-62.55 23.75-68.8 1.67-4.3 2.02-4.41 14.4-4.7l10.24-.24v-7.95h-27.79c-15.28 0-27.9.18-28.03.4m566.06-.06c-.19.18-.34 2-.34 4.04v3.71h23.78v138.1h-22.26v8.1h75.88v-7.97l-11.6-.37-11.61-.37-.03-20.06a1342 1342 0 0 0-.36-30.3l-.33-10.24h12.4c28.8 0 41.42-2.74 52.41-11.37 9.95-7.82 15.35-18.64 15.4-30.87.04-11.63-4.39-21.48-13.44-29.9a37.5 37.5 0 0 0-13.92-8.59c-7.74-2.9-10.46-3.21-31.86-3.75-22.4-.55-73.62-.67-74.12-.16m274.27 5.5c-3.53 1.1-7.05 3.72-8.76 6.49a12.9 12.9 0 0 0-.55 12.2c2.39 4.89 7.26 8.06 12.41 8.07 2.7.01 3.77-.26 6-1.48 3.53-1.95 6.46-5.31 7.41-8.53.94-3.17.94-4.07 0-7.22-1.02-3.47-3.7-6.42-7.48-8.25-3.97-1.92-6.08-2.22-9.03-1.29m-220.99 36.73v34.46l13.03-.28c14.04-.3 17.58-.8 22.89-3.18 7.45-3.35 11.81-12.11 13.7-27.53 1.94-16-3.83-31.32-13.46-35.73-3.68-1.69-9.08-2.18-24.14-2.2h-12.02Zm402.46-1.97a224 224 0 0 0-.49 11.92c-.12 5.37-.3 9.84-.4 9.94s-4.4.36-9.54.6l-9.35.43-.15 3.87-.15 3.87 9.58.37 9.58.36.3 8.67c.17 4.76.43 17.2.59 27.63.32 21.85.9 32.04 2 35.76 1.48 5 6.8 9.53 13.66 11.6 4.45 1.36 15.24 1.24 20.63-.23 8.83-2.4 15.47-7.48 18.75-14.34 3.18-6.67 2.87-9.52-1.04-9.52-2.18 0-3.62 1.4-5.72 5.57-3.2 6.32-9.5 11.12-14.64 11.12-2.52 0-3.73-.63-6.73-3.46l-1.9-1.8v-71.63h26.35l-.15-3.92-.14-3.92-12.78-.44-12.77-.44v-5.63c0-3.1-.15-8.53-.33-12.08l-.33-6.45h-24.57Zm-875.8 20.36c-6.2 1.58-9.29 3.3-13.54 7.58-6.36 6.38-9.23 13.6-8.66 21.8.6 8.61 2.66 13.73 7.16 17.85 5.16 4.72 11.59 7.2 28.32 10.95 18.37 4.12 20.27 4.89 21.54 8.74.77 2.35.3 6.56-1.05 9.2-3.42 6.7-12.38 11.15-21 10.45-8.82-.72-16.25-5.3-21.65-13.37-2.98-4.45-6.43-11.33-6.79-13.55-.36-2.25-1.47-2.83-5.1-2.64l-2.89.15v35.92l2.91.15c3.07.16 3.74-.23 6.02-3.51 1.2-1.74 4.35-1.47 9.89.83 8.29 3.45 10.52 4.2 14.54 4.8 22.76 3.45 42.56-19.37 35.4-40.8-3-8.96-10.83-16.34-20.93-19.7-2.66-.88-9.84-2.68-15.96-4-12.56-2.69-15.97-3.8-17.43-5.64-2.96-3.78-1.08-9.63 4.29-13.33 8-5.5 20.16-4.94 27.4 1.25 2.56 2.2 5.28 6.23 7.05 10.47.73 1.76 2.1 3.95 3.03 4.86 1.42 1.37 2.08 1.64 4.03 1.64h2.34l-.19-12.77c-.2-13.94-.41-15.05-2.84-15.05-1.57 0-3.86 1.37-4.97 2.96-1.05 1.5-1.72 1.39-5.95-.94a41 41 0 0 0-13.9-4.8c-5.41-.94-5.37-.94-11.07.5m599.55-.22c-9.56 1.29-17.32 5.15-25.09 12.48-9.55 9.01-14.46 19.7-15 32.65-.67 16.35 4.78 28.8 17.09 39.04 8.86 7.38 14.98 10.02 25.37 10.94 8.48.76 15.13.1 20.2-2.02 16.99-7.07 29.1-21.62 32.36-38.88.94-4.98.34-14.58-1.26-20.1-2.7-9.33-7.97-17.72-14.86-23.67-4.29-3.7-12.94-8.04-18.83-9.45-5.04-1.2-14.8-1.7-19.98-1m196.86.3c-7.27 1.56-11.5 4.16-18.95 11.68-4.16 4.21-5.12 4.98-4.84 3.84.52-2.04.38-12.27-.19-14.07l-.48-1.52-4.75.13c-9.86.27-33.97 2.06-34.47 2.57-.29.28-.64 2.13-.78 4.1l-.25 3.57h16.32v74.8l-7.31.16c-4.54.1-7.53.38-7.89.73-.8.81-1.37 3.75-1 5.25.28 1.15.62 1.3 3.82 1.62 1.94.2 14.37.23 27.63.05l24.1-.3.31-1.51c.16-.83.3-2.28.3-3.22 0-2.27-.7-2.5-8.8-2.97l-6.5-.38.26-22.31c.27-23.57.68-28.43 2.9-34.36 4.15-11.1 14.63-19.75 23.92-19.75 3.29 0 5.18 1.03 6.37 3.46 1.06 2.16 1.51 15.78 1.55 46.4l.03 27.2h-6.48c-8.03 0-8.3.15-8.1 4.31l.16 3.02 22.51.42c12.38.23 25.09.26 28.23.07 5.5-.33 5.75-.39 6.2-1.6.32-.82.3-1.95-.03-3.2-.68-2.5-1.82-2.87-10.2-3.31l-6.4-.35-.28-6.13c-.15-3.37-.52-17.06-.81-30.41s-.77-25.65-1.05-27.32c-1.6-9.6-10.57-18.63-20.59-20.76a38 38 0 0 0-14.46.09m-567.93.25c-18.77 1.66-31.4 10.54-31.51 22.14-.04 4.86 1.9 7.67 7.22 10.4 2.4 1.25 5.95.83 8.97-1.04 4.84-3.01 5.51-5.68 3.7-14.63-1.14-5.55-1.15-5.81-.28-6.77 2.23-2.46 12.27-4.13 19.08-3.17 2.27.33 4.84 1 5.7 1.48 2.24 1.29 3.78 4.74 4.36 9.78.64 5.55.64 17.47 0 18.66-.77 1.44-4.06 2.38-13.16 3.8-19.47 3.04-28.4 6.64-35.5 14.32a22 22 0 0 0-6.1 12.76c-1.14 7.78 1.28 15.47 6.3 19.97a27 27 0 0 0 4.11 3.13c7.78 4.02 20.38 4.2 28.93.42 3.44-1.52 6.46-3.57 11.68-7.94 2.25-1.9 4.3-3.45 4.55-3.45.24 0 1.42 1.8 2.61 4.02 4.09 7.57 8.43 10.14 17.13 10.14 7.68 0 12.2-2.1 15.74-7.3 2.92-4.32 3.98-10.4 1.8-10.4-.45 0-2.13 1.24-3.72 2.75-1.59 1.52-3.5 2.91-4.25 3.1a3.76 3.76 0 0 1-4.41-2.18c-.38-.92-.71-10.2-.98-27.2-.54-34.5-1.22-40.4-5.2-45.05-3.5-4.1-11.3-6.8-22.42-7.77-6.63-.59-7.43-.59-14.35.03m471.37-.06c-2.38.7-11.46 1.53-20.38 1.85-4.72.17-8.96.5-9.42.73-1.7.87-1.66 6.1.06 7.02.48.26 3.84.62 7.46.82l6.6.34.37 23.94c.39 25.3.01 44.3-.95 47.23-.8 2.47-2.29 3.03-7.94 3.04-6.29 0-6.78.35-6.8 4.64v3.2l27.57-.18c15.16-.1 27.67-.27 27.8-.38.11-.12.31-1.57.43-3.22.2-2.82.14-3.05-1-3.49-.68-.25-4.01-.63-7.4-.83l-6.17-.37-.01-31.93c-.02-42.88-.55-50.1-3.86-51.8-1.44-.73-4.83-1.07-6.36-.61m-641.81 5.27c0 4.49.44 4.84 6.03 4.84 5.37 0 7.4.63 8.42 2.6 1.11 2.15 1.7 10.16 1.72 23.45.02 15.31.94 40.51 1.55 42.75 1.17 4.31 7.83 10.93 13.58 13.5 6.2 2.77 15.86 3.57 22.74 1.88 5.04-1.23 11.94-4.7 16.78-8.44l4.3-3.33.25 5.15.25 5.15h39.96v-3.14c0-1.82-.27-3.4-.63-3.77-.37-.37-3.32-.85-7.19-1.16l-6.56-.53-.01-25.55c-.01-14.05-.17-32.54-.35-41.1l-.34-15.55H366.8v8.1h17.7v3.16c0 1.73-.23 10.67-.5 19.85-.96 32.68-2.04 37.36-10.56 45.8-5.5 5.46-8.52 7.04-14.18 7.43-7.5.51-7.97-.58-8.65-20.1-.26-7.37-.48-23.99-.5-36.93 0-12.93-.15-24.37-.32-25.41l-.32-1.9h-40.84Zm544.66 2.86a17 17 0 0 0-9.56 4.45c-4.3 3.83-4.21 3.06-4.21 33.45 0 24.14.08 26.82.91 29.5 1.77 5.75 6.77 9.53 14 10.58 8.94 1.3 16.36-2.14 19.58-9.08 1.01-2.16 1.31-3.93 1.7-9.86 1.02-15.94.28-45.68-1.27-50.81-.97-3.2-3.11-5.22-7.14-6.73-2.47-.92-8.92-2.12-10.59-1.97-.27.03-1.82.24-3.42.47m-371.51 39.9c-1.45.22-4.1 1.1-5.88 1.93-6.4 3-9.71 7.4-10.4 13.85-.82 7.72 1.16 13.86 5.42 16.85 2.01 1.4 2.54 1.54 6.33 1.53 3.36 0 4.59-.23 6.63-1.24 3.9-1.93 9.1-7.14 11.03-11.07l1.64-3.35v-8.94c0-4.92-.16-9.11-.36-9.31-.54-.54-11.4-.74-14.41-.25m-86.4 56.07a174 174 0 0 0-12.52 8.38c-.49.38-.88 1.1-.88 1.59 0 .82.4.87 4.42.59 10.8-.77 18.18-4.47 17.14-8.61-.88-3.53-3.97-4.27-8.17-1.95m151.93 14.92c-2.54 1.94-3.23 3.5-2.73 6.17.5 2.7 2.74 4.8 5.07 4.8 2.67 0 5.16-1.2 6.06-2.96 1.67-3.22.56-6.47-2.94-8.63-2.27-1.4-2.9-1.33-5.46.62m-163.1.32c-13.9 2.22-25.02 12.01-28.62 25.18-1.6 5.83-1.59 17 .01 22.63Q358.95 452.6 368 459c7.38 5.25 11.87 6.59 22.08 6.61 6.3.02 7.87-.14 11.13-1.16 11.34-3.52 19.5-12.03 23.35-24.36 1.02-3.29 1.18-4.8 1.16-11.38-.01-6.98-.13-7.92-1.42-11.64-1.94-5.55-3.95-8.89-7.86-13.03-5.15-5.46-10.67-8.9-16.4-10.23-4-.93-12.38-1.35-15.83-.8m407.64 1.04c-.82.34-1.14.9-1.14 1.99 0 1.78 1.56 3.08 3.7 3.08 4.48 0 4.65 1.12 4.65 29.84 0 25.8-.23 28.45-2.63 30.34a5.5 5.5 0 0 1-2.9 1.02c-1.97 0-2.82.79-2.82 2.62 0 2.47 1.13 2.7 13.66 2.7s13.66-.23 13.66-2.7c0-1.78-.84-2.62-2.6-2.62-2.47 0-3.99-.91-4.83-2.9-.6-1.43-.86-4.4-1.05-12.07l-.26-10.17 10.31-.36c10.86-.37 15.87-1.1 19.43-2.83 3.14-1.52 7.1-5.73 8.98-9.54 1.5-3.05 1.63-3.74 1.63-8.15 0-4.18-.18-5.2-1.36-7.73-1.58-3.37-5.83-7.86-8.96-9.45-1.18-.6-3.9-1.58-6.03-2.16-3.53-.96-5.52-1.07-22.09-1.23-10.89-.1-18.67.03-19.35.32m374.87.73c-3.12 1.45-9.37 5.6-11.67 7.76-3.31 3.1-1.84 3.67 5.57 2.18 7.21-1.45 10.84-2.83 12.95-4.93 1.4-1.4 1.64-1.93 1.35-3.08-.85-3.4-3.64-4.05-8.2-1.93m-653.85 4.2c-.45.5-1.38 2.46-2.07 4.38-2.13 5.87-6.59 11.37-9.88 12.2-1.91.48-2.59 1.2-2.59 2.78 0 2.01 1.08 2.63 5.07 2.92l3.53.25.03 17c0 9.36.2 18 .44 19.2.51 2.65 3.84 6.32 6.59 7.27 2.52.86 9.34.7 12.8-.3 1.6-.46 3.7-1.54 4.67-2.4 1.46-1.28 1.78-1.9 1.78-3.53 0-2.42-.37-2.45-4.69-.43q-8.64 4.05-11.31-2.2c-.8-1.86-.94-4.12-1.1-18.37l-.19-16.25 6.56-.2c4.48-.15 6.82-.43 7.38-.89 1.15-.95 1.05-3.43-.16-4.08-.54-.29-3.81-.52-7.27-.52h-6.3l-.24-7.46c-.3-9.3-1.05-11.58-3.05-9.36m-129.47 1.08c-6.37 2.1-11.17 6.4-14.23 12.74-2.64 5.5-3.52 9.75-3.5 16.9 0 7.18 1.12 12.06 3.98 17.5 2.7 5.13 5.73 8.12 10.57 10.43 3.96 1.88 4.17 1.93 9.87 1.93 5.54 0 6-.09 9.13-1.63 10.75-5.3 16.18-18.67 14.15-34.81q-2.14-17.1-13.59-22.4c-3.87-1.8-11.95-2.12-16.38-.66m426.03 14.02v13.95l9.99-.17c9.57-.17 10.09-.23 12.27-1.44 5.56-3.11 8.07-11.78 5.31-18.37-2.44-5.85-7.96-7.92-21.12-7.93h-6.45Zm-361.68.55c-.42.14-2.47.89-4.56 1.66a39 39 0 0 1-6.22 1.76c-1.94.28-2.52.6-2.9 1.58a3.7 3.7 0 0 0 0 2.42q.68 1.84 7 1.84h1.77l-.3 26.69c-.28 25.2-.5 28.85-1.8 30.89-.24.36-1.74.84-3.34 1.06-1.6.21-3.1.7-3.32 1.07-.71 1.15.37 2.35 2.4 2.7 3.15.51 20.98.35 23.03-.22 3.3-.91 2.1-3.5-1.63-3.5-2.92 0-4.95-1.25-5.54-3.38-.5-1.8-.8-18.38-.33-18.38.11 0 2 .92 4.17 2.06 4.56 2.37 9.34 3.23 15.09 2.73 8.56-.75 15.84-7.4 18.78-17.18 1.27-4.23 1.27-14 0-18.2-1.32-4.35-2.63-6.67-5.45-9.65-3.06-3.25-7.05-5.13-12.27-5.79-5.34-.68-8.07-.03-14.41 3.41-2.95 1.6-5.51 2.98-5.68 3.06-.18.08-.48-1.06-.66-2.54a13 13 0 0 0-.7-3.24c-.45-.72-2.16-1.18-3.13-.85m103.61.17c-9.45 1.6-15.82 5.58-12.85 8.05.4.33 1.98.73 3.5.89 2.27.23 2.83.48 3.07 1.36.52 1.9.96 23.68.57 28.27-.42 5.04-.82 5.67-4.12 6.5-2.29.58-3.74 1.97-3.74 3.57 0 1.8 1.76 2.05 12.6 1.84 11.6-.22 13.33-.61 13.6-3.06.18-1.45.13-1.48-4.07-2.15-1.2-.2-2.19-.74-2.68-1.49-1.2-1.83-1.71-10.11-1.73-27.98-.02-18.36.45-16.58-4.15-15.8m39.23-.03c-5.99.92-10.33 3.13-14.5 7.36-8.12 8.27-9.2 22.08-2.53 32.55 2.34 3.69 6.3 7.38 9.71 9.05 2.71 1.33 3.14 1.39 10.67 1.39h7.84l3.54-1.77c4.8-2.4 10.37-7.75 10.37-9.95 0-1.84-1-2.86-2.34-2.37-.52.19-2.32 1.4-3.98 2.7-4.06 3.14-6.3 4.37-9.71 5.37-7.07 2.05-13.56-.95-17.03-7.88-4.1-8.18-3.61-18.86 1.12-25.07 3.31-4.34 10.64-7.2 14.42-5.6.87.37 3.99 3.2 6.93 6.3 4.52 4.77 5.58 5.64 6.87 5.64 4.28 0 5.17-6.64 1.47-10.96-4.2-4.9-14.72-8.01-22.85-6.76m52.4.04c-5.17.56-9.05 2.11-12.06 4.82-2.96 2.66-4.62 5.79-4.62 8.7q0 6.67 5.72 4.47c1.91-.74 2.35-1.26 4.4-5.22 2.67-5.17 4.15-6.37 8.8-7.18q12.96-2.26 12.95 11.84c0 3.16.75 2.83-8.6 3.8-18.14 1.9-28.86 9.3-26.8 18.5.75 3.33 1.67 4.88 4.25 7.15 2.83 2.5 6.43 3.68 11.12 3.68 4.75 0 8.28-.96 14.84-4.06l5.39-2.53 2.56 2.46c4.12 3.98 4.47 4.13 9.76 4.13 6.1 0 8.03-.74 8.5-3.29.49-2.58-.08-2.96-3.51-2.32-3.7.68-5.18.12-6.23-2.35-.63-1.5-.88-4.85-1.19-15.81-.44-16.27-.78-17.97-4.37-21.8-3.23-3.45-6.2-4.48-15.08-5.22-1.11-.1-3.74.01-5.83.23m463.37-.01c-4.71.63-6.22 1.17-11.27 4.09l-4.5 2.6-2.39-2.35c-3.16-3.12-6.46-4.35-11.64-4.35-5.05 0-9.28 1.29-13.95 4.27l-3.55 2.25-.42-2.63c-.24-1.44-.67-2.91-.95-3.26-.86-1.05-4.16-.72-9.33.94-5.4 1.73-7.9 3.56-7.42 5.4.35 1.37 1.25 1.7 5.23 1.9l3.29.18-.2 15.08c-.1 8.29-.33 16.07-.5 17.3-.3 2.18-.38 2.25-3.1 3.16-4.85 1.62-6.3 4.84-2.64 5.86 1.78.49 20.7.5 22.44.01 2.46-.69 2.46-4.2 0-4.71-4.06-.84-4.38-1.01-5.38-3.02-.93-1.83-1.03-3.2-1.17-15.67l-.15-13.66 3.95-2.38c2.17-1.3 4.74-2.7 5.71-3.1 5.74-2.35 11.45-.9 12.64 3.2.3 1.03.51 8.26.51 17.03v15.26l-2.36.8c-2.88.98-4.72 2.6-4.72 4.17 0 2.14 1.51 2.44 12.4 2.45 10.85 0 12.4-.3 12.38-2.42-.01-2.07-1.32-3.03-4.92-3.63l-2.15-.36v-32.05l3.16-1.76c6.28-3.5 10.66-4.58 14.48-3.55s3.83 1.04 4.02 19.74l.16 16.47-2.53.91c-4.5 1.62-6.52 4.61-4.03 5.94 1.4.76 21.3.35 23.32-.47 3.23-1.3 1.92-3.61-2.88-5.09l-3.07-.94-.61-18.35-.61-18.35-2.43-2.18c-5.63-5.06-7.62-5.7-14.82-4.73m51.19.04c-2.03.24-4.73.89-6 1.45-3.06 1.35-8.38 6.82-9.5 9.76-.84 2.17-.84 2.39 0 4.14.84 1.77 2.91 3.31 4.46 3.31 1.52 0 4.01-2.8 5.61-6.32 2.58-5.65 5.26-7.15 11.98-6.69 7.3.5 9.2 2.4 9.82 9.84.29 3.33.21 4.21-.34 4.38-.39.12-4.8.82-9.8 1.56-13.68 2.03-18.9 4.16-23.18 9.49-1.29 1.6-1.54 2.42-1.75 5.6-.3 4.7.8 7.47 4.03 10.12 3.83 3.13 6.62 4.13 11.54 4.14 5.42 0 8.82-1.08 14.8-4.68l4.51-2.72 3.15 3.29c1.73 1.8 3.77 3.44 4.54 3.64.76.2 3.3.25 5.64.12 4.64-.24 6.3-1.1 6.3-3.21 0-1.3-.85-1.75-3.3-1.75-2.66 0-4.14-.94-5.07-3.23-.68-1.66-.93-4.89-1.27-15.99-.46-15.01-.92-17.94-3.37-21.18-1.97-2.6-6.53-4.5-12.28-5.1-5.35-.57-5.35-.57-10.52.03m-287.55.47c-6.33 1.58-13.02 8.07-13.02 12.63 0 4.71 4.72 7.35 7.62 4.26.67-.71 2.13-3.15 3.25-5.42 2.68-5.45 3.67-6.13 9.27-6.34 5.19-.2 8.73.85 10.41 3.1.9 1.23 1.06 2.15 1.06 6.32v4.9l-7.13 1.07c-8.93 1.35-11.6 1.97-16.52 3.84-7.43 2.84-11 6.96-11 12.73 0 5.08 2.4 8.78 7.34 11.34 1.97 1.02 3.48 1.36 6.85 1.53 5.31.27 8.94-.59 15.75-3.71 2.71-1.24 5.36-2.26 5.88-2.26s1.2.55 1.5 1.21c.72 1.58 3.4 3.56 5.87 4.36 1.2.38 3.6.54 6.18.4 4.96-.26 6.42-1.13 6.18-3.67l-.16-1.54h-3.7c-3.26 0-3.83-.14-4.66-1.15-1.48-1.84-1.92-5.6-2.19-19.08-.14-6.96-.52-13.87-.85-15.36-.77-3.53-3.06-6.07-7.18-7.95-3-1.37-3.58-1.46-11.01-1.57-4.3-.06-8.7.1-9.74.36m51.47.7c-5.48 1.74-8.34 3.6-8.34 5.38 0 1.42 1.15 1.96 5.01 2.31l3.67.34-.2 15.74c-.15 11.22-.39 16.2-.86 17.39-.73 1.87-2.78 3.14-5.05 3.14-2.9 0-3.47 4.14-.67 4.93.77.21 6.05.39 11.76.39 11.74 0 12.81-.25 12.54-2.9-.17-1.71-.7-2.11-3.67-2.75-1.47-.31-2.24-.85-2.94-2.04-1.34-2.32-2.05-10.19-1.68-18.8.43-10.16 1.35-11.93 7.89-15.3 1.8-.92 3.32-1.2 7.35-1.37 8.4-.34 9.7.7 10.81 8.67.7 4.96.72 20.03.05 23.67-.6 3.24-2.14 4.84-5.1 5.32-2.27.36-3.26 1.61-2.78 3.51.2.75.83 1.36 1.69 1.6.76.21 6.18.39 12.05.39 11.82 0 12.53-.18 12.25-2.94-.17-1.67-.72-2.07-3.67-2.7s-3.76-2.39-4.34-9.37c-.26-3.16-.48-9.9-.48-15s-.26-10.24-.56-11.43c-.63-2.5-4.25-6.95-6.71-8.25-1.27-.67-3.03-.84-8.68-.83-8.24 0-9.37.36-15.95 5l-4.03 2.84v-3.1c0-4.36-.49-5.07-3.43-5.02-1.31.02-3.98.55-5.93 1.17m74.95.03c-5.28 2.17-8.39 4.84-10.54 9.05-2.36 4.63-.9 8.17 3.35 8.17 2.86 0 4.37-1.38 5.85-5.33 1.3-3.49 3.77-6.22 6.37-7.08 2.85-.94 8.69-.4 11.27 1.06 3.18 1.79 4.25 3.89 4.52 8.85l.22 4.16-2.72.34c-17.91 2.22-26.42 5-30.3 9.9-3.14 3.98-3.77 8.23-1.82 12.42 2.35 5.05 7.53 7.8 14.62 7.8 5.32 0 6.92-.45 14.12-3.9l5.91-2.83 2.88 2.63a30 30 0 0 0 4.2 3.31c2.1 1.09 5.6 1.41 9.11.84 4-.64 5.22-1.63 5.02-4.07l-.15-1.8-3.62.18c-4.25.2-5.54-.11-6.32-1.58-.36-.67-.74-6.23-1-14.76-.28-9.53-.65-14.67-1.2-16.96-2.18-8.9-6.93-11.63-20.24-11.62-5.78 0-6.93.15-9.53 1.22m-534.3 7.04c-6.51 2.68-9.49 4.45-9.88 5.88-.58 2.12-.48 16.34.13 19.41.88 4.36 3.17 7.75 6.5 9.63 2.4 1.34 3.3 1.56 6.33 1.55 4.38-.02 7.74-1.6 10.8-5.07 2.96-3.37 4.2-7 4.5-13.16q.58-11.82-6.66-17.55c-3.7-2.93-5.97-3.06-11.72-.7m254.23 15.75v3.3h31.37v-6.58h-31.37Zm-67.36 2.8c-10.5 1.77-17.49 6.52-16.34 11.1.55 2.2 2.65 4.44 5.04 5.35 3.33 1.27 7.36.78 11.98-1.46 6.82-3.3 8.5-5.5 8.5-11.11.01-3.82-.52-4.41-3.93-4.34-1.59.04-3.95.24-5.25.46m229.67.27c-7.3 1.32-12.14 3.72-13.74 6.8a7.2 7.2 0 0 0 .37 6.84c1.14 1.75 4.41 3.28 6.97 3.27 2.71-.02 7.91-1.83 12.3-4.29 3.98-2.22 4.51-3.2 5-9.24l.33-4.17-3.68.05a55 55 0 0 0-7.55.74m130.83-.43c-3.7.5-10.05 2.25-12.26 3.38-3.74 1.9-5.44 3.98-5.44 6.63 0 2.39 1.07 4.24 3.48 6.04 2.25 1.67 7.16 1.41 12-.65 5.09-2.15 8.46-4.34 9.03-5.84.26-.68.62-3.18.82-5.57l.35-4.35-3.23.08a59 59 0 0 0-4.75.28m153.78.45c-5.24.93-10.6 3.54-13.33 6.5-1.15 1.26-2.1 2.64-2.1 3.09 0 1.07 2.7 4.95 4.37 6.26 2.59 2.03 9.36.87 16.44-2.83 5.29-2.76 5.72-3.42 5.93-9.06l.17-4.77-3.72.05c-2.04.02-5.53.37-7.76.76"/></symbol>
+    <symbol id="cx-dial" viewBox="-30 -30 660 660"><circle cx="300" cy="300" r="262" class="cx-dial__ring"/><path class="cx-dial__minor" d="M561.8 288.6L565.7 288.4M561.0 277.2L568.0 276.6M559.8 265.8L563.7 265.3M555.8 243.3L559.7 242.4M553.1 232.2L559.8 230.4M549.9 221.2L553.7 220.0M542.1 199.7L545.8 198.2M537.5 189.3L543.8 186.3M532.4 179.0L535.9 177.2M521.0 159.2L524.3 157.1M514.6 149.7L520.4 145.7M507.9 140.5L511.0 138.1M493.2 123.0L496.1 120.3M485.3 114.7L490.2 109.8M477.0 106.8L479.7 103.9M459.5 92.1L461.9 89.0M450.3 85.4L454.3 79.6M440.8 79.0L442.9 75.7M421.0 67.6L422.8 64.1M410.7 62.5L413.7 56.2M400.3 57.9L401.8 54.2M378.8 50.1L380.0 46.3M367.8 46.9L369.6 40.2M356.7 44.2L357.6 40.3M334.2 40.2L334.7 36.3M322.8 39.0L323.4 32.0M311.4 38.2L311.6 34.3M288.6 38.2L288.4 34.3M277.2 39.0L276.6 32.0M265.8 40.2L265.3 36.3M243.3 44.2L242.4 40.3M232.2 46.9L230.4 40.2M221.2 50.1L220.0 46.3M199.7 57.9L198.2 54.2M189.3 62.5L186.3 56.2M179.0 67.6L177.2 64.1M159.2 79.0L157.1 75.7M149.7 85.4L145.7 79.6M140.5 92.1L138.1 89.0M123.0 106.8L120.3 103.9M114.7 114.7L109.8 109.8M106.8 123.0L103.9 120.3M92.1 140.5L89.0 138.1M85.4 149.7L79.6 145.7M79.0 159.2L75.7 157.1M67.6 179.0L64.1 177.2M62.5 189.3L56.2 186.3M57.9 199.7L54.2 198.2M50.1 221.2L46.3 220.0M46.9 232.2L40.2 230.4M44.2 243.3L40.3 242.4M40.2 265.8L36.3 265.3M39.0 277.2L32.0 276.6M38.2 288.6L34.3 288.4M38.2 311.4L34.3 311.6M39.0 322.8L32.0 323.4M40.2 334.2L36.3 334.7M44.2 356.7L40.3 357.6M46.9 367.8L40.2 369.6M50.1 378.8L46.3 380.0M57.9 400.3L54.2 401.8M62.5 410.7L56.2 413.7M67.6 421.0L64.1 422.8M79.0 440.8L75.7 442.9M85.4 450.3L79.6 454.3M92.1 459.5L89.0 461.9M106.8 477.0L103.9 479.7M114.7 485.3L109.8 490.2M123.0 493.2L120.3 496.1M140.5 507.9L138.1 511.0M149.7 514.6L145.7 520.4M159.2 521.0L157.1 524.3M179.0 532.4L177.2 535.9M189.3 537.5L186.3 543.8M199.7 542.1L198.2 545.8M221.2 549.9L220.0 553.7M232.2 553.1L230.4 559.8M243.3 555.8L242.4 559.7M265.8 559.8L265.3 563.7M277.2 561.0L276.6 568.0M288.6 561.8L288.4 565.7M311.4 561.8L311.6 565.7M322.8 561.0L323.4 568.0M334.2 559.8L334.7 563.7M356.7 555.8L357.6 559.7M367.8 553.1L369.6 559.8M378.8 549.9L380.0 553.7M400.3 542.1L401.8 545.8M410.7 537.5L413.7 543.8M421.0 532.4L422.8 535.9M440.8 521.0L442.9 524.3M450.3 514.6L454.3 520.4M459.5 507.9L461.9 511.0M477.0 493.2L479.7 496.1M485.3 485.3L490.2 490.2M493.2 477.0L496.1 479.7M507.9 459.5L511.0 461.9M514.6 450.3L520.4 454.3M521.0 440.8L524.3 442.9M532.4 421.0L535.9 422.8M537.5 410.7L543.8 413.7M542.1 400.3L545.8 401.8M549.9 378.8L553.7 380.0M553.1 367.8L559.8 369.6M555.8 356.7L559.7 357.6M559.8 334.2L563.7 334.7M561.0 322.8L568.0 323.4M561.8 311.4L565.7 311.6"/><path class="cx-dial__mid" d="M558.0 254.5L568.9 252.6M546.2 210.4L556.5 206.6M500.7 131.6L509.1 124.5M468.4 99.3L475.5 90.9M389.6 53.8L393.4 43.5M345.5 42.0L347.4 31.1M254.5 42.0L252.6 31.1M210.4 53.8L206.6 43.5M131.6 99.3L124.5 90.9M99.3 131.6L90.9 124.5M53.8 210.4L43.5 206.6M42.0 254.5L31.1 252.6M42.0 345.5L31.1 347.4M53.8 389.6L43.5 393.4M99.3 468.4L90.9 475.5M131.6 500.7L124.5 509.1M210.4 546.2L206.6 556.5M254.5 558.0L252.6 568.9M345.5 558.0L347.4 568.9M389.6 546.2L393.4 556.5M468.4 500.7L475.5 509.1M500.7 468.4L509.1 475.5M546.2 389.6L556.5 393.4M558.0 345.5L568.9 347.4"/><path class="cx-dial__major" d="M562.0 300.0L580.0 300.0M526.9 169.0L542.5 160.0M431.0 73.1L440.0 57.5M300.0 38.0L300.0 20.0M169.0 73.1L160.0 57.5M73.1 169.0L57.5 160.0M38.0 300.0L20.0 300.0M73.1 431.0L57.5 440.0M169.0 526.9L160.0 542.5M300.0 562.0L300.0 580.0M431.0 526.9L440.0 542.5M526.9 431.0L542.5 440.0"/><g class="cx-dial__nums"><text x="600.0" y="300.0">0</text><text x="559.8" y="150.0">30</text><text x="450.0" y="40.2">60</text><text x="300.0" y="0.0">90</text><text x="150.0" y="40.2">120</text><text x="40.2" y="150.0">150</text><text x="0.0" y="300.0">180</text></g></symbol>
+  </defs>
+</svg>
+
+<!-- =============================================== 01 · PORTADA -->
+<section class="s s--ink p1" aria-label="Portada">
+  <div class="p1__copy">
+    <p class="label label--dot">Programa empresarial de salud visual</p>
+    <h1 class="p1__title"><span>Equipos</span> <span class="gold">enfocados.</span></h1>
+    <p class="lead p1__lead">Llevamos el cuidado visual a su empresa: diagnóstico, corrección y prevención para cada colaborador.</p>
+  </div>
+  <figure class="dial" aria-hidden="true">
+    <div class="dial__photo"><img data-jpg src="images/corporativo/cx-hero.webp" alt=""></div>
+    <svg viewBox="-30 -30 660 660"><use href="#cx-dial" x="-30" y="-30" width="660" height="660"/><path class="dial__arc" d="M55.8 159.0A282 282 0 0 1 544.2 159.0"/></svg>
+  </figure>
+  <svg class="p1__logo" role="img" aria-label="Visual Point Óptica Panamá"><use href="#vp-logo" width="100%" height="100%"/></svg>
+  <ul class="p1__social">
+    <li><span class="k">Instagram</span><a href="https://www.instagram.com/visualpointpanama">@visualpointpanama</a></li>
+    <li><span class="k">Facebook</span><a href="https://www.facebook.com/VisualPointGroup">Ópticas Visual Point Panamá</a></li>
+    <li><a href="https://visualpointopticas.com/corporativo">visualpointopticas.com</a></li>
+  </ul>
+</section>
+
+<!-- =============================================== 02 · EL RETO -->
+<section class="s s--ivory p2" aria-label="El reto">
+  <header class="top"><svg class="logo" role="img" aria-label="Visual Point Óptica Panamá"><use href="#vp-logo" width="100%" height="100%"/></svg><p class="where"><span>El reto</span><span class="where__n">02 <span>/ 16</span></span></p></header>
+  <div class="p2__head">
+    <h2 class="h2">La vista es la herramienta de trabajo que <span class="mark">casi nadie revisa.</span></h2>
+    <p class="lead p2__sub">Si su equipo trabaja frente a pantallas, este reto también es de su empresa.</p>
+  </div>
+  <div class="snellen" aria-hidden="true">
+    <svg viewBox="0 0 5 5"><path d="M0 0h5v1H1v1h4v1H1v1h4v1H0z"/></svg>
+    <svg viewBox="0 0 5 5"><path d="M0 0h5v1H1v1h4v1H1v1h4v1H0z"/></svg>
+    <svg viewBox="0 0 5 5"><path d="M0 0h5v1H1v1h4v1H1v1h4v1H0z"/></svg>
+    <svg viewBox="0 0 5 5"><path d="M0 0h5v1H1v1h4v1H1v1h4v1H0z"/></svg>
+  </div>
+  <div class="stats">
+    <article class="stat">
+      <p class="stat__num">66<sup>%</sup></p>
+      <p class="stat__txt">de las personas que usan computadoras presenta síntomas de fatiga visual digital: cansancio, visión borrosa, ojo seco.</p>
+      <p class="source">Metaanálisis · Scientific Reports, 2023</p>
+    </article>
+    <article class="stat">
+      <p class="stat__num"><small>casi</small>1<small>de cada</small>2</p>
+      <p class="stat__txt">casos de deficiencia visual en el mundo pudo haberse prevenido o sigue sin atenderse.</p>
+      <p class="source">Organización Mundial de la Salud, 2026</p>
+    </article>
+    <article class="stat">
+      <p class="stat__num"><small>US$</small>411<small>mil millones</small></p>
+      <p class="stat__txt">se pierden cada año en productividad en el mundo por deficiencias visuales.</p>
+      <p class="source">Organización Mundial de la Salud, 2026</p>
+    </article>
+  </div>
+</section>
+
+<!-- =============================================== 03 · EL PROGRAMA -->
+<section class="s s--ink p3" aria-label="El programa">
+  <header class="top"><svg class="logo" role="img" aria-label="Visual Point Óptica Panamá"><use href="#vp-logo" width="100%" height="100%"/></svg><p class="where"><span>El programa</span><span class="where__n">03 <span>/ 16</span></span></p></header>
+  <div class="p3__copy">
+    <h2 class="h2">Llevamos la óptica <span class="gold">a su empresa.</span></h2>
+    <p class="lead">Con optómetras idóneos evaluamos la salud visual de su equipo, damos charlas de prevención y ofrecemos lentes con beneficios exclusivos para cada colaborador.</p>
+    <ul class="pills">
+      <li class="pill">Examen de cortesía</li>
+      <li class="pill">+150 aros</li>
+      <li class="pill">Pago en quincenas</li>
+    </ul>
+  </div>
+  <div class="arch"><img data-jpg src="images/corporativo/cx-programa.webp" alt="Optómetra examinando la vista de una paciente con un foróptero"></div>
+  <ol class="steps">
+    <li class="step"><span class="num-tag">01</span><h3>Plan a la medida</h3><p>Diseñamos la jornada según las necesidades de su equipo.</p></li>
+    <li class="step"><span class="num-tag">02</span><h3>En sus instalaciones</h3><p>Su equipo se evalúa sin salir del trabajo.</p></li>
+    <li class="step"><span class="num-tag">03</span><h3>Exámenes y charlas</h3><p>Exámenes visuales y charlas de buenas prácticas en salud visual.</p></li>
+    <li class="step"><span class="num-tag">04</span><h3>Corrección y seguimiento</h3><p>Lentes a la medida, beneficios exclusivos y garantía de adaptación.</p></li>
+  </ol>
+</section>
+
+<!-- =============================================== 04 · ERGONOMÍA VISUAL -->
+<section class="s s--ivory p4" aria-label="Ergonomía visual">
+  <header class="top"><svg class="logo" role="img" aria-label="Visual Point Óptica Panamá"><use href="#vp-logo" width="100%" height="100%"/></svg><p class="where"><span>Ergonomía visual</span><span class="where__n">04 <span>/ 16</span></span></p></header>
+  <div class="p4__head">
+    <h2 class="h2">Una pausa que sus ojos <span class="mark">agradecen.</span></h2>
+  </div>
+  <p class="side">La regla 20·20·20, recomendada por la American Optometric Association, es parte de las charlas de buenas prácticas que llevamos a su empresa.</p>
+  <div class="c20">
+    <article>
+      <div class="c20__top">
+        <span class="c20__num">20</span>
+        <svg class="c20__ico" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26" class="ico-track"/><circle cx="32" cy="32" r="26" class="ico-sweep" pathLength="100"/><path d="M32 32L46 40" class="ico-hand"/><circle cx="32" cy="32" r="3" class="ico-pin"/></svg>
+      </div>
+      <p class="label">Minutos</p>
+      <p class="c20__cap">Cada 20 minutos frente a la pantalla…</p>
+    </article>
+    <article>
+      <div class="c20__top">
+        <span class="c20__num">20</span>
+        <svg class="c20__ico c20__ico--eye" viewBox="0 0 96 40" aria-hidden="true"><path d="M2 20s7-11 18-11 18 11 18 11-7 11-18 11S2 20 2 20z" class="ico-line"/><circle cx="20" cy="20" r="5" class="ico-pin"/><path d="M42 20H86" class="ico-dash"/><circle cx="90" cy="20" r="4" class="ico-target"/><text x="64" y="10" class="ico-txt">6 m</text></svg>
+      </div>
+      <p class="label">Pies · 6 metros</p>
+      <p class="c20__cap">…mire un punto a unos 6 metros de distancia…</p>
+    </article>
+    <article>
+      <div class="c20__top">
+        <span class="c20__num">20</span>
+        <svg class="c20__ico" viewBox="0 0 64 64" aria-hidden="true"><g class="ico-rays"><path d="M32 3v8M32 53v8M3 32h8M53 32h8M11.5 11.5l5.7 5.7M46.8 46.8l5.7 5.7M11.5 52.5l5.7-5.7M46.8 17.2l5.7-5.7"/></g><text x="32" y="38" class="ico-txt ico-txt--big">20</text></svg>
+      </div>
+      <p class="label">Segundos</p>
+      <p class="c20__cap">…durante al menos 20 segundos.</p>
+    </article>
+  </div>
+  <div class="includes">
+    <p class="label">El programa incluye</p>
+    <ul>
+      <li>Diagnóstico en salud visual integral</li>
+      <li>Alternativas de corrección visual</li>
+      <li>Buenas prácticas de ergonomía visual</li>
+    </ul>
+  </div>
+</section>
+
+<!-- =============================================== 05 · BENEFICIOS -->
+<section class="s s--gold p5" aria-label="Beneficios">
+  <header class="top"><svg class="logo" role="img" aria-label="Visual Point Óptica Panamá"><use href="#vp-logo" width="100%" height="100%"/></svg><p class="where"><span>Beneficios</span><span class="where__n">05 <span>/ 16</span></span></p></header>
+  <div class="p5__head">
+    <h2 class="h2">Beneficios<br>para cada colaborador.</h2>
+  </div>
+  <p class="side">Lo que recibe cada colaborador durante la jornada de salud visual en su empresa.</p>
+  <div class="bento">
+    <article class="tile tile--ink tile--w2 t1">
+      <span class="num-tag">01</span>
+      <p class="tile__big">20<small>%</small></p>
+      <p class="tile__txt">de descuento en aros de marca al confeccionar sus lentes con nosotros.</p>
+    </article>
+    <article class="tile t2">
+      <span class="num-tag">02</span>
+      <p class="tile__big"><small>+</small>150</p>
+      <p class="tile__txt">aros para escoger durante la jornada.</p>
+    </article>
+    <article class="tile t3">
+      <span class="num-tag">03</span>
+      <svg class="tile__ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M2 16s5.5-9 14-9 14 9 14 9-5.5 9-14 9S2 16 2 16z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="16" cy="16" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+      <h3 class="tile__title">Examen visual<br>de cortesía</h3>
+    </article>
+    <article class="tile t4">
+      <span class="num-tag">04</span>
+      <h3 class="tile__title">Aro genérico<br>de cortesía</h3>
+      <p class="tile__txt">al confeccionar cualquier lente oftálmico.</p>
+    </article>
+    <article class="tile tile--w2 t5">
+      <span class="num-tag">05</span>
+      <p class="tile__big">4<small>a</small>5</p>
+      <div class="t5__copy">
+        <h3 class="tile__title">quincenas</h3>
+        <p class="tile__txt">Facilidades de pago para colaboradores: financiamiento por descuento directo, según el monto total.</p>
+      </div>
+    </article>
+    <article class="tile tile--ink t6">
+      <span class="num-tag">06</span>
+      <svg class="tile__ico" viewBox="0 0 32 32" aria-hidden="true" style="color:var(--gold)"><path d="M16 3l11 4v8c0 7-4.8 11.6-11 14C9.8 26.6 5 22 5 15V7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M11 16l3.5 3.5L21.5 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <h3 class="tile__title">Garantía<br>de adaptación</h3>
+      <p class="tile__txt">a sus lentes, para cada colaborador.</p>
+    </article>
+  </div>
+</section>
+
+<!-- =============================================== 06 · CLIENTES -->
+<section class="s s--ink p6" aria-label="Clientes">
+  <header class="top"><svg class="logo" role="img" aria-label="Visual Point Óptica Panamá"><use href="#vp-logo" width="100%" height="100%"/></svg><p class="where"><span>Clientes</span><span class="where__n">06 <span>/ 16</span></span></p></header>
+  <div class="p6__head">
+    <h2 class="h2">Ya confían <span class="gold">en nosotros.</span></h2>
+  </div>
+  <p class="side">Algunas de las empresas a las que hemos llevado nuestro programa de salud visual.</p>
+  <div class="names">
+    <p>Grainger<i>·</i>Credicorp Bank<i>·</i>MSC<i>·</i>Dash</p>
+    <p>Terminal Internacional de Manzanillo</p>
+    <p>Empresas Carbone<i>·</i>iQor</p>
+  </div>
+  <p class="label p6__foot">Entre otras empresas de Panamá</p>
+</section>
+
+<!-- =============================================== 07 · QUIÉNES SOMOS -->
+<section class="s s--ivory p7" aria-label="Quiénes somos">
+  <header class="top"><svg class="logo" role="img" aria-label="Visual Point Óptica Panamá"><use href="#vp-logo" width="100%" height="100%"/></svg><p class="where"><span>Quiénes somos</span><span class="where__n">07 <span>/ 16</span></span></p></header>
+  <div class="arch"><img data-jpg src="images/corporativo/cx-foroptero.webp" alt="Foróptero de última generación"></div>
+  <div class="p7__copy">
+    <h2 class="h2">Tecnología, vanguardia y <span class="mark">calidad</span> en cada atención.</h2>
+    <p class="lead">En Ópticas Visual Point Panamá contamos con optómetras idóneos y asesores ópticos certificados, preparados para atender lo que cada caso requiere. Nuestros equipos de última generación permiten un diagnóstico fiable y completo.</p>
+    <ul class="creds">
+      <li><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="10" r="5"/><path d="M6 27c1.5-5.5 5.2-8 10-8 2.3 0 4.3.6 5.9 1.8M20 25l3 3 5-6"/></svg><p>Optómetras<br>idóneos</p></li>
+      <li><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="12" r="8"/><path d="M12.5 12l2.5 2.5 4.5-5M11 19l-2 10 7-3 7 3-2-10"/></svg><p>Asesores ópticos<br>certificados</p></li>
+      <li><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12"/><path d="M16 4l6 10M28 16l-12 0M22 26.4L16 16M10 26.4l6-10.4M4 16h12M10 5.6l6 10.4"/></svg><p>Equipos de<br>última generación</p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- =============================================== 08 · MISIÓN Y VISIÓN -->
+<section class="s s--ink p8" aria-label="Misión y visión">
+  <header class="top"><svg class="logo" role="img" aria-label="Visual Point Óptica Panamá"><use href="#vp-logo" width="100%" height="100%"/></svg><p class="where"><span>Misión y visión</span><span class="where__n">08 <span>/ 16</span></span></p></header>
+  <svg class="p8__frame" viewBox="0 0 1920 1080" aria-hidden="true">
+    <path d="M312 485C210 470 110 463 0 462"/>
+    <path d="M1608 485C1710 470 1810 463 1920 462"/>
+    <path d="M900 520Q960 478 1020 520"/>
+    <circle class="dot" cx="312" cy="485" r="7"/>
+    <circle class="dot" cx="1608" cy="485" r="7"/>
+  </svg>
+  <div class="lens lens--l">
+    <h2>Misión</h2>
+    <p>Garantizar el cumplimiento de los procesos y protocolos, con un liderazgo ético que asegure un servicio visual de la más alta calidad, mediante un equipo humano altamente calificado y profesionales idóneos.</p>
+  </div>
+  <div class="lens lens--r">
+    <h2>Visión</h2>
+    <p>Ser la mejor cadena de ópticas, reconocida por la atención y el mejor servicio en Panamá, brindando a nuestros clientes una experiencia inolvidable en cada visita.</p>
+  </div>
+</section>
+
+<!-- =============================================== 09 · SUCURSALES -->
+<section class="s s--gold p9" aria-label="Sucursales">
+  <header class="top"><svg class="logo" role="img" aria-label="Visual Point Óptica Panamá"><use href="#vp-logo" width="100%" height="100%"/></svg><p class="where"><span>Sucursales</span><span class="where__n">09 <span>/ 16</span></span></p></header>
+  <div class="p9__copy">
+    <p class="p9__nine" aria-hidden="true">9</p>
+    <h2 class="p9__title">sucursales en Panamá</h2>
+    <div class="branches">
+      <p class="label">Ciudad de Panamá</p>
+      <ul>
+        <li><b>Albrook Mall</b> · 2.º piso, frente a Zara</li>
+        <li><b>Albrook Mall</b> · pasillo del Dinosaurio</li>
+        <li><b>Altaplaza Mall</b></li>
+        <li><b>Costa del Este</b> · Green Plaza <span class="badge">Nueva</span></li>
+        <li><b>Los Andes</b> · frente al metro</li>
+        <li><b>Los Pueblos</b></li>
+        <li><b>Supercentro El Dorado</b></li>
+      </ul>
+      <div class="branches__row">
+        <div><p class="label">Panamá Oeste</p><ul><li><b>Westland Mall</b> · Arraiján</li></ul></div>
+        <div><p class="label">Chiriquí</p><ul><li><b>David</b></li></ul></div>
+      </div>
+    </div>
+  </div>
+  <svg class="map" viewBox="-6 -10 1512 640" role="img" aria-label="Mapa de Panamá: 7 sucursales en Ciudad de Panamá, 1 en Arraiján y 1 en David">
+  <path class="prov" d="M 1010.00 24.99 L 994.00 24.99 L 975 28.99 L 969.00 28.99 L 946.00 19.00 L 894.00 19.00 L 892.99 17.99 L 892.99 5.99 L 871.00 10.00 L 864.99 17.00 L 867.99 23.00 L 860.99 28.99 L 857.99 41 L 844.00 55.00 L 832.99 62.00 L 832.99 71.00 L 830.00 74.99 L 826.99 73.99 L 819.99 67.00 L 812.99 66 L 812.99 78.00 L 810.99 80.00 L 805.00 80.00 L 798.99 89.99 L 789.00 87.99 L 785.99 85.00 L 787.99 78.99 L 787.99 74.99 L 785.99 74.99 L 753.99 110.99 L 735.00 123.00 L 717.99 123.00 L 705.99 128.99 L 675 132.00 L 628.00 151.00 L 596.00 169.99 L 569.99 198.00 L 562.99 198.99 L 562.99 205.99 L 575 216 L 589.99 221.99 L 594.99 235.99 L 592.99 249.99 L 594.99 255.00 L 594.99 260.00 L 596.99 260.00 L 600 257.00 L 598.00 242.99 L 607.99 224.99 L 612.00 221.99 L 630.99 219.99 L 639.00 212.00 L 635.99 198.00 L 644.00 183.00 L 680.00 192.99 L 692.00 194.00 L 721.00 167.00 L 725 153.00 L 728.00 149.99 L 732.00 153.00 L 737.00 167.99 L 742.00 174.99 L 744.99 174.99 L 753.99 166 L 767.00 171.99 L 771.00 171.99 L 783.99 167.99 L 789.00 155.00 L 785.99 144.00 L 796.99 117.99 L 801.00 112.00 L 825 119.99 L 835.99 133.99 L 853.00 133.99 L 858.99 132.00 L 866.00 117.99 L 869.99 112.99 L 885.00 108.00 L 887.99 76.99 L 896.99 48.00 L 901.00 42.99 L 923.00 39.99 L 939.00 51.99 L 939.99 55.00 L 937.99 58.99 L 946.00 58.99 L 953.99 53.99 L 957.00 53.99 L 969.99 60.99 L 973.99 74.99 L 976.00 74.99 L 992.99 62.99 L 996.00 53.99 L 1000 48.00 L 1010.00 44.99 Z M 1010.00 24.99"/>
+  <path class="prov" d="M 58.99 10.99 L 51.99 17.99 L 51.99 21.99 L 60.00 33.99 L 58.99 37.00 L 64.00 37.99 L 66.00 39.99 L 66.00 48.99 L 80.00 51.00 L 85.99 42.00 L 89.99 42.00 L 112.00 51.00 L 114.99 53.99 L 117.00 58.99 L 121.00 62.99 L 126.99 66 L 144.99 67.99 L 148.00 69.99 L 148.00 73.00 L 146.00 74.99 L 141.00 76.00 L 128.99 82.00 L 125 85.99 L 123.00 105.00 L 123.00 123.99 L 119.99 135.99 L 96.99 146.00 L 85.99 162.99 L 85.00 169.00 L 89.99 183.99 L 98.00 189.00 L 128.99 185.99 L 139.99 196.99 L 157.00 198.99 L 175 208.99 L 178.00 208.99 L 182.99 192.99 L 180.99 180.00 L 157.99 169.99 L 155.99 167.99 L 155.99 164.99 L 157.99 160.00 L 160.99 157.00 L 171.99 153.00 L 178.00 146.99 L 178.99 137.99 L 189.00 128.00 L 192.99 130.00 L 192.99 137.00 L 196.00 139.00 L 198.99 139.00 L 198.00 133.99 L 203.00 130.99 L 201.99 123.99 L 203.99 119.99 L 200 114.99 L 198.00 114.99 L 194.99 119.00 L 192.00 119.00 L 178.99 114.00 L 176.99 112.00 L 175 99.99 L 167.99 99.99 L 166.00 98.00 L 169.99 89.99 L 173.00 87.00 L 178.00 87.00 L 178.00 85.00 L 173.00 80.99 L 173.00 69.00 L 176.99 60.00 L 173.00 60.00 L 132.99 24.99 L 128.99 26.99 L 126.00 26.00 L 119.99 26.99 L 119.00 39.00 L 117.00 42.00 L 101.99 41 L 98.00 37.99 L 89.99 26.00 L 82.99 24.99 L 69.99 12.99 Z M 58.99 10.99"/>
+  <path class="prov" d="M 37.99 42.99 L 32.99 53.00 L 35.99 142.00 L 44.00 142.00 L 50 148.99 L 71.99 162.00 L 78.99 162.99 L 91.00 144.00 L 94.99 139.99 L 114.00 132.00 L 117.00 119.99 L 117.99 87.00 L 119.99 82.00 L 128.00 76.00 L 128.99 73.00 L 121.99 71.00 L 116.00 67.00 L 107.99 55.99 L 92.99 49.99 L 87.99 49.99 L 83.99 55.99 L 80.00 58.00 L 62.00 55.00 L 60.00 53.00 L 60.00 44.00 L 57.99 42.99 Z M 37.99 42.99"/>
+  <path class="prov prov--on" d="M 739.99 205.00 L 742.00 217.00 L 753.00 249.99 L 757.99 303.00 L 767.99 316 L 771.00 316 L 791.00 303.00 L 796.99 292.00 L 810.99 285.99 L 812.99 278.00 L 814.99 276.00 L 835.99 273.00 L 839.00 269.00 L 839.00 267.00 L 821.00 264.00 L 819.99 260.00 L 835.99 244.00 L 841.00 237.00 L 837.99 212.99 L 851.99 198.99 L 860.99 198.00 L 867.99 192.00 L 882.99 192.00 L 882.99 178.99 L 885.00 176.00 L 887.99 176.00 L 892.00 180.00 L 894.99 180.00 L 894.99 174.99 L 898.99 171.00 L 912.00 162.00 L 946.00 158.00 L 1001.00 164.00 L 1005.00 153.99 L 996.00 146.00 L 996.00 144.00 L 998.99 141 L 1007.99 139.00 L 1017.99 128.00 L 1026.99 130.00 L 1035.00 126.00 L 1037.99 126.00 L 1039.00 130.00 L 1026.99 142.00 L 1019.00 142.00 L 1014.00 148.00 L 1016.00 151.99 L 1016.00 169.00 L 1037.99 176.00 L 1062.00 191 L 1066.00 194.99 L 1073.00 208.99 L 1078.99 208.00 L 1078.99 201.00 L 1080.99 198.00 L 1083.99 198.00 L 1096.99 210.00 L 1101.99 226.99 L 1112.00 228.99 L 1117.99 237.00 L 1119.99 237.00 L 1123.00 233.99 L 1123.00 223.00 L 1126.00 219.99 L 1128.00 219.99 L 1135.00 228.00 L 1135.00 233.00 L 1130.99 242.99 L 1130.99 248.00 L 1144.00 248.00 L 1146.00 249.99 L 1146.00 253.99 L 1158.99 255.99 L 1162.00 258.99 L 1162.00 276.00 L 1157.99 278.00 L 1157.99 280.99 L 1164.99 292.99 L 1164.99 305.99 L 1167.00 305.99 L 1169.00 303.99 L 1171.99 303.99 L 1166.00 271.99 L 1171.00 248.00 L 1171.00 239.99 L 1164.99 212.00 L 1167.99 208.99 L 1182.00 203.00 L 1201.00 205.99 L 1205.99 210.99 L 1207.99 210.99 L 1217.99 198.00 L 1239.00 194.99 L 1248.99 185.00 L 1248.99 182.00 L 1235.99 173.00 L 1232.00 173.00 L 1223.99 178.00 L 1216.00 178.00 L 1207.99 174.99 L 1162.00 173.99 L 1146.99 167.00 L 1139.99 162.00 L 1139.00 151.99 L 1135.00 148.99 L 1114.99 144.99 L 1101.99 139.00 L 1075 139.99 L 1073.00 137.99 L 1073.00 101.00 L 1075 98.00 L 1089.99 94.00 L 1092.00 92.00 L 1092.99 76.00 L 1089.99 71.99 L 1046.99 80.99 L 1039.00 85.00 L 1030.00 98.00 L 1012.99 99.99 L 1003.00 92.00 L 998.99 91 L 983.99 91 L 960.99 98.00 L 958.99 96.00 L 955.99 85.99 L 967.99 78.99 L 964.99 66 L 957.00 60.99 L 953.99 60.99 L 946.99 66 L 928.00 66 L 926.00 62.99 L 930.00 58.00 L 930.99 53.99 L 921.99 46.99 L 905.00 48.99 L 903.00 51.00 L 894.00 80.00 L 891.00 112.00 L 889.00 114.00 L 873.99 117.99 L 862.00 139.00 L 833.99 141 L 821.99 126.00 L 803.99 119.99 L 792.99 144.00 L 796.00 155.00 L 789.99 171.00 L 785.99 173.99 L 769.99 178.99 L 753.99 173.99 L 746.00 183.00 Z M 739.99 205.00"/>
+  <path class="prov" d="M 966.00 87.00 L 966.00 89.00 L 971.00 89.00 L 985.00 83.99 L 1003.99 85.00 L 1014.00 92.99 L 1026.99 92.00 L 1030.99 83.99 L 1035.00 80.00 L 1044.00 74.99 L 1071.00 69.99 L 1089.00 64.99 L 1092.99 66 L 1098.00 71.99 L 1100 71.99 L 1101.00 69.00 L 1105.99 64.99 L 1123.99 82.00 L 1139.00 80.99 L 1153.99 71.00 L 1160.99 80.99 L 1164.00 80.00 L 1167.99 80.99 L 1176.99 89.99 L 1180.99 101.00 L 1201.00 101.99 L 1208.99 96.99 L 1212.00 96.99 L 1214.00 98.99 L 1217.00 110.00 L 1235.99 114.00 L 1239.99 110.00 L 1242.99 110.00 L 1251.00 119.00 L 1248.00 126.99 L 1266.00 130.99 L 1276.00 144.00 L 1282.99 144.00 L 1300 157.00 L 1330.99 189.99 L 1360.99 212.00 L 1364.99 223.00 L 1394.00 251.99 L 1401.00 267.00 L 1414.00 271.00 L 1419.00 276.99 L 1421.00 276.99 L 1426.99 267.99 L 1426.99 262.99 L 1425 258.00 L 1428.00 255.00 L 1437.99 253.99 L 1437.99 251.99 L 1414.00 253.99 L 1398.99 241 L 1396.99 237.99 L 1398.99 226.99 L 1392.00 228.99 L 1389.00 226.00 L 1387.99 217.00 L 1385.00 214.99 L 1378.00 217.00 L 1353.00 194.00 L 1346.00 178.99 L 1346.00 173.99 L 1330.99 153.99 L 1325 148.00 L 1323.00 148.00 L 1323.00 151.00 L 1321.00 153.00 L 1317.99 153.00 L 1305.99 141 L 1292.99 121.00 L 1282.99 119.99 L 1273.00 105.99 L 1251.99 99.99 L 1208.99 80.00 L 1153.99 58.00 L 1142.99 55.00 L 1132.99 60.00 L 1107.99 58.00 L 1098.99 51.99 L 1096.00 51.99 L 1069.99 60.00 L 1055.00 60.00 L 1042.00 51.00 L 1012.00 51.00 L 1003.00 53.99 L 1000 62.99 L 994.99 69.99 L 975 83.00 Z M 966.00 87.00"/>
+  <path class="prov" d="M 196.00 55.99 L 194.99 58.99 L 205.99 69.99 L 207.99 69.99 L 207.99 64.00 L 203.99 55.00 Z M 196.00 55.99"/>
+  <path class="prov" d="M 1080.00 103.00 L 1080.00 133.00 L 1101.00 132.00 L 1117.99 139.00 L 1132.00 141 L 1137.00 142.99 L 1146.00 151.00 L 1146.00 158.00 L 1158.99 166 L 1164.99 167.99 L 1212.00 169.00 L 1217.99 171.99 L 1223.99 171.00 L 1230.99 166 L 1235.99 166 L 1246.99 171.99 L 1255.99 180.00 L 1262.99 178.00 L 1262.99 158.00 L 1269.00 149.99 L 1269.99 146.00 L 1262.99 137.00 L 1241.00 132.00 L 1239.00 128.00 L 1242.99 121.99 L 1242.99 119.00 L 1235.99 121.00 L 1212.99 116 L 1208.99 105.99 L 1205.99 105.99 L 1201.99 108.99 L 1178.00 107.00 L 1171.00 92.99 L 1166.00 87.99 L 1162.99 87.99 L 1160.00 89.99 L 1153.00 80.00 L 1148.99 80.99 L 1141.00 87.00 L 1123.00 89.00 L 1107.99 74.99 L 1105.00 74.99 L 1103.00 78.99 L 1098.99 82.00 L 1098.00 96.00 L 1094.99 98.99 Z M 1080.00 103.00"/>
+  <path class="prov" d="M 219.00 112.99 L 217.00 119.00 L 226.00 121.99 L 226.00 117.00 L 221.00 112.99 Z M 219.00 112.99"/>
+  <path class="prov" d="M 164.00 162.99 L 164.99 166 L 182.99 173.00 L 187.00 176.99 L 189.99 192.00 L 183.99 212.99 L 198.99 219.00 L 230.00 221.99 L 232.99 223.99 L 237.99 244.99 L 237.99 255.99 L 235.99 274.99 L 226.99 303.99 L 235.00 305.99 L 244.00 301.99 L 253.00 299.99 L 267.00 317.99 L 269.00 328.99 L 278.00 335.99 L 310.00 337.00 L 326.00 351.99 L 337.00 353.00 L 346.00 342.00 L 351.00 346.99 L 355.00 346.99 L 358.99 344.99 L 366.00 333.00 L 376.00 323.00 L 387.99 323.00 L 387.99 303.00 L 394.99 287.00 L 394.99 269.99 L 398.00 267.00 L 417.99 276.99 L 441.00 278.00 L 457.00 289.99 L 476.00 292.99 L 476.00 289.99 L 469.00 280.00 L 467.00 223.00 L 432.99 224.99 L 426.00 219.99 L 389.99 219.99 L 330.00 151.99 L 316.00 151.99 L 314.00 149.99 L 308.99 139.00 L 310.99 135.00 L 310.99 132.00 L 308.99 130.00 L 307.00 130.00 L 307.00 133.00 L 303.99 135.99 L 298.99 135.99 L 298.99 137.99 L 307.00 144.00 L 310.99 151.99 L 314.00 155.00 L 328.00 162.99 L 330.99 167.99 L 332.00 178.99 L 323.00 187.00 L 308.99 178.99 L 301.99 180.99 L 296.00 176.99 L 292.99 176.99 L 287.99 183.99 L 273.00 185.00 L 258.99 192.99 L 235.99 194.99 L 232.00 205.00 L 230.00 207.00 L 223.99 208.00 L 221.00 205.00 L 216.00 191 L 216.00 178.99 L 205.00 171.99 L 189.00 167.00 L 185.99 162.99 L 185.99 155.00 L 192.99 146.00 L 192.99 144.00 L 185.00 141 L 185.00 148.99 L 176.00 158.00 Z M 164.00 162.99"/>
+  <path class="prov" d="M 201.99 141 L 201.00 146.00 L 192.99 155.99 L 192.99 162.00 L 205.00 164.99 L 205.99 142.00 Z M 201.99 141"/>
+  <path class="prov" d="M 1269.00 160.99 L 1269.00 180.99 L 1266.00 183.99 L 1255.99 187.00 L 1257.99 205.99 L 1260.00 208.99 L 1269.00 214.00 L 1278.00 223.00 L 1285.99 224.99 L 1303.99 223.99 L 1307.00 212.99 L 1312.00 208.99 L 1321.99 210.00 L 1330.99 214.00 L 1339.99 212.99 L 1342.00 205.99 L 1326.99 194.99 L 1294.99 160.99 L 1282.00 151.00 L 1276.00 151.00 Z M 1269.00 160.99"/>
+  <path class="prov" d="M 730.00 166 L 728.00 166 L 726.00 171.00 L 692.99 201.00 L 676.99 198.99 L 655.00 192.00 L 646.99 191 L 642.99 198.00 L 646.00 212.99 L 632.99 226.00 L 612.99 228.99 L 605.00 242.99 L 607.00 258.99 L 596.00 269.00 L 589.99 269.99 L 582.99 283.99 L 578.00 285.99 L 592.99 323.00 L 603.99 344.00 L 601.00 366 L 594.99 374.99 L 594.99 378.99 L 607.99 387.99 L 633.99 387.99 L 637.99 392.00 L 646.00 391 L 651.00 394.99 L 655.00 396.00 L 653.99 367.99 L 680.00 341 L 691.00 348.00 L 694.00 348.00 L 698.99 344.99 L 721.99 344.99 L 762.00 321.99 L 760.99 317.00 L 751.99 305.99 L 746.99 253.00 L 732.99 210.00 L 732.99 205.99 L 739.00 185.99 L 739.00 180.99 L 732.00 173.00 Z M 730.00 166"/>
+  <path class="prov" d="M 212.00 167.00 L 212.00 169.00 L 221.99 174.99 L 221.99 189.00 L 226.00 198.00 L 228.00 198.00 L 230.00 191 L 232.99 187.99 L 255.99 187.00 L 255.00 183.99 L 242.00 183.00 L 233.99 173.00 L 228.99 169.00 Z M 212.00 167.00"/>
+  <path class="prov prov--on" d="M 48.99 210.00 L 50 216 L 46.00 221.99 L 39.00 226.99 L 41.00 235.99 L 53.00 246.99 L 62.00 271.99 L 57.99 305.00 L 35.99 319.99 L 7.00 337.00 L 7.00 341 L 17.00 349.99 L 28.00 349.99 L 46.00 394.00 L 44.00 410.99 L 46.00 410.99 L 51.00 405.00 L 50 396.99 L 44.99 382.00 L 44.00 360.00 L 58.99 344.99 L 87.00 335.99 L 96.99 335.99 L 116.00 339.00 L 132.99 348.00 L 148.99 348.00 L 146.99 339.00 L 151.99 337.00 L 155.00 330.99 L 158.99 326.99 L 162.00 328.99 L 167.00 339.00 L 167.00 344.00 L 171.00 344.00 L 176.99 341 L 176.99 337.00 L 178.99 333.99 L 198.00 330.99 L 201.00 333.99 L 201.99 339.00 L 207.00 339.99 L 208.99 335.00 L 212.99 330.99 L 223.99 330.99 L 226.99 333.00 L 226.99 335.99 L 217.00 344.00 L 217.99 358.00 L 219.99 364.99 L 221.99 366 L 235.99 364.99 L 239.00 360.00 L 242.00 360.00 L 251.00 362.99 L 269.99 362.99 L 273.99 367.00 L 276.99 367.00 L 285.00 360.00 L 289.99 358.99 L 292.00 362.00 L 287.99 369.00 L 289.00 373.00 L 296.99 373.99 L 323.99 389.00 L 328.00 387.00 L 328.00 383.00 L 326.00 380.00 L 330.00 371.00 L 333.99 369.00 L 337.00 371.99 L 355.00 403.99 L 353.99 408.99 L 355.99 417.99 L 357.99 417.99 L 366.00 387.99 L 391.00 358.99 L 387.99 328.99 L 378.00 328.99 L 371.00 337.00 L 364.99 348.00 L 362.00 351.00 L 353.00 355.00 L 348.99 355.00 L 344.99 353.00 L 339.00 360.00 L 325 358.99 L 308.99 344.00 L 275 342.00 L 262.99 332.00 L 260.99 319.99 L 251.00 308.00 L 246.99 308.00 L 233.99 312.99 L 221.00 308.00 L 219.00 303.99 L 223.99 292.99 L 228.99 276.00 L 232.00 249.99 L 228.00 230.00 L 226.00 228.00 L 192.00 223.99 L 155.00 205.00 L 135.99 203.00 L 126.99 192.99 L 96.00 194.99 L 87.99 191 L 80.00 198.00 L 53.99 205.99 Z M 48.99 210.00"/>
+  <path class="prov" d="M 1248.00 194.00 L 1239.99 201.99 L 1221.00 203.99 L 1207.99 219.99 L 1205.00 219.00 L 1198.00 212.00 L 1187.99 210.00 L 1182.00 210.00 L 1173.00 214.00 L 1173.00 219.99 L 1178.00 242.00 L 1173.00 269.99 L 1175 285.99 L 1178.00 285.00 L 1180.00 278.00 L 1183.99 276.00 L 1187.00 278.99 L 1196.00 296.99 L 1196.00 303.00 L 1198.00 303.00 L 1205.00 294.99 L 1207.00 294.99 L 1210.99 301.00 L 1214.00 301.99 L 1223.00 294.00 L 1221.99 287.00 L 1226.99 282.00 L 1228.99 282.00 L 1237.99 296.00 L 1237.99 305.99 L 1239.99 305.99 L 1246.00 298.99 L 1251.99 301.99 L 1251.99 298.00 L 1248.00 283.00 L 1251.99 280.00 L 1262.99 287.99 L 1264.99 294.99 L 1264.99 305.99 L 1271.00 308.00 L 1273.99 310.99 L 1271.99 323.00 L 1283.99 346.00 L 1287.00 348.00 L 1319.00 353.99 L 1323.00 358.00 L 1332.00 373.99 L 1350 383.99 L 1351.99 387.99 L 1348.99 396.00 L 1344.99 398.00 L 1332.99 389.99 L 1312.00 367.99 L 1307.99 369.99 L 1296.00 369.99 L 1282.99 364.00 L 1276.99 357.00 L 1269.00 342.00 L 1253.00 335.00 L 1250 326.99 L 1248.00 326.99 L 1239.99 351.00 L 1237.00 353.99 L 1232.00 355.00 L 1221.00 353.99 L 1217.00 360.00 L 1217.00 362.00 L 1228.99 376.00 L 1219.00 398.99 L 1203.00 412.00 L 1198.99 412.00 L 1185.00 401.99 L 1182.00 401.99 L 1178.99 410.00 L 1178.99 416 L 1182.99 419.99 L 1185.99 441 L 1198.00 455.99 L 1200 455.99 L 1200 446.00 L 1198.00 435.99 L 1198.99 433.99 L 1207.99 430.99 L 1219.00 423.99 L 1226.99 424.99 L 1228.99 423.00 L 1228.99 419.00 L 1225 414.99 L 1225 405.00 L 1226.99 401.99 L 1242.00 396.99 L 1257.00 410.99 L 1264.99 430.00 L 1266.00 439.00 L 1269.00 439.00 L 1273.99 433.99 L 1283.99 439.00 L 1292.99 471.00 L 1301.99 478.99 L 1301.99 521.99 L 1289.99 533.00 L 1287.99 533.00 L 1282.99 528.00 L 1280.00 528.00 L 1275 533.00 L 1273.00 533.00 L 1266.00 528.00 L 1262.00 516 L 1251.99 510.00 L 1239.00 514.00 L 1219.00 491 L 1217.00 491 L 1216.00 503.99 L 1239.99 523.00 L 1239.99 530.00 L 1242.99 530.00 L 1246.00 533.00 L 1248.99 544.99 L 1269.00 569.00 L 1275 567.99 L 1285.99 580.00 L 1287.99 592.00 L 1310.99 614.99 L 1312.99 614.99 L 1330.00 557.00 L 1332.00 555.00 L 1342.00 557.00 L 1350 548.99 L 1351.99 542.99 L 1351.99 539.99 L 1342.99 523.99 L 1341.00 505.00 L 1351.00 492.99 L 1353.00 492.99 L 1378.00 514.99 L 1385.99 530.99 L 1389.00 541 L 1392.99 542.00 L 1412.00 521.99 L 1451.00 498.99 L 1451.00 494.99 L 1446.00 487.00 L 1441.00 482.00 L 1441.00 478.99 L 1451.00 464.99 L 1458.99 448.99 L 1478.99 435.99 L 1494.00 437.00 L 1494.00 432.00 L 1482.99 424.99 L 1469.00 382.00 L 1466.00 382.00 L 1448.00 389.00 L 1432.99 391 L 1425 401.99 L 1396.00 403.00 L 1382.99 389.99 L 1378.99 371.99 L 1366.00 362.99 L 1353.00 360.00 L 1351.00 355.99 L 1351.00 351.99 L 1344.00 346.99 L 1328.99 319.99 L 1326.99 303.00 L 1312.00 283.99 L 1305.00 262.00 L 1316.00 251.99 L 1332.00 230.00 L 1337.99 230.00 L 1344.99 223.00 L 1355.99 221.99 L 1357.00 217.00 L 1350 212.00 L 1346.99 212.00 L 1344.00 217.99 L 1339.00 221.00 L 1332.00 221.00 L 1319.00 216 L 1312.99 216 L 1310.99 226.00 L 1307.00 230.00 L 1280.99 230.99 L 1275 228.99 L 1267.99 221.00 L 1255.99 214.00 L 1251.99 210.00 L 1251.00 196.00 L 1250 194.00 Z M 1248.00 194.00"/>
+  <path class="prov" d="M 553.00 201.00 L 507.99 217.99 L 473.99 221.99 L 475 276.99 L 487.99 298.00 L 485.99 301.00 L 483.99 301.99 L 462.00 296.99 L 457.00 296.99 L 451.00 294.00 L 439.00 283.99 L 417.99 283.99 L 405.00 276.99 L 401.99 276.99 L 401.99 285.99 L 394.00 305.00 L 394.00 328.99 L 398.00 360.00 L 371.99 391 L 364.00 417.99 L 364.00 423.00 L 367.00 423.00 L 369.00 424.99 L 375 444.99 L 371.00 446.99 L 371.99 455.00 L 378.99 457.00 L 382.00 460.00 L 378.99 469.00 L 378.99 474.99 L 383.99 487.00 L 389.00 485.00 L 401.00 485.99 L 403.00 489.99 L 398.99 494.00 L 398.99 496.99 L 410.00 494.99 L 412.00 496.00 L 417.00 507.00 L 451.99 512.99 L 464.00 519.99 L 467.99 519.99 L 469.00 517.99 L 469.00 507.00 L 464.00 508.00 L 458.99 503.00 L 455.99 498.00 L 458.99 494.99 L 455.99 487.99 L 457.99 485.00 L 460.99 483.99 L 473.00 485.00 L 476.00 482.00 L 471.99 467.99 L 462.99 458.99 L 464.00 455.00 L 471.00 448.00 L 473.99 451.00 L 475 457.00 L 496.00 460.00 L 503.99 446.99 L 507.00 444.00 L 508.99 444.00 L 512.00 448.99 L 514.00 464.00 L 519.00 462.99 L 521.99 467.00 L 519.99 474.99 L 517.99 476.99 L 508.99 476.00 L 507.00 478.00 L 507.00 483.00 L 508.99 485.99 L 514.00 485.99 L 519.00 489.00 L 517.00 498.00 L 525 503.99 L 525 505.99 L 521.00 510.00 L 521.00 512.99 L 539.00 539.00 L 535.99 546.99 L 537.00 551.00 L 550 566 L 550 582.00 L 555.00 592.00 L 550 601.00 L 546.99 614.99 L 558.99 624.99 L 569.99 624.99 L 619.99 619.99 L 619.99 614.00 L 616.00 608.00 L 605.00 603.00 L 603.00 599.99 L 603.00 585.00 L 589.99 564.00 L 591.00 546.99 L 573.99 537.00 L 569.00 532.00 L 550 503.00 L 544.00 489.00 L 537.99 489.99 L 535.00 487.00 L 535.00 448.00 L 537.00 444.99 L 555.00 433.99 L 560.99 421.99 L 557.00 408.99 L 562.00 405.00 L 575 401.00 L 587.00 387.99 L 594.00 387.99 L 594.00 385.99 L 587.99 380.99 L 587.99 374.99 L 594.99 364.00 L 596.99 344.00 L 587.00 324.99 L 578.00 301.00 L 567.00 283.00 L 569.99 278.99 L 578.00 278.99 L 585.00 267.00 L 587.99 258.99 L 587.99 253.99 L 585.99 248.99 L 587.99 235.00 L 583.99 226.00 L 571.00 221.00 L 557.00 208.99 L 555.99 201.00 Z M 553.00 201.00"/>
+  <path class="prov" d="M 1335.00 235.99 L 1321.00 255.99 L 1312.99 262.99 L 1312.99 266 L 1319.00 283.00 L 1333.99 301.99 L 1335.00 317.00 L 1348.99 342.99 L 1355.99 346.99 L 1357.99 355.00 L 1367.99 357.00 L 1385.00 369.00 L 1387.99 385.99 L 1398.99 396.99 L 1421.99 396.00 L 1428.99 385.00 L 1444.00 383.00 L 1466.00 376.00 L 1457.00 358.00 L 1448.00 357.00 L 1441.00 348.99 L 1437.00 323.00 L 1428.99 308.00 L 1426.99 305.99 L 1414.00 305.99 L 1412.00 303.99 L 1412.99 296.00 L 1416.00 289.00 L 1416.00 283.00 L 1412.99 278.99 L 1408.99 276.00 L 1396.00 271.99 L 1389.00 255.99 L 1362.00 228.00 L 1348.00 228.99 L 1339.99 235.99 Z M 1335.00 235.99"/>
+  <path class="prov" d="M 1176.99 289.99 L 1176.99 296.99 L 1183.99 330.99 L 1185.99 330.99 L 1189.00 323.99 L 1189.00 317.00 L 1178.99 289.99 Z M 1176.99 289.99"/>
+  <path class="prov" d="M 1062.99 308.00 L 1057.99 310.00 L 1055.00 307.00 L 1053.00 307.00 L 1048.00 310.00 L 1042.00 310.00 L 1044.00 319.99 L 1042.99 328.99 L 1046.00 330.99 L 1046.00 339.00 L 1044.00 342.00 L 1044.00 346.00 L 1048.00 349.99 L 1051.00 349.99 L 1053.00 344.99 L 1055.99 342.00 L 1062.00 342.99 L 1067.00 342.00 L 1069.00 321.99 L 1064.99 319.00 Z M 1062.99 308.00"/>
+  <path class="prov" d="M 1253.00 316 L 1257.00 330.00 L 1269.99 335.00 L 1269.99 332.00 L 1264.99 323.00 L 1266.00 312.99 L 1262.99 312.99 L 1262.99 317.00 L 1260.99 319.00 L 1257.99 319.00 L 1255.00 316 Z M 1253.00 316"/>
+  <path class="prov" d="M 1283.99 353.99 L 1285.00 358.00 L 1292.99 362.00 L 1296.99 362.00 L 1294.00 355.00 Z M 1283.99 353.99"/>
+  <path class="prov" d="M 644.99 398.00 L 637.99 399.99 L 630.99 394.00 L 589.99 394.00 L 578.99 405.99 L 564.99 410.99 L 567.99 421.99 L 560.99 437.00 L 557.00 441 L 542.00 449.99 L 542.00 482.00 L 546.00 480.99 L 548.99 483.99 L 555.99 501.00 L 573.99 528.00 L 578.00 532.00 L 591.00 539.99 L 594.99 539.99 L 621.00 508.99 L 632.99 501.99 L 633.99 489.99 L 628.99 483.00 L 628.99 467.00 L 642.00 457.00 L 646.99 446.99 L 650 444.00 L 662.99 439.99 L 673.00 439.99 L 678.00 430.99 L 678.00 426.99 L 660.00 419.00 L 655.99 414.99 L 655.99 405.99 Z M 644.99 398.00"/>
+  <path class="prov" d="M 1232.00 407.00 L 1232.00 414.00 L 1237.00 419.00 L 1237.00 421.00 L 1230.00 432.00 L 1219.00 430.99 L 1212.00 435.99 L 1205.00 437.99 L 1207.00 455.00 L 1217.00 464.00 L 1221.00 485.00 L 1239.99 505.99 L 1253.00 503.00 L 1267.99 512.99 L 1271.99 524.99 L 1275 524.99 L 1282.00 519.00 L 1287.99 524.99 L 1289.99 524.99 L 1296.00 519.00 L 1296.00 480.99 L 1287.00 473.99 L 1278.99 442.99 L 1273.99 442.00 L 1266.00 449.99 L 1264.00 449.99 L 1262.00 448.00 L 1257.99 428.99 L 1251.99 414.99 L 1241.00 403.99 Z M 1232.00 407.00"/>
+  <path class="prov" d="M 687.99 432.00 L 683.99 433.00 L 676.00 446.00 L 664.99 446.00 L 653.00 449.99 L 646.99 460.99 L 635.99 469.00 L 635.99 482.00 L 641.00 489.99 L 639.00 505.00 L 635.00 508.99 L 625 514.00 L 598.00 546.00 L 596.99 564.00 L 610.00 583.99 L 610.00 598.00 L 617.99 601.99 L 626.00 610.99 L 626.00 619.00 L 664.99 616 L 678.99 601.00 L 685.99 598.99 L 685.99 592.99 L 683.99 585.99 L 691.00 576.99 L 710.00 571.00 L 746.99 571.00 L 769.99 562.99 L 776.00 548.00 L 776.00 544.99 L 762.99 521.99 L 737.00 487.00 L 698.99 455.00 L 692.99 439.99 Z M 687.99 432.00"/>
+  <path class="prov" d="M 328.99 523.99 L 323.00 530.00 L 314.99 533.99 L 312.00 544.99 L 305.99 551.00 L 303.00 551.99 L 310.99 571.00 L 335.99 589.99 L 351.99 592.00 L 357.00 596.00 L 362.00 596.00 L 367.00 594.00 L 362.99 583.99 L 348.99 583.99 L 337.99 569.99 L 337.00 562.00 L 339.00 553.99 L 346.00 549.99 L 346.99 546.00 L 341.00 544.99 L 339.00 542.99 L 332.99 524.99 Z M 328.99 523.99"/>
+  <path class="prov" d="M 478.99 548.00 L 469.00 548.99 L 466.00 555.00 L 473.99 555.00 L 478.99 549.99 Z M 478.99 548.00"/>
+  <path class="lead-line" d="M141.1 337.8V420.0"/>
+  <path class="lead-line" d="M850.8 207.5V592.0"/>
+  <path class="lead-line" d="M911.0 181.0V518.0"/>
+  <text class="sea" x="388" y="84">Mar Caribe</text>
+  <text class="sea" x="16" y="566">Océano Pacífico</text>
+  <text class="city" x="155" y="420">David</text>
+  <text class="city" x="925" y="518">Ciudad de Panamá</text>
+  <text class="city" x="865" y="592">Arraiján</text>
+  <g class="pin"><circle cx="141.1" cy="312.8" r="25"/><text x="141.1" y="313.8">1</text></g>
+  <g class="pin"><circle cx="850.8" cy="182.5" r="25"/><text x="850.8" y="183.5">1</text></g>
+  <g class="pin"><circle cx="911.0" cy="150.0" r="31"/><text x="911.0" y="151.0">7</text></g>
+  </svg>
+  <a class="p9__foot" href="https://visualpointopticas.com/sucursales">Horarios y ubicaciones · visualpointopticas.com</a>
+</section>
+
+<!-- =============================================== 10 · PRODUCTOS -->
+<section class="s s--ink p10" aria-label="Productos">
+  <img class="p10__bg" data-jpg data-blur="14" data-q="0.8" src="images/corporativo/cx-aros-pared.webp" alt="">
+  <div class="p10__shade"></div>
+  <header class="top"><svg class="logo" role="img" aria-label="Visual Point Óptica Panamá"><use href="#vp-logo" width="100%" height="100%"/></svg><p class="where"><span>Productos</span><span class="where__n">10 <span>/ 16</span></span></p></header>
+  <div class="p10__copy">
+    <p class="p10__big"><span>+</span>500</p>
+    <h2 class="p10__title">modelos de aros <span class="gold">en cada sucursal.</span></h2>
+    <p class="lead">Cristales de las marcas más reconocidas a nivel internacional, con altos estándares de calidad.</p>
+    <ul class="guar">
+      <li><strong>3 meses</strong><span>de garantía en aros</span></li>
+      <li><strong>1 mes</strong><span>para ajustes por adaptación</span></li>
+    </ul>
+  </div>
+  <figure class="dial" aria-hidden="true">
+    <div class="dial__photo"><img data-jpg src="images/corporativo/cx-aros-pared.webp" alt=""></div>
+    <svg viewBox="-30 -30 660 660"><use href="#cx-dial" x="-30" y="-30" width="660" height="660"/></svg>
+  </figure>
+  <p class="values"><span>Variedad</span><i></i><span>Vanguardia</span><i></i><span>Tecnología</span><i></i><span>Calidad</span><i></i><span>Precio</span></p>
+</section>
+
+<!-- =============================================== 11 · VARIEDAD DE AROS -->
+<section class="s s--ivory p11" aria-label="Colección">
+  <header class="top"><svg class="logo" role="img" aria-label="Visual Point Óptica Panamá"><use href="#vp-logo" width="100%" height="100%"/></svg><p class="where"><span>Colección</span><span class="where__n">11 <span>/ 16</span></span></p></header>
+  <div class="p11__head"><h2 class="h2">Variedad de aros.</h2></div>
+  <div class="frames">
+    <article class="frame"><div class="frame__img"><img data-jpg data-bg="#f4f0e8" src="images/corporativo/cx-aro-acetato.webp" alt="Aro de acetato rojo"></div><h3>Aros de acetato</h3><p>Sofisticados y atemporales. Colores brillantes y duraderos; hipoalergénicos, ligeros, ecológicos y resistentes al sudor.</p></article>
+    <article class="frame"><div class="frame__img"><img data-jpg data-bg="#f4f0e8" src="images/corporativo/cx-aro-metal.webp" alt="Aro de metal dorado"></div><h3>Aros de metal</h3><p>Siluetas metálicas en formas y acabados variados: un toque discreto que aporta refinamiento al rostro.</p></article>
+    <article class="frame"><div class="frame__img"><img data-jpg data-bg="#f4f0e8" src="images/corporativo/cx-aro-deportivos.webp" alt="Lentes deportivos"></div><h3>Aros deportivos</h3><p>Libertad para practicar su deporte preferido. Diseños funcionales, versátiles, cómodos y seguros.</p></article>
+    <article class="frame"><div class="frame__img"><img data-jpg data-bg="#f4f0e8" src="images/corporativo/cx-aro-al-aire.webp" alt="Aro al aire"></div><h3>Aros al aire</h3><p>Minimalistas y ultralivianos. Ideales para un estilo contemporáneo y elegante.</p></article>
+    <article class="frame"><div class="frame__img"><img data-jpg data-bg="#f4f0e8" src="images/corporativo/cx-aro-sol.webp" alt="Lentes de sol"></div><h3>Lentes de sol</h3><p>Protección, calidad visual y estilo: filtro UV certificado y opciones polarizadas que reducen reflejos y realzan el contraste.</p></article>
+    <article class="frame"><div class="frame__img"><img data-jpg data-bg="#f4f0e8" src="images/corporativo/cx-aro-seguridad.webp" alt="Aro de seguridad"></div><h3>Aros de seguridad</h3><p>Se ajustan perfectamente al rostro; modelos con espuma protectora alrededor de ojos y cejas para una cobertura óptima.</p></article>
+  </div>
+</section>
+
+<!-- =============================================== 12 · ASESORÍA DE IMAGEN -->
+<section class="s s--ink p12" aria-label="Asesoría de imagen">
+  <header class="top"><svg class="logo" role="img" aria-label="Visual Point Óptica Panamá"><use href="#vp-logo" width="100%" height="100%"/></svg><p class="where"><span>Asesoría de imagen</span><span class="where__n">12 <span>/ 16</span></span></p></header>
+  <svg class="face" viewBox="50 20 500 400" aria-hidden="true">
+  <path class="axis" d="M200 26V410"/>
+  <path class="guide" d="M58 115H384"/>
+  <text x="394" y="115" dominant-baseline="central">FRENTE</text>
+  <path class="guide" d="M58 200H384"/>
+  <text x="394" y="200" dominant-baseline="central">PÓMULOS</text>
+  <path class="guide" d="M58 285H384"/>
+  <text x="394" y="285" dominant-baseline="central">MANDÍBULA</text>
+  <path class="outline" d="M200.0 36.0L207.4 36.2L214.2 36.9L220.9 38.1L227.4 39.7L233.7 41.8L239.9 44.4L245.8 47.3L251.6 50.8L257.2 54.6L262.6 58.8L267.8 63.5L272.7 68.5L277.4 73.9L281.8 79.6L286.0 85.7L289.8 92.1L293.4 98.8L296.7 105.7L299.6 112.9L302.3 120.4L304.6 128.0L306.7 135.8L308.3 143.8L309.7 151.8L310.7 160.0L311.5 168.3L311.9 176.6L312.0 185.0L311.8 194.8L311.3 204.6L310.4 214.3L309.2 223.9L307.6 233.4L305.7 242.8L303.5 252.0L300.9 260.9L298.0 269.7L294.8 278.1L291.3 286.3L287.6 294.1L283.5 301.6L279.2 308.7L274.6 315.5L269.8 321.8L264.8 327.7L259.6 333.2L254.2 338.2L248.6 342.7L242.9 346.7L237.0 350.2L231.0 353.2L224.9 355.6L218.8 357.5L212.5 358.9L206.3 359.7L200.0 360.0L193.7 359.7L187.5 358.9L181.2 357.5L175.1 355.6L169.0 353.2L163.0 350.2L157.1 346.7L151.4 342.7L145.8 338.2L140.4 333.2L135.2 327.7L130.2 321.8L125.4 315.5L120.8 308.7L116.5 301.6L112.4 294.1L108.7 286.3L105.2 278.1L102.0 269.7L99.1 260.9L96.5 252.0L94.3 242.8L92.4 233.4L90.8 223.9L89.6 214.3L88.7 204.6L88.2 194.8L88.0 185.0L88.1 176.6L88.5 168.3L89.3 160.0L90.3 151.8L91.7 143.8L93.3 135.8L95.4 128.0L97.7 120.4L100.4 112.9L103.3 105.7L106.6 98.8L110.2 92.1L114.0 85.7L118.2 79.6L122.6 73.9L127.3 68.5L132.2 63.5L137.4 58.8L142.8 54.6L148.4 50.8L154.2 47.3L160.1 44.4L166.3 41.8L172.6 39.7L179.1 38.1L185.8 36.9L192.6 36.2Z"/>
+  <path class="span" d="M105.6 115H294.4"/><circle class="span-dot" cx="105.6" cy="115" r="3.5"/><circle class="span-dot" cx="294.4" cy="115" r="3.5"/>
+  <path class="span" d="M94.4 200H305.6"/><circle class="span-dot" cx="94.4" cy="200" r="3.5"/><circle class="span-dot" cx="305.6" cy="200" r="3.5"/>
+  <path class="span" d="M114.1 285H285.9"/><circle class="span-dot" cx="114.1" cy="285" r="3.5"/><circle class="span-dot" cx="285.9" cy="285" r="3.5"/>
+  <g><path class="gl" d="M102 153H184Q191 153 190 160L185 190Q183 201 172 201H118Q107 201 105 190L98 160Q97 153 102 153Z"></path><g transform="translate(400 0) scale(-1 1)"><path class="gl" d="M102 153H184Q191 153 190 160L185 190Q183 201 172 201H118Q107 201 105 190L98 160Q97 153 102 153Z"></path></g><path class="gl gl-line" d="M190 166Q200 159 210 166"></path></g>
+  </svg>
+  <p class="face__cap" aria-hidden="true"><span class="label">Rostro</span><strong>ovalado</strong></p>
+  <div class="p12__copy">
+    <h2 class="h2">El aro correcto <span class="gold">para cada rostro.</span></h2>
+    <p class="lead">Nuestros asesores ópticos eligen con usted el aro ideal según su prescripción, la fisonomía del rostro, la colorimetría de la piel y su estilo.</p>
+    <ul class="shapes">
+    <li class="shape"><svg viewBox="62 28 276 380" aria-hidden="true"><path class="o" d="M200.0 44.0L229.9 44.2L243.9 45.0L254.8 46.1L264.0 47.8L272.0 49.9L279.2 52.5L285.5 55.6L291.3 59.1L296.4 63.0L301.0 67.3L305.1 72.0L308.7 77.2L311.9 82.7L314.7 88.5L317.1 94.7L319.1 101.2L320.8 108.0L322.2 115.1L323.4 122.5L324.2 130.0L324.9 137.8L325.3 145.8L325.7 153.9L325.8 162.2L325.9 170.5L326.0 179.0L326.0 187.5L326.0 196.0L326.0 204.4L326.0 212.8L326.0 221.1L326.0 229.4L325.9 237.5L325.8 245.5L325.7 253.4L325.4 261.1L325.0 268.6L324.5 275.8L323.7 282.8L322.7 289.5L321.5 296.0L319.9 302.1L318.0 307.8L315.8 313.3L313.1 318.3L310.0 323.0L306.3 327.3L302.2 331.1L297.4 334.6L291.8 337.6L285.4 340.1L278.0 342.2L269.2 343.9L258.2 345.1L243.1 345.8L200.0 346.0L156.9 345.8L141.8 345.1L130.8 343.9L122.0 342.2L114.6 340.1L108.2 337.6L102.6 334.6L97.8 331.1L93.7 327.3L90.0 323.0L86.9 318.3L84.2 313.3L82.0 307.8L80.1 302.1L78.5 296.0L77.3 289.5L76.3 282.8L75.5 275.8L75.0 268.6L74.6 261.1L74.3 253.4L74.2 245.5L74.1 237.5L74.0 229.4L74.0 221.1L74.0 212.8L74.0 204.4L74.0 196.0L74.0 187.5L74.0 179.0L74.1 170.5L74.2 162.2L74.3 153.9L74.7 145.8L75.1 137.8L75.8 130.0L76.6 122.5L77.8 115.1L79.2 108.0L80.9 101.2L82.9 94.7L85.3 88.5L88.1 82.7L91.3 77.2L94.9 72.0L99.0 67.3L103.6 63.0L108.7 59.1L114.5 55.6L120.8 52.5L128.0 49.9L136.0 47.8L145.2 46.1L156.1 45.0L170.1 44.2Z"/><g class="g"><circle  cx="144" cy="176" r="33"></circle><g transform="translate(400 0) scale(-1 1)"><circle  cx="144" cy="176" r="33"></circle></g><path  d="M177 172Q200 160 223 172"></path></g></svg><div><span class="num-tag">01</span><h3>Cuadrado</h3><p>Aros redondos u ovalados que suavizan los ángulos.</p></div></li>
+    <li class="shape"><svg viewBox="62 28 276 380" aria-hidden="true"><path class="o" d="M200.0 50.0L207.5 50.2L215.0 50.9L222.4 52.1L229.8 53.7L237.1 55.7L244.3 58.2L251.3 61.1L258.1 64.5L264.8 68.2L271.3 72.4L277.5 76.9L283.5 81.9L289.3 87.1L294.8 92.8L299.9 98.7L304.8 105.0L309.3 111.5L313.5 118.3L317.3 125.4L320.7 132.7L323.8 140.1L326.5 147.8L328.8 155.6L330.6 163.5L332.1 171.5L333.2 179.7L333.8 187.8L334.0 196.0L333.8 204.2L333.2 212.3L332.1 220.5L330.6 228.5L328.8 236.4L326.5 244.2L323.8 251.9L320.7 259.3L317.3 266.6L313.5 273.7L309.3 280.5L304.8 287.0L299.9 293.3L294.8 299.2L289.3 304.9L283.5 310.1L277.5 315.1L271.3 319.6L264.8 323.8L258.1 327.5L251.3 330.9L244.3 333.8L237.1 336.3L229.8 338.3L222.4 339.9L215.0 341.1L207.5 341.8L200.0 342.0L192.5 341.8L185.0 341.1L177.6 339.9L170.2 338.3L162.9 336.3L155.7 333.8L148.7 330.9L141.9 327.5L135.2 323.8L128.7 319.6L122.5 315.1L116.5 310.1L110.7 304.9L105.2 299.2L100.1 293.3L95.2 287.0L90.7 280.5L86.5 273.7L82.7 266.6L79.3 259.3L76.2 251.9L73.5 244.2L71.2 236.4L69.4 228.5L67.9 220.5L66.8 212.3L66.2 204.2L66.0 196.0L66.2 187.8L66.8 179.7L67.9 171.5L69.4 163.5L71.2 155.6L73.5 147.8L76.2 140.1L79.3 132.7L82.7 125.4L86.5 118.3L90.7 111.5L95.2 105.0L100.1 98.7L105.2 92.8L110.7 87.1L116.5 81.9L122.5 76.9L128.7 72.4L135.2 68.2L141.9 64.5L148.7 61.1L155.7 58.2L162.9 55.7L170.2 53.7L177.6 52.1L185.0 50.9L192.5 50.2Z"/><g class="g"><rect  x="100" y="152" width="88" height="48" rx="6"></rect><g transform="translate(400 0) scale(-1 1)"><rect  x="100" y="152" width="88" height="48" rx="6"></rect></g><path  d="M188 170Q200 163 212 170"></path></g></svg><div><span class="num-tag">02</span><h3>Redondo</h3><p>Aros rectangulares o angulares que aportan definición.</p></div></li>
+    <li class="shape"><svg viewBox="62 28 276 380" aria-hidden="true"><path class="o" d="M200.0 36.0L207.4 36.2L214.2 36.9L220.9 38.1L227.4 39.7L233.7 41.8L239.9 44.4L245.8 47.3L251.6 50.8L257.2 54.6L262.6 58.8L267.8 63.5L272.7 68.5L277.4 73.9L281.8 79.6L286.0 85.7L289.8 92.1L293.4 98.8L296.7 105.7L299.6 112.9L302.3 120.4L304.6 128.0L306.7 135.8L308.3 143.8L309.7 151.8L310.7 160.0L311.5 168.3L311.9 176.6L312.0 185.0L311.8 194.8L311.3 204.6L310.4 214.3L309.2 223.9L307.6 233.4L305.7 242.8L303.5 252.0L300.9 260.9L298.0 269.7L294.8 278.1L291.3 286.3L287.6 294.1L283.5 301.6L279.2 308.7L274.6 315.5L269.8 321.8L264.8 327.7L259.6 333.2L254.2 338.2L248.6 342.7L242.9 346.7L237.0 350.2L231.0 353.2L224.9 355.6L218.8 357.5L212.5 358.9L206.3 359.7L200.0 360.0L193.7 359.7L187.5 358.9L181.2 357.5L175.1 355.6L169.0 353.2L163.0 350.2L157.1 346.7L151.4 342.7L145.8 338.2L140.4 333.2L135.2 327.7L130.2 321.8L125.4 315.5L120.8 308.7L116.5 301.6L112.4 294.1L108.7 286.3L105.2 278.1L102.0 269.7L99.1 260.9L96.5 252.0L94.3 242.8L92.4 233.4L90.8 223.9L89.6 214.3L88.7 204.6L88.2 194.8L88.0 185.0L88.1 176.6L88.5 168.3L89.3 160.0L90.3 151.8L91.7 143.8L93.3 135.8L95.4 128.0L97.7 120.4L100.4 112.9L103.3 105.7L106.6 98.8L110.2 92.1L114.0 85.7L118.2 79.6L122.6 73.9L127.3 68.5L132.2 63.5L137.4 58.8L142.8 54.6L148.4 50.8L154.2 47.3L160.1 44.4L166.3 41.8L172.6 39.7L179.1 38.1L185.8 36.9L192.6 36.2Z"/><g class="g"><path  d="M102 153H184Q191 153 190 160L185 190Q183 201 172 201H118Q107 201 105 190L98 160Q97 153 102 153Z"></path><g transform="translate(400 0) scale(-1 1)"><path  d="M102 153H184Q191 153 190 160L185 190Q183 201 172 201H118Q107 201 105 190L98 160Q97 153 102 153Z"></path></g><path  d="M190 166Q200 159 210 166"></path></g></svg><div><span class="num-tag">03</span><h3>Ovalado</h3><p>Le favorece casi cualquier forma de aro.</p></div></li>
+    <li class="shape"><svg viewBox="62 28 276 380" aria-hidden="true"><path class="o" d="M200.0 38.0L215.4 38.2L226.3 38.7L235.8 39.6L244.4 40.8L252.5 42.4L260.0 44.3L267.0 46.5L273.6 49.1L279.8 52.0L285.6 55.2L291.0 58.7L295.9 62.4L300.5 66.5L304.8 70.8L308.6 75.4L312.0 80.2L315.1 85.2L317.8 90.4L320.2 95.8L322.2 101.4L323.8 107.1L325.2 113.0L326.2 119.0L327.0 125.1L327.5 131.2L327.8 137.5L328.0 143.7L328.0 150.0L326.6 161.8L324.3 173.5L321.3 185.2L317.8 196.7L313.9 208.1L309.7 219.4L305.1 230.4L300.3 241.1L295.2 251.6L289.9 261.7L284.5 271.5L278.9 280.9L273.2 289.9L267.5 298.5L261.6 306.6L255.8 314.2L250.0 321.3L244.3 327.8L238.6 333.8L233.0 339.2L227.7 344.0L222.5 348.2L217.6 351.8L213.0 354.7L208.7 357.0L205.0 358.7L201.9 359.7L200.0 360.0L198.1 359.7L195.0 358.7L191.3 357.0L187.0 354.7L182.4 351.8L177.5 348.2L172.3 344.0L167.0 339.2L161.4 333.8L155.7 327.8L150.0 321.3L144.2 314.2L138.4 306.6L132.5 298.5L126.8 289.9L121.1 280.9L115.5 271.5L110.1 261.7L104.8 251.6L99.7 241.1L94.9 230.4L90.3 219.4L86.1 208.1L82.2 196.7L78.7 185.2L75.7 173.5L73.4 161.8L72.0 150.0L72.0 143.7L72.2 137.5L72.5 131.2L73.0 125.1L73.8 119.0L74.8 113.0L76.2 107.1L77.8 101.4L79.8 95.8L82.2 90.4L84.9 85.2L88.0 80.2L91.4 75.4L95.2 70.8L99.5 66.5L104.1 62.4L109.0 58.7L114.4 55.2L120.2 52.0L126.4 49.1L133.0 46.5L140.0 44.3L147.5 42.4L155.6 40.8L164.2 39.6L173.7 38.7L184.6 38.2Z"/><g class="g"><path class="cx-gl cx-gl--thin" d="M110 156H178Q186 156 188 164L192 184Q194 204 172 204H116Q94 204 96 184L100 164Q102 156 110 156Z"></path><circle  cx="104" cy="163" r="2.5"></circle><g transform="translate(400 0) scale(-1 1)"><path class="cx-gl cx-gl--thin" d="M110 156H178Q186 156 188 164L192 184Q194 204 172 204H116Q94 204 96 184L100 164Q102 156 110 156Z"></path><circle  cx="104" cy="163" r="2.5"></circle></g><path  d="M188 166H212"></path></g></svg><div><span class="num-tag">04</span><h3>Corazón</h3><p>Aros ligeros o al aire, más anchos en la parte inferior.</p></div></li>
+    <li class="shape"><svg viewBox="62 28 276 380" aria-hidden="true"><path class="o" d="M200.0 46.0L205.0 46.3L210.8 47.4L216.9 49.1L223.1 51.4L229.5 54.4L235.9 58.1L242.4 62.4L248.8 67.4L255.1 73.0L261.3 79.1L267.5 85.8L273.5 93.1L279.3 100.9L284.9 109.3L290.2 118.1L295.4 127.3L300.3 137.0L304.8 147.1L309.1 157.5L313.0 168.3L316.6 179.3L319.8 190.7L322.7 202.2L325.1 213.9L327.1 225.8L328.6 237.8L329.6 249.9L330.0 262.0L330.0 266.9L330.0 271.9L329.9 276.7L329.7 281.6L329.3 286.4L328.8 291.1L328.1 295.7L327.1 300.2L325.9 304.6L324.3 308.8L322.5 312.9L320.3 316.9L317.7 320.6L314.7 324.2L311.3 327.6L307.5 330.8L303.3 333.8L298.6 336.5L293.4 339.0L287.7 341.3L281.4 343.3L274.5 345.1L267.0 346.6L258.6 347.8L249.2 348.8L238.3 349.4L224.9 349.9L200.0 350.0L175.1 349.9L161.7 349.4L150.8 348.8L141.4 347.8L133.0 346.6L125.5 345.1L118.6 343.3L112.3 341.3L106.6 339.0L101.4 336.5L96.7 333.8L92.5 330.8L88.7 327.6L85.3 324.2L82.3 320.6L79.7 316.9L77.5 312.9L75.7 308.8L74.1 304.6L72.9 300.2L71.9 295.7L71.2 291.1L70.7 286.4L70.3 281.6L70.1 276.7L70.0 271.9L70.0 266.9L70.0 262.0L70.4 249.9L71.4 237.8L72.9 225.8L74.9 213.9L77.3 202.2L80.2 190.7L83.4 179.3L87.0 168.3L90.9 157.5L95.2 147.1L99.7 137.0L104.6 127.3L109.8 118.1L115.1 109.3L120.7 100.9L126.5 93.1L132.5 85.8L138.7 79.1L144.9 73.0L151.2 67.4L157.6 62.4L164.1 58.1L170.5 54.4L176.9 51.4L183.1 49.1L189.2 47.4L195.0 46.3Z"/><g class="g"><path class="cx-gl cx-gl--thin" d="M100 152Q142 149 188 160Q191 190 163 200Q122 208 107 184Q101 171 100 152Z"></path><path class="cx-gl cx-gl--brow" d="M100 152Q142 149 188 160"></path><g transform="translate(400 0) scale(-1 1)"><path class="cx-gl cx-gl--thin" d="M100 152Q142 149 188 160Q191 190 163 200Q122 208 107 184Q101 171 100 152Z"></path><path class="cx-gl cx-gl--brow" d="M100 152Q142 149 188 160"></path></g><path  d="M188 162Q200 156 212 162"></path></g></svg><div><span class="num-tag">05</span><h3>Triangular</h3><p>Aros con presencia arriba, de ceja marcada u ojo de gato.</p></div></li>
+    <li class="shape"><svg viewBox="62 28 276 380" aria-hidden="true"><path class="o" d="M200.0 36.0L202.0 36.3L205.1 37.0L208.9 38.3L213.2 40.0L217.8 42.3L222.8 45.0L228.1 48.2L233.6 51.8L239.2 56.0L244.9 60.5L250.8 65.5L256.7 70.9L262.6 76.7L268.5 82.9L274.4 89.4L280.1 96.2L285.8 103.4L291.3 110.9L296.7 118.6L301.9 126.6L306.8 134.8L311.4 143.2L315.7 151.7L319.7 160.4L323.2 169.2L326.2 178.1L328.6 187.0L330.0 196.0L328.6 205.2L326.2 214.4L323.2 223.5L319.7 232.5L315.7 241.4L311.4 250.2L306.8 258.8L301.9 267.2L296.7 275.3L291.3 283.3L285.8 290.9L280.1 298.3L274.4 305.3L268.5 312.0L262.6 318.3L256.7 324.2L250.8 329.8L244.9 334.9L239.2 339.5L233.6 343.8L228.1 347.5L222.8 350.8L217.8 353.6L213.2 355.9L208.9 357.7L205.1 359.0L202.0 359.7L200.0 360.0L198.0 359.7L194.9 359.0L191.1 357.7L186.8 355.9L182.2 353.6L177.2 350.8L171.9 347.5L166.4 343.8L160.8 339.5L155.1 334.9L149.2 329.8L143.3 324.2L137.4 318.3L131.5 312.0L125.6 305.3L119.9 298.3L114.2 290.9L108.7 283.3L103.3 275.3L98.1 267.2L93.2 258.8L88.6 250.2L84.3 241.4L80.3 232.5L76.8 223.5L73.8 214.4L71.4 205.2L70.0 196.0L71.4 187.0L73.8 178.1L76.8 169.2L80.3 160.4L84.3 151.7L88.6 143.2L93.2 134.8L98.1 126.6L103.3 118.6L108.7 110.9L114.2 103.4L119.9 96.2L125.6 89.4L131.5 82.9L137.4 76.7L143.3 70.9L149.2 65.5L155.1 60.5L160.8 56.0L166.4 51.8L171.9 48.2L177.2 45.0L182.2 42.3L186.8 40.0L191.1 38.3L194.9 37.0L198.0 36.3Z"/><g class="g"><ellipse  cx="144" cy="176" rx="45" ry="29"></ellipse><g transform="translate(400 0) scale(-1 1)"><ellipse  cx="144" cy="176" rx="45" ry="29"></ellipse></g><path  d="M189 170Q200 162 211 170"></path></g></svg><div><span class="num-tag">06</span><h3>Diamante</h3><p>Aros ovalados u ojo de gato que suavizan los pómulos.</p></div></li>
+    </ul>
+  </div>
+</section>
+
+<!-- =============================================== 13 · EXPERIENCIA -->
+<section class="s s--ivory p13" aria-label="Experiencia">
+  <header class="top"><svg class="logo" role="img" aria-label="Visual Point Óptica Panamá"><use href="#vp-logo" width="100%" height="100%"/></svg><p class="where"><span>Experiencia</span><span class="where__n">13 <span>/ 16</span></span></p></header>
+  <div class="p13__head"><h2 class="h2">La experiencia<br><span class="mark">Visual Point.</span></h2></div>
+  <p class="p13__note">Para nosotros es importante comprender las necesidades y expectativas de cada paciente.</p>
+  <div class="exp">
+    <article><div class="arch"><img data-jpg src="images/corporativo/cx-exp-1.webp" alt="Asesor entregando lentes a un paciente"></div><span class="num-tag">01</span><h3>Atención cercana</h3><p>Escuchamos para entender lo que cada paciente necesita y espera.</p></article>
+    <article><div class="arch"><img data-jpg src="images/corporativo/cx-exp-2.webp" alt="Optómetra conversando con un paciente"></div><span class="num-tag">02</span><h3>Optómetras idóneos</h3><p>Prevención y diagnóstico de miopía, astigmatismo y vista cansada; adaptación de lentes y otras ayudas ópticas.</p></article>
+    <article><div class="arch"><img data-jpg src="images/corporativo/cx-exp-3.webp" alt="Asesora ajustando los lentes de una paciente"></div><span class="num-tag">03</span><h3>Asesoría personalizada</h3><p>El aro adecuado según prescripción, fisonomía, colorimetría de la piel, estilo y necesidades.</p></article>
+  </div>
+</section>
+
+<!-- =============================================== 14 · ACOMPAÑAMIENTO -->
+<section class="s s--ink p14" aria-label="Acompañamiento">
+  <header class="top"><svg class="logo" role="img" aria-label="Visual Point Óptica Panamá"><use href="#vp-logo" width="100%" height="100%"/></svg><p class="where"><span>Acompañamiento</span><span class="where__n">14 <span>/ 16</span></span></p></header>
+  <div class="phone" aria-label="Mensajes reales de pacientes">
+    <div class="phone__screen">
+      <span class="phone__notch"></span>
+      <div class="phone__head"><span class="phone__av">VP</span><p class="phone__name">Visual Point Panamá<small>Mensajes reales de pacientes</small></p></div>
+      <div class="chat">
+        <p class="bubble">100/100. Muy cómodos los lentes</p>
+        <p class="bubble">Muchas gracias</p>
+        <p class="bubble">Gracias por el excelente servicio y la atención. Muy satisfecho con los anteojos</p>
+        <p class="bubble">Siempre agradecida de la atención y servicio con ustedes</p>
+        <p class="bubble">Mi esposo quedó fascinado con sus lentes, ve de maravilla</p>
+      </div>
+      <div class="composer"><span>Mensaje</span><b><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="#0f0e0d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></b></div>
+    </div>
+  </div>
+  <div class="p14__copy">
+    <h2 class="h2">Seguimos cerca,<br><span class="gold">después de la consulta.</span></h2>
+    <ol class="follow">
+      <li><span class="num-tag">01</span><div><h3>Escuchamos su opinión</h3><p>Valoramos cada comentario: nos ayuda a mejorar la calidad del servicio.</p></div></li>
+      <li><span class="num-tag">02</span><div><h3>Ajustes y garantía</h3><p>Un mes para ajustes por adaptación y tres meses de garantía en aros.</p></div></li>
+      <li><span class="num-tag">03</span><div><h3>Promociones todo el año</h3><p>Compartimos nuestro calendario de promociones para que su equipo ahorre durante todo el año.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<!-- =============================================== 15 · CONTACTO -->
+<section class="s s--ivory p15" aria-label="Contacto">
+  <header class="top"><svg class="logo" role="img" aria-label="Visual Point Óptica Panamá"><use href="#vp-logo" width="100%" height="100%"/></svg><p class="where"><span>Contacto</span><span class="where__n">15 <span>/ 16</span></span></p></header>
+  <div class="p15__copy">
+    <h2 class="h2">Agendemos <span class="mark">la jornada.</span></h2>
+    <p class="lead">Escríbanos con el número de colaboradores y la ubicación de su empresa, y le proponemos fecha y formato.</p>
+    <ul class="contact">
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></svg><a href="https://wa.me/50760307492?text=Hola%2C%20quiero%20agendar%20una%20jornada%20de%20salud%20visual%20para%20mi%20empresa.">+507 6030-7492</a><a class="wa" href="https://wa.me/50760307492?text=Hola%2C%20quiero%20agendar%20una%20jornada%20de%20salud%20visual%20para%20mi%20empresa.">WhatsApp</a><span class="sep"></span><span class="alt">+507 6069-0894</span></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><a href="mailto:visualpointpanama@gmail.com">visualpointpanama@gmail.com</a></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="0.6" fill="currentColor"/></svg><a href="https://www.instagram.com/visualpointpanama">@visualpointpanama</a></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h-2.5A3.5 3.5 0 0 0 9 6.5V10H6.5v3.5H9V21h3.5v-7.5H15l.5-3.5h-3V7a1 1 0 0 1 1-1H15z"/></svg><a href="https://www.facebook.com/VisualPointGroup">Ópticas Visual Point Panamá</a></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.7 5.6 3.7 9s-1.2 6.4-3.7 9c-2.5-2.6-3.7-5.6-3.7-9S9.5 5.6 12 3"/></svg><a href="https://visualpointopticas.com/corporativo">visualpointopticas.com</a></li>
+    </ul>
+    <p class="doctor"><strong>Dra. Adriana Acosta</strong><span class="label">Optómetra</span></p>
+  </div>
+  <a class="qr" href="https://wa.me/50760307492?text=Hola%2C%20quiero%20agendar%20una%20jornada%20de%20salud%20visual%20para%20mi%20empresa." aria-label="Abrir WhatsApp del Programa Empresarial">
+    <span class="qr__box"><svg viewBox="0 0 57 57" shape-rendering="crispEdges" aria-hidden="true"><path stroke="#0f0e0d" d="M0 0.5h7m1 0h1m1 0h1m3 0h1m4 0h6m1 0h1m3 0h5m1 0h1m2 0h1m2 0h1m2 0h3m2 0h7m-57 1h1m5 0h1m1 0h3m1 0h3m1 0h4m1 0h1m1 0h1m2 0h5m1 0h4m2 0h1m2 0h1m1 0h1m3 0h1m2 0h1m5 0h1m-57 1h1m1 0h3m1 0h1m1 0h2m4 0h1m3 0h1m1 0h1m6 0h4m1 0h1m3 0h1m2 0h2m1 0h6m2 0h1m1 0h3m1 0h1m-57 1h1m1 0h3m1 0h1m2 0h1m2 0h5m1 0h2m2 0h2m2 0h3m2 0h2m1 0h1m1 0h1m1 0h1m2 0h1m1 0h1m3 0h1m2 0h1m1 0h3m1 0h1m-57 1h1m1 0h3m1 0h1m2 0h2m1 0h1m1 0h1m2 0h3m1 0h1m2 0h7m3 0h4m4 0h3m2 0h1m2 0h1m1 0h3m1 0h1m-57 1h1m5 0h1m1 0h6m2 0h3m2 0h2m2 0h2m3 0h1m1 0h2m4 0h2m3 0h4m3 0h1m5 0h1m-57 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-49 1h3m1 0h2m3 0h1m3 0h3m2 0h1m3 0h1m3 0h3m3 0h6m2 0h1m-47 1h3m1 0h1m1 0h3m4 0h3m2 0h2m4 0h7m1 0h2m1 0h1m3 0h3m1 0h1m1 0h1m1 0h3m2 0h3m-57 1h1m1 0h2m4 0h1m1 0h2m1 0h3m1 0h1m1 0h3m1 0h1m2 0h3m1 0h3m1 0h1m6 0h2m5 0h1m3 0h1m1 0h1m1 0h1m-56 1h1m2 0h9m2 0h3m3 0h3m1 0h2m4 0h4m1 0h1m1 0h2m5 0h6m4 0h1m-55 1h2m2 0h1m1 0h1m2 0h4m2 0h1m2 0h1m1 0h2m1 0h1m2 0h1m1 0h1m3 0h1m1 0h4m1 0h2m1 0h3m1 0h2m1 0h1m1 0h1m1 0h2m-56 1h2m2 0h1m1 0h2m1 0h1m2 0h2m1 0h1m1 0h1m1 0h1m1 0h1m2 0h3m1 0h1m1 0h3m1 0h1m1 0h2m3 0h1m4 0h2m5 0h1m2 0h1m-57 1h1m1 0h3m2 0h1m1 0h1m2 0h1m1 0h1m1 0h1m1 0h3m2 0h1m2 0h3m2 0h1m1 0h2m2 0h1m1 0h1m1 0h2m1 0h2m2 0h2m1 0h1m1 0h4m-53 1h5m1 0h1m2 0h1m1 0h2m1 0h2m3 0h2m2 0h1m1 0h2m1 0h1m5 0h2m1 0h1m4 0h3m1 0h1m2 0h3m-56 1h1m2 0h1m1 0h1m1 0h3m1 0h2m3 0h1m2 0h4m1 0h1m1 0h3m1 0h2m4 0h2m2 0h1m1 0h1m1 0h2m1 0h6m1 0h1m-55 1h1m1 0h1m1 0h5m4 0h2m1 0h3m3 0h3m1 0h1m1 0h3m1 0h2m7 0h3m2 0h2m1 0h3m1 0h1m2 0h1m-57 1h1m1 0h2m1 0h1m1 0h3m1 0h1m2 0h4m2 0h1m1 0h1m4 0h1m1 0h4m2 0h1m1 0h1m2 0h6m2 0h1m5 0h3m-54 1h4m1 0h1m1 0h2m1 0h3m1 0h3m1 0h1m1 0h4m3 0h2m1 0h1m1 0h2m1 0h1m1 0h1m5 0h1m3 0h3m1 0h1m-52 1h3m2 0h2m1 0h1m1 0h5m1 0h3m1 0h3m1 0h2m4 0h1m2 0h1m2 0h2m1 0h1m1 0h2m2 0h3m1 0h5m-55 1h3m1 0h2m2 0h1m1 0h2m2 0h9m1 0h1m2 0h1m1 0h1m4 0h2m4 0h2m6 0h1m2 0h1m1 0h2m-56 1h1m2 0h1m2 0h1m4 0h2m2 0h2m2 0h6m1 0h1m1 0h4m2 0h1m1 0h1m1 0h4m1 0h2m1 0h3m4 0h3m-57 1h1m4 0h2m1 0h1m1 0h4m1 0h1m1 0h3m2 0h1m4 0h1m1 0h2m3 0h1m2 0h2m1 0h2m2 0h3m1 0h1m1 0h3m1 0h2m-56 1h3m1 0h2m1 0h5m1 0h2m5 0h4m1 0h1m2 0h2m2 0h1m2 0h2m2 0h2m1 0h1m1 0h2m1 0h1m1 0h1m1 0h4m-55 1h1m3 0h4m3 0h4m1 0h1m2 0h1m3 0h3m1 0h2m4 0h1m1 0h1m2 0h1m4 0h1m1 0h1m1 0h1m-47 1h5m2 0h3m4 0h1m1 0h2m1 0h2m1 0h3m3 0h2m1 0h1m1 0h1m1 0h1m3 0h5m3 0h2m1 0h1m1 0h4m-53 1h7m1 0h3m4 0h2m3 0h1m1 0h6m1 0h1m4 0h2m3 0h1m1 0h2m1 0h5m-53 1h5m3 0h3m2 0h1m1 0h2m2 0h1m2 0h3m1 0h1m3 0h3m1 0h1m2 0h1m2 0h3m2 0h1m2 0h1m3 0h3m1 0h1m-55 1h3m1 0h1m1 0h2m5 0h3m4 0h1m1 0h1m1 0h1m1 0h1m1 0h3m2 0h1m5 0h1m1 0h1m1 0h2m1 0h1m1 0h1m1 0h1m-53 1h2m2 0h1m3 0h1m1 0h1m1 0h1m1 0h1m2 0h1m1 0h8m3 0h2m3 0h3m3 0h2m1 0h2m2 0h1m3 0h5m-57 1h9m3 0h4m5 0h2m1 0h7m1 0h2m1 0h2m1 0h2m6 0h9m-53 1h2m3 0h1m2 0h1m2 0h9m2 0h1m1 0h1m5 0h3m1 0h2m1 0h2m2 0h3m1 0h1m2 0h2m2 0h1m1 0h1m-56 1h1m3 0h3m1 0h1m1 0h3m1 0h1m1 0h1m2 0h1m1 0h3m1 0h3m3 0h2m1 0h3m3 0h2m2 0h2m1 0h1m2 0h3m-54 1h1m1 0h2m1 0h1m3 0h4m1 0h1m1 0h1m3 0h1m1 0h1m2 0h5m3 0h2m7 0h4m2 0h3m2 0h2m1 0h1m-57 1h2m2 0h1m1 0h1m3 0h1m2 0h2m7 0h1m5 0h1m3 0h1m1 0h1m1 0h3m2 0h1m1 0h1m2 0h1m2 0h1m4 0h1m-55 1h1m1 0h1m7 0h1m1 0h1m1 0h4m5 0h2m9 0h2m3 0h4m1 0h1m1 0h5m3 0h2m-56 1h3m3 0h1m1 0h1m1 0h1m2 0h2m2 0h1m4 0h3m1 0h2m1 0h1m2 0h1m2 0h3m3 0h2m2 0h1m2 0h2m1 0h3m-54 1h2m2 0h2m2 0h1m3 0h2m2 0h1m1 0h2m1 0h2m1 0h2m3 0h1m3 0h1m2 0h1m2 0h2m1 0h4m1 0h3m3 0h4m-55 1h1m3 0h1m3 0h1m1 0h1m1 0h1m2 0h3m1 0h1m2 0h2m8 0h1m1 0h1m1 0h1m1 0h2m1 0h4m1 0h1m2 0h4m-53 1h1m1 0h2m1 0h1m1 0h3m1 0h1m1 0h3m3 0h3m13 0h5m1 0h2m2 0h1m1 0h3m1 0h3m-56 1h2m4 0h1m2 0h1m1 0h5m1 0h2m2 0h1m6 0h1m1 0h2m1 0h2m3 0h1m4 0h1m5 0h1m1 0h1m1 0h1m1 0h1m-54 1h3m3 0h1m3 0h2m2 0h1m2 0h2m1 0h3m2 0h2m1 0h4m1 0h1m3 0h1m1 0h3m10 0h1m1 0h1m-57 1h1m2 0h4m2 0h1m3 0h1m5 0h2m1 0h3m1 0h5m4 0h1m7 0h4m1 0h2m4 0h2m-55 1h1m2 0h2m2 0h2m3 0h1m2 0h2m2 0h1m1 0h3m2 0h1m2 0h1m1 0h3m1 0h2m2 0h1m1 0h9m1 0h4m-53 1h1m1 0h2m1 0h2m1 0h2m1 0h1m3 0h2m6 0h1m1 0h1m1 0h2m1 0h1m2 0h2m1 0h1m5 0h2m2 0h1m2 0h2m1 0h1m-55 1h2m1 0h2m2 0h1m1 0h1m1 0h2m2 0h1m1 0h1m1 0h1m1 0h3m5 0h1m2 0h1m1 0h2m2 0h5m1 0h1m4 0h2m2 0h3m-57 1h1m1 0h1m2 0h3m1 0h1m3 0h3m2 0h4m1 0h2m2 0h2m1 0h1m1 0h1m1 0h1m1 0h4m3 0h1m1 0h2m1 0h1m2 0h1m3 0h1m-56 1h5m2 0h1m1 0h1m1 0h1m1 0h2m2 0h3m5 0h2m1 0h4m3 0h1m4 0h2m1 0h3m1 0h5m2 0h2m-50 1h1m1 0h1m2 0h2m1 0h2m2 0h1m2 0h4m1 0h8m1 0h1m3 0h1m2 0h2m1 0h1m2 0h6m1 0h1m-48 1h1m1 0h2m1 0h1m3 0h4m1 0h5m3 0h1m1 0h1m1 0h1m1 0h1m2 0h4m2 0h1m1 0h2m3 0h3m1 0h1m-57 1h7m5 0h3m3 0h1m1 0h1m3 0h3m1 0h1m1 0h1m3 0h1m1 0h1m2 0h1m1 0h1m4 0h1m1 0h1m1 0h1m1 0h1m-53 1h1m5 0h1m2 0h4m2 0h2m1 0h1m2 0h2m1 0h3m3 0h1m1 0h2m1 0h2m1 0h3m1 0h1m1 0h1m3 0h1m3 0h4m-56 1h1m1 0h3m1 0h1m1 0h1m1 0h1m2 0h1m2 0h1m2 0h1m2 0h9m1 0h1m1 0h1m1 0h1m2 0h1m2 0h2m4 0h5m2 0h1m-56 1h1m1 0h3m1 0h1m1 0h1m4 0h1m6 0h1m3 0h1m5 0h1m1 0h1m1 0h2m5 0h2m2 0h1m1 0h1m1 0h2m1 0h2m-54 1h1m1 0h3m1 0h1m1 0h3m3 0h2m1 0h1m3 0h2m1 0h1m2 0h1m1 0h2m2 0h1m5 0h1m6 0h1m1 0h3m2 0h2m-55 1h1m5 0h1m3 0h2m1 0h3m1 0h1m1 0h4m1 0h3m1 0h1m1 0h1m5 0h1m1 0h1m1 0h3m1 0h2m1 0h3m1 0h1m1 0h2m-55 1h7m2 0h1m2 0h2m2 0h5m1 0h3m1 0h2m1 0h1m1 0h2m8 0h3m3 0h2m1 0h3m2 0h1"/></svg><span class="qr__dot"></span></span>
+    <span class="label label--dot">Escanee o haga clic · WhatsApp</span>
+  </a>
+</section>
+
+<!-- =============================================== 16 · GRACIAS -->
+<section class="s s--gold p16" aria-label="Gracias">
+  <header class="top"><span></span><p class="where"><span>Gracias</span><span class="where__n">16 <span>/ 16</span></span></p></header>
+  <figure class="dial" aria-hidden="true">
+    <svg viewBox="-30 -30 660 660"><use href="#cx-dial" x="-30" y="-30" width="660" height="660"/></svg>
+  </figure>
+  <div class="p16__copy">
+    <h2 class="p16__title">Nos vemos<br>en su empresa.</h2>
+    <svg class="p16__logo" role="img" aria-label="Visual Point Óptica Panamá"><use href="#vp-logo" width="100%" height="100%"/></svg>
+    <p class="label p16__motto">¡Servimos, no competimos!</p>
+  </div>
+  <p class="p16__foot">
+    <a href="https://wa.me/50760307492?text=Hola%2C%20quiero%20agendar%20una%20jornada%20de%20salud%20visual%20para%20mi%20empresa.">+507 6030-7492</a><i></i>
+    <a href="mailto:visualpointpanama@gmail.com">visualpointpanama@gmail.com</a><i></i>
+    <a href="https://www.instagram.com/visualpointpanama">@visualpointpanama</a><i></i>
+    <a href="https://visualpointopticas.com/corporativo">visualpointopticas.com</a>
+  </p>
+</section>
+
+<script>
+/* Al exportar a PDF, Chromium guarda las fotos WebP sin compresión (el archivo pesaría
+   decenas de MB). Antes de imprimir, el script de exportación llama a prepararPDF():
+   convierte cada <img data-jpg> a JPEG (con fondo plano si la imagen tiene transparencia
+   y con el desenfoque ya aplicado, para que tampoco se rasterice un filtro CSS). */
+window.prepararPDF = async function () {
+  var imgs = Array.prototype.slice.call(document.querySelectorAll('img[data-jpg]'));
+  await Promise.all(imgs.map(async function (img) {
+    await img.decode();
+    var w = img.naturalWidth, h = img.naturalHeight;
+    var blur = Number(img.dataset.blur || 0);
+    var c = document.createElement('canvas');
+    c.width = w; c.height = h;
+    var ctx = c.getContext('2d');
+    if (img.dataset.bg) { ctx.fillStyle = img.dataset.bg; ctx.fillRect(0, 0, w, h); }
+    if (blur) {
+      ctx.filter = 'blur(' + blur + 'px)';
+      ctx.drawImage(img, -blur * 3, -blur * 3, w + blur * 6, h + blur * 6);
+    } else {
+      ctx.drawImage(img, 0, 0);
+    }
+    img.src = c.toDataURL('image/jpeg', Number(img.dataset.q || 0.88));
+    await img.decode();
+  }));
+  await document.fonts.ready;
+  return imgs.length;
+};
+</script>
+</body>
+</html>
