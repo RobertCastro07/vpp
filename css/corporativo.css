@@ -405,6 +405,31 @@ html:not(.cx-js) .cx-mark,
   background: var(--cx-gold);
 }
 
+/* Píldora destacada: el programa no tiene costo para la empresa (confirmado por el cliente) */
+.cx-pill-free {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1.6rem;
+  padding: 0.45rem 0.95rem 0.45rem 0.8rem;
+  border: 1px solid rgba(245, 200, 0, 0.6);
+  border-radius: 999px;
+  font-family: var(--cx-sans);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--cx-gold);
+}
+.cx-pill-free + .cx-pills { margin-top: 0.6rem; }
+.cx-check {
+  flex: none;
+  width: 14px; height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
 .cx-trust {
   margin-top: 1.4rem;
   font-size: 0.9rem;
@@ -978,6 +1003,27 @@ html:not(.cx-js) .cx-step__dot,
 }
 .cx-programa .cx-includes { margin-top: clamp(3rem, 2.5rem + 2vw, 4.5rem); border-color: var(--cx-line-inv); }
 .cx-programa .cx-includes .cx-label { color: var(--cx-gold); opacity: 1; }
+
+/* Descarga del PDF del programa */
+.cx-ico-dl {
+  flex: none;
+  width: 1.15em; height: 1.15em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.cx-btn .cx-ico-dl { transition: transform 0.3s var(--cx-ease); }
+.cx-btn:hover .cx-ico-dl { transform: translateY(2px); }
+.cx-programa__pdf {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.8rem 1.25rem;
+  margin-top: 2.25rem;
+}
+.cx-programa__pdf p { font-size: 0.9rem; line-height: 1.5; color: var(--cx-muted-inv); text-wrap: balance; }
 @media (min-width: 1024px) {
   .cx-includes { grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 3rem; }
   .cx-includes ul { grid-auto-flow: column; justify-content: space-between; gap: 2rem; }
@@ -1980,9 +2026,89 @@ html:not(.cx-js) .cx-advice { display: none; }
 }
 @keyframes cx-led { 70% { box-shadow: 0 0 0 7px rgba(37, 211, 102, 0); } 100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); } }
 
+/* "El programa no tiene costo para la empresa" */
+.cx-free {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 1.25rem;
+  padding: 0.55rem 1rem 0.55rem 0.6rem;
+  border-radius: 999px;
+  background: rgba(245, 200, 0, 0.24);
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--cx-ink);
+  text-wrap: balance;
+}
+.cx-free .cx-check {
+  width: 22px; height: 22px;
+  padding: 4px;
+  border-radius: 50%;
+  background: var(--cx-gold);
+}
+
+/* Tarjeta de descarga del PDF (en todos los tamaños) */
+.cx-pdf {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1.5rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--cx-line);
+  border-radius: 22px;
+  background: #fff;
+  color: var(--cx-ink);
+  transition: transform 0.35s var(--cx-ease), box-shadow 0.35s ease;
+}
+.cx-pdf:hover { transform: translateY(-3px); box-shadow: 0 20px 40px -26px rgba(15, 14, 13, 0.45); }
+.cx-pdf__ico {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 52px; height: 52px;
+  border-radius: 14px;
+  background: var(--cx-ink);
+  color: var(--cx-gold);
+}
+.cx-pdf__ico svg {
+  width: 26px; height: 26px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.cx-pdf__txt { display: flex; flex-direction: column; gap: 0.25rem; min-width: 0; }
+.cx-pdf__title {
+  font-family: var(--cx-head);
+  font-weight: 700;
+  font-size: 1.08rem;
+  line-height: 1.2;
+}
+.cx-pdf .cx-label { order: -1; font-size: 0.7rem; opacity: 1; }
+.cx-pdf__hint { font-size: 0.86rem; line-height: 1.45; color: var(--cx-muted); }
+.cx-pdf__go {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 40px; height: 40px;
+  margin-left: auto;
+  border: 1px solid var(--cx-line);
+  border-radius: 50%;
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+.cx-pdf__go .cx-ico-dl { width: 20px; height: 20px; transition: transform 0.3s var(--cx-ease); }
+.cx-pdf:hover .cx-pdf__go { background: var(--cx-gold); border-color: var(--cx-gold); }
+.cx-pdf:hover .cx-pdf__go .cx-ico-dl { transform: translateY(2px); }
+@media (max-width: 479px) {
+  .cx-pdf__go { display: none; }
+}
+
 @media (min-width: 900px) {
   .cx-agendar__grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 5rem; align-items: start; }
   .cx-agendar__side { padding-top: 0.5rem; }
+  .cx-pdf { margin-top: 1rem; }
 }
 
 /* ================================================

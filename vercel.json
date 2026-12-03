@@ -25,6 +25,19 @@
           "value": "noindex, nofollow"
         }
       ]
+    },
+    {
+      "source": "/programa-empresarial.pdf",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://visualpointopticas.com/corporativo>; rel=\"canonical\""
+        },
+        {
+          "key": "Content-Disposition",
+          "value": "inline; filename=\"Visual-Point-Programa-Empresarial.pdf\""
+        }
+      ]
     }
   ]
 }
