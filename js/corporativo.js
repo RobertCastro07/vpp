@@ -63,7 +63,7 @@
     items.forEach(function (el) { io.observe(el); });
   }
 
-  // Los dígitos de Bodoni tienen anchos distintos ("388" es más ancho que
+  // Los dígitos pueden tener anchos distintos ("388" es más ancho que
   // "411"), y "US$411 mil millones" pasaba de una a dos líneas a mitad de
   // la animación, moviendo toda la página. Para que la línea no salte:
   //  · el número nunca es más angosto que su valor final (min-width en em,
