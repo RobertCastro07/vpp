@@ -538,6 +538,12 @@ Facebook:                     VisualPointGroup
 
 ---
 
+## 📦 RÓTULO DE ENVÍO (paquetes a clientes)
+
+**Estado (2026-12-05):** `herramientas/rotulo-envio/`. `rotulo-envio.html` es editable y de un solo archivo (fuentes y logo incrustados, funciona descargado y sin internet): se elige la sucursal que envía (pone su referencia y su WhatsApp; sin sucursal usa el central), se escriben los datos del cliente y se imprime en 4×6 in (etiqueta) o carta con 2 rótulos para recortar. Lo vacío sale como línea para llenar a mano. `rotulo-envio-4x6.pdf` y `rotulo-envio-carta.pdf` son las versiones en blanco; `vista-previa.png`, cómo se ve. Remitente desde `js/sucursales.js`: si cambia una sucursal, regenerar con `node herramientas/rotulo-envio.js` (Playwright; se niega a generar si algo se sale del rótulo con cualquiera de las sucursales).
+
+---
+
 ## 🚫 LO QUE NO HACER
 
 - No cambiar el texto de la promoción
