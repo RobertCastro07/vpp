@@ -540,7 +540,7 @@ Facebook:                     VisualPointGroup
 
 ## 📦 RÓTULO DE ENVÍO (paquetes a clientes)
 
-**Estado (2026-12-05):** `herramientas/rotulo-envio/`. `rotulo-envio.html` es editable y de un solo archivo (fuentes y logo incrustados, funciona descargado y sin internet): se elige la sucursal que envía (pone su referencia y su WhatsApp; sin sucursal usa el central), se escriben los datos del cliente y se imprime en 4×6 in (etiqueta) o carta con 2 rótulos para recortar. Lo vacío sale como línea para llenar a mano. `rotulo-envio-4x6.pdf` y `rotulo-envio-carta.pdf` son las versiones en blanco; `vista-previa.png`, cómo se ve. Remitente desde `js/sucursales.js`: si cambia una sucursal, regenerar con `node herramientas/rotulo-envio.js` (Playwright; se niega a generar si algo se sale del rótulo con cualquiera de las sucursales).
+**Estado (2026-12-05):** `herramientas/rotulo-envio/rotulo-envio-6-carta.pdf`: 6 rótulos por hoja carta, de 4 × 3⅓ in (10,2 × 8,5 cm, la distribución de las hojas de etiquetas tipo Avery 5164/8164), con marcas de corte, para llenar a mano. Lomo negro con el logo, el remitente (la empresa, WhatsApp central, Instagram y web; **sin sucursal**, a pedido del usuario) y "Frágil · Contiene lentes"; a la derecha, PARA con Nombre, Teléfono, Ciudad/Provincia, Dirección (3 líneas), Referencia y N.º. Vistas previas: `vista-previa.png` (un rótulo) y `vista-previa-hoja.png`. Regenerar: `node herramientas/rotulo-envio.js` (Playwright; se niega a generar si algo se sale del rótulo o si la nota del pie cruza las marcas de corte). Se imprime a tamaño real (100 %). Reemplazó a la primera versión (4×6 editable con sucursal).
 
 ---
 
