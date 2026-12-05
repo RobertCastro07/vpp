@@ -51,25 +51,23 @@
 .sx .section-header p:last-child { color: var(--sx-mute); }
 
 /* ---- Barra de filtros ---- */
+/* Primero las dos ayudas (más cercana / abiertas ahora), luego las zonas con su rótulo */
 .sx-tools {
-  display: flex; flex-direction: column; gap: 10px;
+  display: flex; flex-direction: column; gap: 16px;
 }
-.sx-chips {
-  display: flex; gap: 8px;
-  overflow-x: auto; scrollbar-width: none;
-  /* de borde a borde de la pantalla, aunque el contenedor tenga margen */
-  margin: 0 calc(50% - 50vw); padding: 2px calc(50vw - 50%);
-  scroll-padding-inline: calc(50vw - 50%);
-  scroll-snap-type: x proximity;
+.sx-zonas { display: flex; flex-direction: column; gap: 8px; }
+.sx-tools__label {
+  font-family: var(--font-heading); font-size: 0.68rem; font-weight: 700;
+  letter-spacing: 0.12em; text-transform: uppercase; color: var(--sx-faint);
 }
-.sx-chips::-webkit-scrollbar { display: none; }
+.sx-chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .sx-chip {
   display: inline-flex; align-items: center; gap: 8px; flex: none;
   min-height: 44px; padding: 0 16px;
   border-radius: 999px; border: 1px solid var(--sx-line-2);
   background: rgba(244, 240, 232, 0.04); color: var(--sx-ivory);
   font-family: var(--font-heading); font-size: 0.82rem; font-weight: 600;
-  white-space: nowrap; cursor: pointer; scroll-snap-align: start;
+  white-space: nowrap; cursor: pointer;
   transition: background 0.2s, border-color 0.2s, color 0.2s;
 }
 .sx-chip span:not(.sx-dot) {
@@ -84,8 +82,8 @@
   outline: 3px solid var(--sx-gold); outline-offset: 3px;
 }
 
-.sx-tools__acc { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.sx-tools__acc .sx-chip { justify-content: center; }
+.sx-tools__acc { display: flex; flex-wrap: wrap; gap: 8px; }
+.sx-tools__acc > * { flex: 1 1 auto; justify-content: center; } /* si no caben, una debajo de la otra; si "Abiertas ahora" no aplica, la otra ocupa todo */
 .sx-dot {
   position: relative; width: 9px; height: 9px; flex: none;
   border-radius: 50%; background: var(--sx-ok);
@@ -116,6 +114,14 @@
   color: var(--sx-gold); font: inherit; font-weight: 600; text-decoration: underline; cursor: pointer;
 }
 
+.sx-cuenta {
+  margin: 14px 0 0;
+  font-family: var(--font-heading); font-size: 0.78rem; font-weight: 600;
+  letter-spacing: 0.02em; color: var(--sx-faint);
+}
+.sx-cuenta strong { color: var(--sx-ivory); }
+.sx-aviso:not(:empty) + .sx-cuenta { margin-top: 6px; }
+
 /* ---- Lista + mapa ---- */
 .sx-layout { margin-top: 18px; }
 .sx-list {
@@ -124,14 +130,16 @@
 }
 .sx-item { display: flex; min-width: 0; }
 
-/* ---- Tarjeta (todo el bloque es el enlace al perfil) ---- */
+/* ---- Tarjeta ----
+   Toda la tarjeta lleva al perfil: el enlace del nombre (.sx-card__link) se estira
+   sobre ella con ::after. El botón de WhatsApp va encima (z-index) y abre el chat. */
 .sx-card {
   position: relative; isolation: isolate;
   display: flex; flex-direction: column; width: 100%;
   overflow: hidden;
   border-radius: 18px; border: 1px solid var(--sx-line);
   background: linear-gradient(160deg, #1d1a17 0%, #141210 62%);
-  color: var(--sx-ivory); text-decoration: none;
+  color: var(--sx-ivory);
   transition: transform 0.3s var(--sx-ease), border-color 0.3s, box-shadow 0.3s;
 }
 .sx-card::before { /* filo dorado arriba */
@@ -145,38 +153,36 @@
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(245, 200, 0, 0.1);
 }
 .sx-card:hover::before, .sx-item.is-activo .sx-card::before { opacity: 1; }
-.sx-card:focus-visible { outline: 3px solid var(--sx-gold); outline-offset: 3px; }
+.sx-card:has(.sx-card__link:focus-visible) { outline: 3px solid var(--sx-gold); outline-offset: 3px; }
 
-.sx-card__foto { display: block; aspect-ratio: 16 / 9; overflow: hidden; background: #201e1b; }
+.sx-card__foto { aspect-ratio: 16 / 9; overflow: hidden; background: #201e1b; }
 .sx-card__foto img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s var(--sx-ease); }
 .sx-card:hover .sx-card__foto img { transform: scale(1.04); }
 
 .sx-card__body {
-  position: relative; flex: 1;
-  display: flex; flex-direction: column; gap: 10px;
+  flex: 1;
+  display: flex; flex-direction: column; gap: 12px;
   padding: 18px 18px 16px;
 }
-.sx-card__word { /* palabra gigante delineada, de fondo */
-  position: absolute; right: -0.06em; bottom: -0.2em; z-index: -1;
-  font-family: var(--font-heading); font-weight: 800; font-size: 4.2rem; line-height: 1;
-  letter-spacing: -0.02em; white-space: nowrap;
-  color: transparent; -webkit-text-stroke: 1px rgba(245, 200, 0, 0.12);
-  pointer-events: none; user-select: none;
-  transition: -webkit-text-stroke-color 0.3s;
-}
-.sx-card:hover .sx-card__word { -webkit-text-stroke-color: rgba(245, 200, 0, 0.22); }
 
-.sx-card__top { display: flex; align-items: center; gap: 8px; min-height: 38px; }
-.sx-card__mark {
-  display: grid; place-items: center; width: 38px; height: 38px; flex: none;
-  border-radius: 50%;
-  background: conic-gradient(from 210deg, #F5C800, #FFE680, #C9A800, #F5C800);
-  padding: 2px;
+/* número = el mismo del pin en el mapa */
+.sx-card__head { display: flex; align-items: flex-start; gap: 14px; }
+.sx-card__pin {
+  display: grid; place-items: center; flex: none;
+  width: 34px; height: 34px; margin: 4px 2px 0;
+  border-radius: 50% 50% 50% 0; transform: rotate(-45deg);
+  background: var(--sx-gold); border: 2px solid #111;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+  transition: background 0.25s;
 }
-.sx-card__mark svg {
-  width: 100%; height: 100%; border-radius: 50%;
-  background: #111; color: var(--sx-gold); padding: 6px;
+.sx-card__pin span {
+  transform: rotate(45deg);
+  font-family: var(--font-heading); font-size: 0.72rem; font-weight: 800; color: #111;
 }
+.sx-item.is-activo .sx-card__pin { background: #fff; }
+.sx-card__ttl { flex: 1; min-width: 0; }
+
+.sx-card__badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
 .sx-card__badge, .sx-card__cerca {
   display: inline-flex; align-items: center; min-height: 24px; padding: 0 10px;
   border-radius: 999px; border: 1px solid rgba(245, 200, 0, 0.45);
@@ -185,29 +191,32 @@
   white-space: nowrap;
 }
 .sx-card__cerca { background: var(--sx-gold); border-color: var(--sx-gold); color: var(--sx-ink); }
-.sx-card__num {
-  margin-left: auto;
-  font-family: var(--font-heading); font-size: 0.78rem; font-weight: 800;
-  letter-spacing: 0.08em; color: var(--sx-faint);
-}
 
 .sx-card__zona { /* zona, arriba del nombre */
-  margin-top: 4px;
+  display: block;
   font-family: var(--font-heading); font-size: 0.68rem; font-weight: 600;
   letter-spacing: 0.1em; text-transform: uppercase; color: var(--sx-faint);
 }
 .sx-card__name {
-  margin: 4px 0 0;
+  margin: 2px 0 0;
   font-family: var(--font-heading); font-size: 1.22rem; font-weight: 800; line-height: 1.2;
   color: #fff;
 }
-.sx-card__zona + .sx-card__name { margin-top: -4px; }
+.sx-card__link { color: inherit; text-decoration: none; }
+.sx-card__link::after { content: ''; position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
+.sx-card__link:focus-visible { outline: none; }
 .sx-card__sub {
   display: block; margin-top: 3px;
   font-size: 0.9rem; font-weight: 700; color: var(--sx-gold);
 }
+.sx-card__dist { /* "≈ 2,9 km de ti", solo con "Más cercana a mí" */
+  flex: none; margin-top: 2px; padding: 4px 10px;
+  border-radius: 999px; background: var(--sx-gold-soft);
+  font-family: var(--font-heading); font-size: 0.74rem; font-weight: 700; color: var(--sx-gold);
+  white-space: nowrap;
+}
 .sx-card__where {
-  display: flex; gap: 8px; align-items: flex-start;
+  display: flex; gap: 8px; align-items: flex-start; margin: 0;
   font-size: 0.88rem; line-height: 1.5; color: var(--sx-mute);
 }
 .sx-card__where .sx-ico { width: 16px; height: 16px; margin-top: 3px; color: var(--sx-gold); }
@@ -233,21 +242,34 @@
 .is-soon .sx-dot, .is-special .sx-dot, .is-pending .sx-dot { background: var(--sx-gold); }
 .is-soon strong, .is-special strong, .is-pending strong { color: var(--sx-gold); }
 
-.sx-card__foot {
-  display: flex; align-items: center; justify-content: space-between; gap: 10px;
-  margin-top: auto; padding-top: 12px;
+/* Acciones: WhatsApp directo + "Ver sucursal" (lo segundo es solo visual: toda la tarjeta es el enlace) */
+.sx-card__acc {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 10px;
+  margin-top: auto; padding-top: 14px;
   border-top: 1px solid var(--sx-line);
 }
-.sx-card__dist { /* "≈ 2.9 km de ti", solo con "Más cercana a mí" */
-  min-width: 0;
-  font-family: var(--font-heading); font-size: 0.74rem; font-weight: 700; color: var(--sx-gold);
+.sx-card__wa, .sx-card__ver {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 46px; padding: 0 12px; border-radius: 999px;
+  font-family: var(--font-heading); font-size: 0.84rem; font-weight: 700;
+  white-space: nowrap; text-decoration: none;
 }
-.sx-card__cta {
-  display: inline-flex; align-items: center; gap: 6px; flex: none; margin-left: auto;
-  font-family: var(--font-heading); font-size: 0.82rem; font-weight: 700; color: var(--sx-gold);
+.sx-card__wa {
+  position: relative; z-index: 2; /* encima del enlace estirado */
+  border: 1px solid var(--sx-line-2); background: rgba(244, 240, 232, 0.05); color: var(--sx-ivory);
+  transition: border-color 0.2s, background 0.2s;
 }
-.sx-card__cta .sx-ico { width: 16px; height: 16px; transition: transform 0.3s var(--sx-ease); }
-.sx-card:hover .sx-card__cta .sx-ico { transform: translateX(4px); }
+.sx-card__wa .sx-ico { width: 18px; height: 18px; color: #25D366; }
+.sx-card__wa:hover { border-color: #25D366; background: rgba(37, 211, 102, 0.1); }
+.sx-card__wa:focus-visible { outline: 3px solid var(--sx-gold); outline-offset: 3px; }
+.sx-card__ver {
+  background: var(--sx-gold); color: var(--sx-ink);
+  box-shadow: 0 8px 22px rgba(245, 200, 0, 0.16);
+  transition: background 0.2s, box-shadow 0.2s;
+}
+.sx-card__ver .sx-ico { width: 16px; height: 16px; transition: transform 0.3s var(--sx-ease); }
+.sx-card:hover .sx-card__ver { background: #FFD700; box-shadow: 0 10px 26px rgba(245, 200, 0, 0.28); }
+.sx-card:hover .sx-card__ver .sx-ico { transform: translateX(4px); }
 
 /* ---- Mapa ---- */
 .sx-mapcol { position: relative; }
@@ -356,10 +378,11 @@
 
 @media (max-width: 359px) {
   .sx-card__body { padding: 16px 14px 14px; }
-  .sx-card__cta { font-size: 0.78rem; }
+  .sx-card__head { gap: 12px; }
+  .sx-card__acc { gap: 8px; }
+  .sx-card__wa, .sx-card__ver { padding: 0 8px; gap: 6px; font-size: 0.78rem; }
   .sx-chip { padding: 0 12px; font-size: 0.78rem; }
   .sx-cerca { padding: 0 12px; font-size: 0.78rem; }
-  .sx-tools__acc { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (min-width: 600px) {
@@ -370,7 +393,7 @@
   .sx-item--foto:first-child .sx-card__foto { flex: 0 0 46%; aspect-ratio: auto; min-height: 240px; }
   .sx-item--foto:first-child .sx-card__body { padding: 24px 24px 20px; }
   .sx-item--foto:first-child .sx-card__name { font-size: 1.5rem; }
-  .sx-tools__acc { display: flex; }
+  .sx-tools__acc > * { flex: 0 0 auto; }
 }
 
 /* dos columnas desde 700 px: más angostas, el estado ("Abierto ahora · cierra a las…") se parte */
@@ -378,12 +401,12 @@
   .sx-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
-@media (min-width: 768px) {
-  .sx-tools { flex-direction: row; align-items: center; justify-content: space-between; flex-wrap: wrap; }
-  .sx-chips { margin: 0; padding: 2px; overflow: visible; flex-wrap: wrap; }
-}
 
 @media (min-width: 1024px) {
+  /* ayudas y zonas en una fila (si no caben, las zonas bajan a la siguiente) */
+  .sx-tools { flex-direction: row; align-items: center; flex-wrap: wrap; gap: 12px 28px; }
+  .sx-zonas { flex-direction: row; align-items: center; gap: 12px; }
+  .sx-tools__label { white-space: nowrap; }
   .sx-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .sx-layout.con-mapa {
     display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
@@ -404,7 +427,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .sx-card, .sx-card__foto img, .sx-card__cta .sx-ico, .sx-pin, .sx-flot { transition: none; }
+  .sx-card, .sx-card__foto img, .sx-card__ver .sx-ico, .sx-pin, .sx-flot { transition: none; }
+  .sx-card:hover .sx-card__ver .sx-ico { transform: none; }
   .sx-card:hover, .sx-item.is-activo .sx-card { transform: none; }
   .sx-card:hover .sx-card__foto img { transform: none; }
   .is-open .sx-dot::after, .sx-cerca[aria-busy="true"] .sx-ico { animation: none; }

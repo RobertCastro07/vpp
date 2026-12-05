@@ -75,7 +75,7 @@ function logo() {
   const svg = fs.readFileSync(path.join(RAIZ, 'images/logo/logo-lb-trp.svg'), 'utf8');
   return svg
     .replace(/<\?xml[^>]*>\s*/, '')
-    .replace(/<svg[^>]*>/, '<svg class="h__logo" xmlns="http://www.w3.org/2000/svg" viewBox="5 76 1188 410" role="img" aria-label="Visual Point Óptica Panamá">');
+    .replace(/<svg[^>]*>/, '<svg class="h__logo" xmlns="http://www.w3.org/2000/svg" viewBox="5 76 1188 410" role="img" aria-label="Ópticas Visual Point Panamá">');
 }
 
 function qr(slug) {
@@ -214,7 +214,7 @@ function hablador(s, t) {
 
 function documento(secciones) {
   return `<!DOCTYPE html>
-<html lang="es"><head><meta charset="UTF-8"><title>Habladores de mostrador · Visual Point Panamá</title>
+<html lang="es"><head><meta charset="UTF-8"><title>Habladores de mostrador · Ópticas Visual Point Panamá</title>
 <style>${CSS}</style></head>
 <body>${secciones}
 <script>
@@ -279,10 +279,10 @@ async function main() {
 
       const salida = path.join(SALIDA, `habladores-${t.id}.pdf`);
       execFileSync('python3', [path.join(__dirname, 'pdf-imprenta.py'), salida, JSON.stringify({
-        titulo: `Habladores de mostrador · ${t.titulo} · Visual Point Panamá`,
+        titulo: `Habladores de mostrador · ${t.titulo} · Ópticas Visual Point Panamá`,
         autor: 'Ópticas Visual Point Panamá',
         tema: `Hablador de mostrador con el QR de cada sucursal. Corte ${t.titulo}, sangrado 1/8 in (3,2 mm).`,
-        claves: 'Visual Point, hablador, QR, sucursales, reseñas Google',
+        claves: 'Ópticas Visual Point Panamá, hablador, QR, sucursales, reseñas Google',
         sangrado_pt: SANGRADO * 72,
         pagina_pt: [anchoPag * 72, altoPag * 72],
         paginas: hojas,

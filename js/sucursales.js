@@ -32,6 +32,9 @@
                 placeId (no hace falta copiarlo aparte). Sin resena ni placeId, el
                 botón abre la búsqueda de la sucursal en Google Maps.
      aviso, especial, whatsappCentral → opcionales (ver Westland y Costa del Este).
+     fotos    → [{src, alt}] fotos reales (galería del perfil y foto de su tarjeta).
+     portada  → opcional: versión liviana de la primera foto para la portada del
+                perfil (<45 KB). Sin portada se usa fotos[0] o la foto de marca.
 ================================================ */
 
 const SUCURSALES = [
@@ -192,6 +195,8 @@ const SUCURSALES = [
     placeId: '',
     whatsappCentral: true, // usa el WhatsApp central mientras no tenga uno propio
     especial: ['Kids Zone para los más pequeños', 'Probador virtual de aros', 'Simulador de tratamientos en cristales'],
+    // Portada del perfil: la primera foto recomprimida (más liviana, es lo primero que carga).
+    portada: 'images/sucursales/costa-del-este-portada.webp',
     // Con fotos, la tarjeta se muestra destacada (ancho completo + galería).
     fotos: [
       { src: 'images/sucursales/costa-del-este-1.webp', alt: 'Sala de exhibición de Visual Point Costa del Este con aros Kate Spade, Longchamp, Ferragamo y Nine West' },

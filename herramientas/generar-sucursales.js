@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /* ================================================
-   Visual Point Panamá — generar-sucursales.js
+   Ópticas Visual Point Panamá — generar-sucursales.js
 
    Genera la página de perfil de cada sucursal (la que abre
    el QR) a partir de los datos de js/sucursales.js:
@@ -32,7 +32,10 @@ const INSTAGRAM = 'https://www.instagram.com/visualpointpanama';
 const FACEBOOK = 'https://www.facebook.com/VisualPointGroup';
 const PROMO = 'Lleva tus cristales y te regalamos los aros. Así de simple.'; // texto oficial: no cambiar
 const PAGOS = ['Visa', 'Mastercard', 'AmEx', 'Diners', 'Discover', 'UnionPay', 'JCB', 'PayPal'];
-const PORTADA = 'images/hero/index-hero.webp'; // foto de marca para las sucursales sin fotos propias
+// Foto de marca para las sucursales sin fotos propias. La portada usa una versión liviana
+// (1200 px, ~24 KB: va oscurecida, y es lo primero que carga el celular); el JSON-LD, la original.
+const PORTADA = 'images/hero/sucursal-portada.webp';
+const PORTADA_LD = 'images/hero/index-hero.webp';
 const OG_GENERICA = 'images/og/og-image.webp?v=2';
 
 /* ---------- Íconos (Lucide, ISC · Simple Icons, CC0) ---------- */
@@ -40,6 +43,9 @@ const { UI, MARCAS } = require('./iconos');
 
 // Cada página lleva un sprite con solo los íconos que usa (<symbol> + <use>)
 let usados = new Set();
+/* Nombre de marca: siempre "Ópticas Visual Point Panamá" (pedido del usuario, 2026-12-05) */
+const MARCA = 'Ópticas Visual Point Panamá';
+
 function ico(nombre, extra) {
   if (!MARCAS[nombre] && !UI[nombre]) throw new Error('Ícono desconocido: ' + nombre);
   usados.add(nombre);
@@ -125,7 +131,8 @@ function pagina(s, todas) {
   const palabra = titulo.replace(/\b(Mall|Súpercentro)\b/g, '').trim().toUpperCase();
   const sem = semana(s);
   const fotos = Array.isArray(s.fotos) ? s.fotos : [];
-  const portada = fotos.length ? fotos[0].src : PORTADA;
+  const portada = s.portada || (fotos.length ? fotos[0].src : PORTADA); // s.portada: versión liviana de la foto
+  const imagenLd = fotos.length ? fotos[0].src : PORTADA_LD;
   const ogImg = fotos.length ? fotos[0].src : OG_GENERICA;
   const esCoord = /^-?\d+(\.\d+)?,-?\d+(\.\d+)?$/.test(s.destino);
   const numero = '+' + s.whatsapp;
@@ -133,16 +140,16 @@ function pagina(s, todas) {
   if (!/^507\d{8}$/.test(s.whatsapp)) throw new Error(`${s.slug}: WhatsApp no válido`);
 
   const wa = (texto) => `https://wa.me/${s.whatsapp}?text=${encodeURIComponent(texto)}`;
-  const waMain = wa(`Hola, Visual Point ${nombreCorto}. Quisiera hacer una consulta.`);
-  const waPromo = wa(`Hola, quiero información sobre la promoción de aros gratis en Visual Point ${nombreCorto}.`);
-  const waHorario = wa(`Hola, ¿cuál es el horario de Visual Point ${nombreCorto}?`);
-  const waFiestas = wa(`Hola, ¿qué horario tendrán en estas fiestas en Visual Point ${nombreCorto}?`);
+  const waMain = wa(`Hola, les escribo a la sucursal de ${nombreCorto}. Quisiera hacer una consulta.`);
+  const waPromo = wa(`Hola, quiero información sobre la promoción de aros gratis en la sucursal de ${nombreCorto}.`);
+  const waHorario = wa(`Hola, ¿cuál es el horario de la sucursal de ${nombreCorto}?`);
+  const waFiestas = wa(`Hola, ¿qué horario tendrán en estas fiestas en la sucursal de ${nombreCorto}?`);
   const rapidos = [
-    ['Agendar examen visual', `Hola, quisiera agendar un examen visual en Visual Point ${nombreCorto}. ¿Qué disponibilidad tienen?`],
-    ['Cotizar mis lentes', `Hola, quisiera cotizar unos lentes en Visual Point ${nombreCorto}.`],
-    ['Lentes de contacto', `Hola, quisiera información sobre lentes de contacto en Visual Point ${nombreCorto}.`],
-    sem ? ['¿Hasta qué hora atienden hoy?', `Hola, ¿hasta qué hora atienden hoy en Visual Point ${nombreCorto}?`]
-        : ['¿Cuál es el horario?', `Hola, ¿cuál es el horario de Visual Point ${nombreCorto}?`],
+    ['Agendar examen visual', `Hola, quisiera agendar un examen visual en la sucursal de ${nombreCorto}. ¿Qué disponibilidad tienen?`],
+    ['Cotizar mis lentes', `Hola, quisiera cotizar unos lentes en la sucursal de ${nombreCorto}.`],
+    ['Lentes de contacto', `Hola, quisiera información sobre lentes de contacto en la sucursal de ${nombreCorto}.`],
+    sem ? ['¿Hasta qué hora atienden hoy?', `Hola, ¿hasta qué hora atienden hoy en la sucursal de ${nombreCorto}?`]
+        : ['¿Cuál es el horario?', `Hola, ¿cuál es el horario de la sucursal de ${nombreCorto}?`],
   ];
 
   const mapaEmbed = `https://maps.google.com/maps?q=${encodeURIComponent(s.destino)}&z=${esCoord ? 17 : 16}&hl=es&output=embed`;
@@ -165,10 +172,10 @@ function pagina(s, todas) {
   const gemela = sub ? todas.find((o) => o !== s && o.nombre.split(' — ')[0] === base) : null;
 
   /* ----- SEO ----- */
-  const title = `Óptica Visual Point ${nombreSeo} | Horario y ubicación`;
-  let desc = `Visual Point ${nombreSeo}, ${s.zona}: ${s.descripcion.replace(/\.$/, '')}. Horario, cómo llegar, WhatsApp directo y reseñas.`;
-  if (desc.length > 160) desc = `Visual Point ${nombreSeo}: ${s.descripcion.replace(/\.$/, '')}. Horario, cómo llegar y WhatsApp.`;
-  if (desc.length > 160) desc = `Óptica Visual Point ${nombreSeo} (${s.zona}). Horario, cómo llegar, WhatsApp directo y reseñas en Google.`;
+  const title = `${nombreSeo}: horario y ubicación | ${MARCA}`;
+  let desc = `${MARCA} en ${nombreSeo}, ${s.zona}: ${s.descripcion.replace(/\.$/, '')}. Horario, cómo llegar y WhatsApp.`;
+  if (desc.length > 160) desc = `${MARCA} en ${nombreSeo}: ${s.descripcion.replace(/\.$/, '')}. Horario y WhatsApp.`;
+  if (desc.length > 160) desc = `${MARCA} en ${nombreSeo} (${s.zona}). Horario, cómo llegar, WhatsApp directo y reseñas en Google.`;
 
   const [localidad, ...resto] = s.zona.split(', ');
   const ld = {
@@ -177,9 +184,9 @@ function pagina(s, todas) {
       {
         '@type': 'Optician',
         '@id': `${url}#sucursal`,
-        name: `Visual Point — ${nombreSeo}`,
+        name: `${MARCA} — ${nombreSeo}`,
         url,
-        image: `${DOMINIO}/${portada}`,
+        image: `${DOMINIO}/${imagenLd}`,
         description: s.descripcion,
         telephone: numero,
         email: EMAIL,
@@ -204,7 +211,7 @@ function pagina(s, todas) {
         parentOrganization: {
           '@type': 'Organization',
           '@id': `${DOMINIO}/#organization`,
-          name: 'Ópticas Visual Point Panamá',
+          name: MARCA,
           url: DOMINIO,
           sameAs: [INSTAGRAM, FACEBOOK],
         },
@@ -222,7 +229,7 @@ function pagina(s, todas) {
   const ldTexto = JSON.stringify(ld, null, 2).replace(/<\//g, '<\\/').replace(/\n/g, '\n  ');
 
   const datosCliente = {
-    titulo: `Visual Point ${nombreSeo}`,
+    titulo: `${MARCA} — ${nombreSeo}`,
     url,
     pendiente: !sem,
     semana: sem,
@@ -231,7 +238,7 @@ function pagina(s, todas) {
   };
 
   /* ----- Bloques ----- */
-  const chips = ['<span class="sp-chip">Óptica</span>'];
+  const chips = ['<span class="sp-chip">Sucursal</span>'];
   if (s.badge) chips.push(`<span class="sp-chip sp-chip--gold">${esc(s.badge)}</span>`);
 
   const statusHead = sem
@@ -299,7 +306,7 @@ function pagina(s, todas) {
   const gemelaHtml = gemela ? `
         <a class="sp-twin" href="${gemela.slug}">
           ${ico('info')}
-          <span>Hay 2 Visual Point en Albrook Mall. ¿Buscas la del <strong>${esc(gemela.nombre.split(' — ')[1])}</strong>?</span>
+          <span>Tenemos 2 sucursales en Albrook Mall. ¿Buscas la del <strong>${esc(gemela.nombre.split(' — ')[1])}</strong>?</span>
           ${ico('chevron-right')}
         </a>` : '';
 
@@ -323,7 +330,7 @@ function pagina(s, todas) {
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(desc)}">
   <meta name="robots" content="index, follow">
-  <meta name="author" content="Ópticas Visual Point Panamá">
+  <meta name="author" content="${MARCA}">
   <link rel="canonical" href="${url}">
   <meta name="theme-color" content="#0d0c0b">
   <meta name="format-detection" content="telephone=no">
@@ -333,14 +340,14 @@ function pagina(s, todas) {
   <link rel="apple-touch-icon" href="../images/icons/apple-touch-icon.png">
 
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Ópticas Visual Point Panamá">
-  <meta property="og:title" content="Visual Point ${esc(nombreSeo)}">
+  <meta property="og:site_name" content="${MARCA}">
+  <meta property="og:title" content="${esc(nombreSeo)} | ${MARCA}">
   <meta property="og:description" content="${esc(s.descripcion)} Horario, cómo llegar y WhatsApp directo.">
   <meta property="og:image" content="${DOMINIO}/${ogImg}">
   <meta property="og:url" content="${url}">
   <meta property="og:locale" content="es_PA">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Visual Point ${esc(nombreSeo)}">
+  <meta name="twitter:title" content="${esc(nombreSeo)} | ${MARCA}">
   <meta name="twitter:description" content="${esc(s.descripcion)} Horario, cómo llegar y WhatsApp directo.">
   <meta name="twitter:image" content="${DOMINIO}/${ogImg}">
 
@@ -364,7 +371,7 @@ function pagina(s, todas) {
         <img class="sp-cover__img" src="../${portada}" alt="" width="1600" height="900" fetchpriority="high" decoding="async">
         <span class="sp-cover__word" aria-hidden="true" style="--len:${palabra.length}">${esc(palabra)}</span>
         <div class="sp-top">
-          <a class="sp-top__logo sp-glass" href="../" aria-label="Visual Point Panamá — ir a la página principal">
+          <a class="sp-top__logo sp-glass" href="../" aria-label="${MARCA} — ir a la página principal">
             <img src="../images/logo/logo-lb-trp.svg" alt="" width="84" height="39">
           </a>
           <button class="sp-top__share sp-glass" type="button" data-sp-compartir aria-label="Compartir esta sucursal">${ico('share-2')}</button>
@@ -375,7 +382,7 @@ function pagina(s, todas) {
         <div class="sp-avatar" aria-hidden="true"><div class="sp-avatar__inner"><img src="../images/logo/logo-lb-trp.svg" alt="" width="86" height="40"></div></div>
         <div class="sp-chips">${chips.join('')}</div>
         <h1 class="sp-h1">
-          <span class="sp-h1__brand">Visual Point</span>
+          <span class="sp-h1__brand">${MARCA}</span>
           <span class="sp-h1__name">${esc(titulo)}</span>${sub ? `
           <span class="sp-h1__sub">${esc(sub)}</span>` : ''}
         </h1>
@@ -386,9 +393,16 @@ function pagina(s, todas) {
         <ul class="sp-actions" aria-label="Acciones rápidas">
           <li><a class="sp-act sp-act--wa" href="${waMain}" target="_blank" rel="noopener"><span class="sp-act__ico">${ico('whatsapp')}</span>WhatsApp</a></li>
           <li><a class="sp-act sp-act--gold" href="#llegar"><span class="sp-act__ico">${ico('navigation')}</span>Cómo llegar</a></li>
-          <li><a class="sp-act sp-act--star" href="#resena"><span class="sp-act__ico">${ico('star')}</span>Reseña</a></li>
           <li><a class="sp-act sp-act--save" href="${s.slug}.vcf" aria-label="Guardar contacto en el teléfono"><span class="sp-act__ico">${ico('user-plus')}</span>Guardar</a></li>
         </ul>
+        <a class="sp-rate" href="${resenaDirecta ? resena : '#resena'}"${resenaDirecta ? ' target="_blank" rel="noopener"' : ''}>
+          <span class="sp-rate__ico">${ico('star')}</span>
+          <span class="sp-rate__txt">
+            <strong>Déjanos tu reseña</strong>
+            <small><span class="sp-rate__stars" aria-hidden="true">${ico('star').repeat(5)}</span>Califícanos en Google</small>
+          </span>
+          <span class="sp-rate__go">${ico('arrow-right')}</span>
+        </a>
       </div>
 
       <div class="sp-promo">
@@ -405,7 +419,12 @@ function pagina(s, todas) {
         <div class="sp-sec__head"><span class="sp-sec__icon">${ico('route')}</span><h2 id="t-llegar">Cómo llegar</h2></div>
         <div class="sp-map">
           <div class="sp-map__ph" aria-hidden="true">${ico('map-pin')}Cargando mapa…</div>
-          <iframe src="${mapaEmbed}" title="Mapa de Visual Point ${esc(nombreSeo)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+          <a class="sp-map__ver" href="${gmaps}" target="_blank" rel="noopener" data-sp-mapa="${esc(mapaEmbed)}" data-sp-mapa-titulo="Mapa de ${MARCA} — ${esc(nombreSeo)}">
+            <span class="sp-map__calles" aria-hidden="true"></span>
+            <span class="sp-map__pin" aria-hidden="true">${ico('map-pin')}</span>
+            <span class="sp-map__cta">${ico('map')}Ver el mapa aquí</span>
+            <span class="sp-map__lugar">${esc(nombreSeo)}</span>
+          </a>
         </div>${pasos}
         <div class="sp-btns">
           <a class="sp-btn sp-btn--light" href="${gmaps}" target="_blank" rel="noopener">${ico('map-pin')} Google Maps</a>
@@ -422,7 +441,7 @@ function pagina(s, todas) {
         <div class="sp-wa-num">
           <span class="sp-wa-num__ico">${ico('whatsapp')}</span>
           <span class="sp-wa-num__txt">
-            <span class="sp-wa-num__label">${s.whatsappCentral ? 'WhatsApp de atención Visual Point' : 'WhatsApp de la sucursal'}</span>
+            <span class="sp-wa-num__label">${s.whatsappCentral ? 'WhatsApp central de atención' : 'WhatsApp de la sucursal'}</span>
             <span class="sp-wa-num__n">${numeroVisible}</span>
           </span>
           <button class="sp-copy" type="button" data-sp-copiar="${numeroVisible}" aria-label="Copiar el número">${ico('copy')}</button>
@@ -445,13 +464,21 @@ ${placeId ? `
       </section>
 ` : ''}
       <section class="sp-sec sp-review" id="resena" aria-labelledby="t-resena">
-        <div class="sp-sec__head"><span class="sp-sec__icon">${ico('star')}</span><h2 id="t-resena">¿Cómo te atendimos?</h2></div>
-        <p class="sp-sec__lead">Tu reseña en Google ayuda a más personas a encontrarnos y a nosotros a seguir mejorando.</p>
+        <span class="sp-review__deco" aria-hidden="true">${ico('star')}</span>
+        <span class="sp-review__kicker">${ico('sparkles')} Tu opinión cuenta</span>
+        <h2 id="t-resena">¿Cómo te atendimos?</h2>
+        <p class="sp-review__lead">Cuéntalo en Google: tu reseña de <strong>${esc(nombreSeo)}</strong> ayuda a más personas a encontrarnos y a nosotros a seguir mejorando.</p>
         <div class="sp-stars" role="group" aria-label="Calificar en Google">${[1, 2, 3, 4, 5].map((n) => `
           <a href="${resena}" target="_blank" rel="noopener" aria-label="${n} ${n === 1 ? 'estrella' : 'estrellas'}: escribir reseña en Google">${ico('star')}</a>`).join('')}
         </div>
-        <a class="sp-btn sp-btn--light" href="${resena}" target="_blank" rel="noopener">${ico('google')} Escribir reseña en Google</a>
-        <p class="sp-review__foot">${resenaDirecta ? 'Se abre Google para que elijas tus estrellas y escribas tu opinión.' : 'Se abre Google Maps: busca Visual Point ' + esc(nombreSeo) + ' y toca «Escribir una reseña».'}</p>
+        <p class="sp-stars__hint">Toca una estrella para empezar</p>
+        <a class="sp-review__cta" href="${resena}" target="_blank" rel="noopener" aria-label="Escribir mi reseña en Google"><span class="sp-review__g">${ico('google')}</span>Escribir mi reseña${ico('arrow-right')}</a>
+        <ol class="sp-review__pasos">${(resenaDirecta
+          ? ['Elige tus estrellas', 'Cuéntanos cómo te fue', 'Publícala']
+          : ['Abre la sucursal en Google Maps', 'Toca «Escribir una reseña»', 'Elige tus estrellas y publícala']
+        ).map((t, i) => `
+          <li><span>${i + 1}</span>${t}</li>`).join('')}
+        </ol>
       </section>
 ${galeria}
       <section class="sp-sec" id="servicios" aria-labelledby="t-servicios">
@@ -477,7 +504,7 @@ ${galeria}
 
       <section class="sp-sec" id="otras" aria-labelledby="t-otras">
         <div class="sp-sec__head"><span class="sp-sec__icon">${ico('map')}</span><h2 id="t-otras">Otras sucursales</h2></div>
-        <nav class="sp-others" aria-label="Otras sucursales de Visual Point">
+        <nav class="sp-others" aria-label="Otras sucursales de ${MARCA}">
           <ul>${otras}
           </ul>
         </nav>
@@ -487,8 +514,8 @@ ${galeria}
     </main>
 
     <footer class="sp-end">
-      <a href="../" aria-label="Visual Point Panamá — página principal"><img src="../images/logo/logo-lb-trp.svg" alt="" width="120" height="56" loading="lazy"></a>
-      <p>Ópticas Visual Point Panamá · <a href="../">visualpointopticas.com</a></p>
+      <a href="../" aria-label="${MARCA} — página principal"><img src="../images/logo/logo-lb-trp.svg" alt="" width="120" height="56" loading="lazy"></a>
+      <p>${MARCA} · <a href="../">visualpointopticas.com</a></p>
     </footer>
 
   </div>
@@ -501,6 +528,7 @@ ${galeria}
 
   <script id="sp-datos" type="application/json">${JSON.stringify(datosCliente).replace(/<\//g, '<\\/')}</script>
   <script src="../js/sucursal.js" defer></script>
+  <script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/sucursal/*"},{"not":{"href_matches":"/sucursal/*.vcf"}}]},"eagerness":"moderate"}]}</script>
 </body>
 </html>
 `;
@@ -510,7 +538,7 @@ ${galeria}
 /* ---------- vCard (Guardar contacto) ---------- */
 function vcard(s) {
   const [base, sub] = s.nombre.split(' — ');
-  const nombre = `Visual Point ${sub ? base + ' ' + sub : base}`;
+  const nombre = `${MARCA} — ${sub ? base + ' ' + sub : base}`;
   const e = (t) => String(t).replace(/\\/g, '\\\\').replace(/,/g, '\\,').replace(/;/g, '\\;').replace(/\n/g, '\\n');
   const sem = semana(s);
   const horario = sem
@@ -523,7 +551,7 @@ function vcard(s) {
     'VERSION:3.0',
     `N:;${e(nombre)};;;`,
     `FN:${e(nombre)}`,
-    `ORG:${e('Ópticas Visual Point Panamá')}`,
+    `ORG:${e(MARCA)}`,
     `item1.TEL;type=CELL;type=pref:+${s.whatsapp}`,
     'item1.X-ABLabel:WhatsApp',
     `EMAIL;type=INTERNET:${EMAIL}`,
@@ -569,7 +597,6 @@ const REGIONES = [
   { id: 'chiriqui', nombre: 'Chiriquí' },
 ];
 const region = (s) => (/Chiriquí/.test(s.zona) ? 'chiriqui' : /Panamá Oeste/.test(s.zona) ? 'oeste' : 'panama');
-const LENTES = '<g fill="none" stroke="currentColor" stroke-linecap="round"><circle cx="33" cy="52" r="16" stroke-width="7"/><circle cx="67" cy="52" r="16" stroke-width="7"/><path d="M49 48 Q50 42 51 48" stroke-width="6"/><path d="M17 50 L11 46" stroke-width="6"/><path d="M83 50 L89 46" stroke-width="6"/></g>';
 
 function directorio(sucursales) {
   const usadosDir = new Set();
@@ -587,76 +614,83 @@ function directorio(sucursales) {
   const tarjetas = lista.map((s, i) => {
     const [base, sub] = s.nombre.split(' — ');
     const titulo = base.includes(', ') ? base.split(', ')[0] : base;
-    const palabra = titulo.replace(/\b(Mall|Súpercentro)\b/g, '').trim().toUpperCase();
+    const nombreCorto = sub ? `${base} (${sub})` : base;
     const sem = semana(s);
     const foto = Array.isArray(s.fotos) && s.fotos[0];
     const num = String(i + 1).padStart(2, '0');
+    const wa = `https://wa.me/${s.whatsapp}?text=${encodeURIComponent(`Hola, les escribo a la sucursal de ${nombreCorto}. Quisiera hacer una consulta.`)}`;
+    // Toda la tarjeta lleva al perfil (el enlace del nombre se estira sobre ella);
+    // el botón de WhatsApp queda encima y abre el chat directo.
     return `
       <li class="sx-item${foto ? ' sx-item--foto' : ''}" data-slug="${s.slug}" data-region="${region(s)}" data-num="${num}"
           data-lat="${s.coords[0]}" data-lng="${s.coords[1]}" data-semana="${sem ? esc(JSON.stringify(sem)) : ''}"
           data-nombre="${esc(sub ? `${base} — ${sub}` : base)}" data-donde="${esc(s.descripcion)}">
-        <a class="sx-card" href="sucursal/${s.slug}">${foto ? `
-          <span class="sx-card__foto"><img src="${foto.src}" alt="" width="960" height="720" loading="lazy" decoding="async"></span>` : ''}
-          <span class="sx-card__body">
-            <span class="sx-card__word" aria-hidden="true">${esc(palabra)}</span>
-            <span class="sx-card__top">
-              <span class="sx-card__mark" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="#sx-i-lentes"/></svg></span>${s.badge ? `
-              <span class="sx-card__badge">${esc(s.badge)}</span>` : ''}
-              <span class="sx-card__num" aria-hidden="true">${num}</span>
-            </span>
-            <span class="sx-card__zona">${esc(s.zona)}</span>
-            <h3 class="sx-card__name">${esc(titulo)}${sub ? `<span class="sx-card__sub">${esc(sub)}</span>` : ''}</h3>
-            <span class="sx-card__where">${ic('map-pin')}<span>${esc(s.descripcion)}</span></span>
-            <span class="sx-card__estado is-cargando" data-sx-estado>&nbsp;</span>
-            <span class="sx-card__foot">
+        <article class="sx-card">${foto ? `
+          <div class="sx-card__foto"><img src="${foto.src}" alt="" width="960" height="720" loading="lazy" decoding="async"></div>` : ''}
+          <div class="sx-card__body">
+            <div class="sx-card__head">
+              <span class="sx-card__pin" aria-hidden="true"><span>${num}</span></span>
+              <div class="sx-card__ttl">${s.badge ? `
+                <span class="sx-card__badges"><span class="sx-card__badge">${esc(s.badge)}</span></span>` : ''}
+                <span class="sx-card__zona">${esc(s.zona)}</span>
+                <h3 class="sx-card__name"><a class="sx-card__link" href="sucursal/${s.slug}">${esc(titulo)}${sub ? `<span class="sx-card__sub">${esc(sub)}</span>` : ''}</a></h3>
+              </div>
               <span class="sx-card__dist" data-sx-dist hidden></span>
-              <span class="sx-card__cta">Ver sucursal ${ic('arrow-right')}</span>
-            </span>
-          </span>
-        </a>
+            </div>
+            <p class="sx-card__where">${ic('map-pin')}<span>${esc(s.descripcion)}</span></p>
+            <span class="sx-card__estado is-cargando" data-sx-estado>&nbsp;</span>
+            <div class="sx-card__acc">
+              <a class="sx-card__wa" href="${wa}" target="_blank" rel="noopener noreferrer" aria-label="Escribir por WhatsApp a ${esc(nombreCorto)}">${ic('whatsapp')}WhatsApp</a>
+              <span class="sx-card__ver" aria-hidden="true">Ver sucursal ${ic('arrow-right')}</span>
+            </div>
+          </div>
+        </article>
       </li>`;
   }).join('');
 
   const chips = [{ id: '', nombre: 'Todas', n: lista.length }]
     .concat(REGIONES.map((r) => ({ ...r, n: lista.filter((s) => region(s) === r.id).length })).filter((r) => r.n))
-    .map((r, i) => `<button type="button" class="sx-chip" aria-pressed="${i === 0}" data-sx-region="${r.id}">${r.nombre} <span>${r.n}</span></button>`)
-    .join('\n          ');
+    .map((r, i) => `<button type="button" class="sx-chip" aria-pressed="${i === 0}" data-sx-region="${r.id}" data-sx-zona="${r.nombre}">${r.nombre} <span>${r.n}</span></button>`)
+    .join('\n            ');
 
   const cuerpo = `
       <div class="section-header">
         <p class="sx-eyebrow">Directorio</p>
         <h2 id="lista-titulo" class="section-title">Elige tu sucursal</h2>
-        <p>Toca cualquiera para ver su perfil: cómo llegar, horario de hoy, WhatsApp directo y reseñas.</p>
+        <p>Toca una sucursal para ver cómo llegar, su horario y sus servicios, o escríbele directo por WhatsApp.</p>
       </div>
 
       <div class="sx-tools" data-sx-tools hidden>
-        <div class="sx-chips" role="group" aria-label="Filtrar por zona">
-          ${chips}
-        </div>
         <div class="sx-tools__acc">
-          <button type="button" class="sx-chip sx-chip--abiertas" aria-pressed="false" data-sx-abiertas hidden><span class="sx-dot" aria-hidden="true"></span>Abiertas ahora</button>
           <button type="button" class="sx-cerca" aria-pressed="false" data-sx-cerca hidden>${ic('locate-fixed')}<span data-sx-cerca-txt>Más cercana a mí</span></button>
+          <button type="button" class="sx-chip sx-chip--abiertas" aria-pressed="false" data-sx-abiertas hidden><span class="sx-dot" aria-hidden="true"></span>Abiertas ahora</button>
+        </div>
+        <div class="sx-zonas">
+          <span class="sx-tools__label" id="sx-zona-lbl">Filtrar por zona</span>
+          <div class="sx-chips" role="group" aria-labelledby="sx-zona-lbl">
+            ${chips}
+          </div>
         </div>
       </div>
       <p class="sx-aviso" data-sx-aviso role="status" aria-live="polite"></p>
+      <p class="sx-cuenta" data-sx-cuenta aria-live="polite" hidden></p>
 
       <div class="sx-layout" data-vista="lista">
         <ol class="sx-list" data-sx-lista>${tarjetas}
         </ol>
         <div class="sx-mapcol" data-sx-mapcol hidden>
-          <div class="sx-map" id="sx-mapa" role="region" aria-label="Mapa de las sucursales de Visual Point"><p class="sx-map__msg">Cargando mapa…</p></div>
+          <div class="sx-map" id="sx-mapa" role="region" aria-label="Mapa de las sucursales de ${MARCA}"><p class="sx-map__msg">Cargando mapa…</p></div>
           <button type="button" class="sx-map__salto" data-sx-salto hidden></button>
         </div>
       </div>
       <p class="sx-vacio" data-sx-vacio hidden>No hay sucursales abiertas ahora con ese filtro.
-        <a href="https://wa.me/${WA_CENTRAL}?text=${encodeURIComponent('Hola, ¿qué sucursal de Visual Point está abierta ahora?')}" target="_blank" rel="noopener noreferrer">Escríbenos por WhatsApp</a> y te respondemos.</p>
+        <a href="https://wa.me/${WA_CENTRAL}?text=${encodeURIComponent('Hola, ¿qué sucursal está abierta ahora?')}" target="_blank" rel="noopener noreferrer">Escríbenos por WhatsApp</a> y te respondemos.</p>
 
       <button type="button" class="sx-flot" data-sx-flot hidden>${ic('map')}${ic('list')}<span data-sx-flot-txt>Ver mapa</span></button>`;
 
   const simbolos = [...usadosDir].sort().map((n) => MARCAS[n]
     ? `<symbol id="sx-i-${n}" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="${MARCAS[n]}"/></symbol>`
     : `<symbol id="sx-i-${n}" viewBox="0 0 24 24">${UI[n]}</symbol>`);
-  simbolos.push(`<symbol id="sx-i-lentes" viewBox="0 0 100 100">${LENTES}</symbol>`);
   return `<svg xmlns="http://www.w3.org/2000/svg" style="display:none">\n        ${simbolos.join('\n        ')}\n      </svg>${cuerpo}`;
 }
 
@@ -689,7 +723,7 @@ function respaldoQR(s) {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Visual Point ${esc(s.nombre.replace(' — ', ', '))}</title>
+  <title>${esc(s.nombre.replace(' — ', ', '))} | ${MARCA}</title>
   <meta name="robots" content="noindex">
   <link rel="canonical" href="${DOMINIO}/sucursal/${s.slug}">
   <meta http-equiv="refresh" content="0; url=${esc(destino)}">
@@ -697,7 +731,7 @@ function respaldoQR(s) {
   <style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0d0c0b;font-family:system-ui,sans-serif}a{color:#F5C800}</style>
 </head>
 <body>
-  <a href="${esc(destino)}">Abrir Visual Point ${esc(s.nombre.replace(' — ', ', '))}</a>
+  <a href="${esc(destino)}">Abrir ${MARCA} — ${esc(s.nombre.replace(' — ', ', '))}</a>
 </body>
 </html>
 `;

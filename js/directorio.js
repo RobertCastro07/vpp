@@ -2,9 +2,10 @@
    Visual Point Panamá — directorio.js
    Directorio de sucursales.html (prefijo sx-). Las tarjetas ya
    vienen en el HTML (las escribe herramientas/generar-sucursales.js)
-   y cada una es un enlace al perfil de la sucursal. Aquí se agrega:
+   y cada una lleva al perfil de la sucursal (el enlace del nombre cubre
+   toda la tarjeta; el botón de WhatsApp abre el chat directo). Aquí se agrega:
      · estado en vivo (abierto / cierra pronto / cerrado), hora de Panamá
-     · filtros por zona y "Abiertas ahora"
+     · filtros por zona y "Abiertas ahora", con el conteo de resultados
      · "Más cercana a mí" (ordena por distancia en línea recta)
      · mapa (Leaflet auto-hospedado) con un pin numerado por tarjeta
      · en celular, botón flotante para pasar de la lista al mapa
@@ -23,6 +24,7 @@
   var tools = $('[data-sx-tools]');
   var aviso = $('[data-sx-aviso]');
   var vacio = $('[data-sx-vacio]');
+  var cuenta = $('[data-sx-cuenta]');
   var chips = [].slice.call(raiz.querySelectorAll('[data-sx-region]'));
   var btnAbiertas = $('[data-sx-abiertas]');
   var btnCerca = $('[data-sx-cerca]');
@@ -47,7 +49,7 @@
       lng: parseFloat(li.getAttribute('data-lng')),
       nombre: li.getAttribute('data-nombre'),
       donde: li.getAttribute('data-donde'),
-      href: li.querySelector('a').getAttribute('href'),
+      href: li.querySelector('.sx-card__link').getAttribute('href'),
       semana: semana,
       estado: null,
       dist: null
@@ -125,8 +127,29 @@
       if (ver) hay++;
     });
     vacio.hidden = hay > 0;
+    contar(hay);
     if (mapa) { pintarMarcadores(); if (encuadrarMapa !== false) encuadrar(); }
   }
+  // "Mostrando las 9 sucursales" / "7 sucursales en Ciudad de Panamá" / "5 abiertas ahora…"
+  function contar(hay) {
+    if (hay === undefined) hay = visibles().length;
+    var txt = '';
+    if (hay) {
+      var chip = chips.filter(function (c) { return c.getAttribute('aria-pressed') === 'true'; })[0];
+      var zona = filtro.region && chip ? chip.getAttribute('data-sx-zona') : '';
+      if (!zona && !filtro.abiertas) {
+        txt = hay === datos.length ? 'Mostrando las <strong>' + hay + '</strong> sucursales' : '<strong>' + hay + '</strong> sucursales';
+      } else {
+        txt = '<strong>' + hay + '</strong> ' + (hay === 1 ? 'sucursal' : 'sucursales') +
+          (filtro.abiertas ? (hay === 1 ? ' abierta ahora' : ' abiertas ahora') : '') +
+          (zona ? ' en ' + esc(zona) : '');
+      }
+      if (yo) txt += ', de la más cercana a la más lejana';
+    }
+    cuenta.hidden = !hay;
+    if (cuenta.innerHTML !== txt) cuenta.innerHTML = txt; // sin cambios no se vuelve a anunciar
+  }
+
   chips.forEach(function (b) {
     b.addEventListener('click', function () {
       filtro.region = b.getAttribute('data-sx-region');
@@ -160,14 +183,33 @@
       lista.appendChild(d.li); // vuelve al orden original (datos está en ese orden)
       var dist = d.li.querySelector('[data-sx-dist]');
       dist.hidden = true; dist.textContent = '';
-      var badge = d.li.querySelector('.sx-card__cerca');
-      if (badge) badge.remove();
+      quitarSello(d);
     });
     btnCerca.setAttribute('aria-pressed', 'false');
     txtCerca.textContent = TXT_CERCA;
     decir('');
+    contar();
     if (mapa && capaYo) { mapa.removeLayer(capaYo); capaYo = null; }
     if (mapa) encuadrar();
+  }
+
+  // Sello "La más cercana": va en la fila de etiquetas (se crea si la tarjeta no tiene)
+  function ponerSello(d) {
+    if (d.li.querySelector('.sx-card__cerca')) return;
+    var fila = d.li.querySelector('.sx-card__badges');
+    if (!fila) {
+      fila = document.createElement('span');
+      fila.className = 'sx-card__badges';
+      fila.setAttribute('data-sx-temporal', '');
+      d.li.querySelector('.sx-card__ttl').insertBefore(fila, d.li.querySelector('.sx-card__zona'));
+    }
+    fila.insertAdjacentHTML('afterbegin', '<span class="sx-card__cerca">La más cercana</span>');
+  }
+  function quitarSello(d) {
+    var badge = d.li.querySelector('.sx-card__cerca');
+    if (badge) badge.remove();
+    var fila = d.li.querySelector('.sx-card__badges[data-sx-temporal]');
+    if (fila && !fila.children.length) fila.remove();
   }
 
   function ubicar(pos) {
@@ -180,12 +222,7 @@
       var dist = d.li.querySelector('[data-sx-dist]');
       dist.textContent = textoKm(d.dist) + ' de ti';
       dist.hidden = false;
-      var badge = d.li.querySelector('.sx-card__cerca');
-      if (i === 0 && !badge) {
-        d.li.querySelector('.sx-card__mark').insertAdjacentHTML('afterend', '<span class="sx-card__cerca">La más cercana</span>');
-      } else if (i !== 0 && badge) {
-        badge.remove();
-      }
+      if (i === 0) ponerSello(d); else quitarSello(d);
     });
     // se muestran todas, ordenadas
     filtro.region = '';
@@ -339,11 +376,11 @@
     }
   }
   datos.forEach(function (d) {
-    var a = d.li.querySelector('a');
-    a.addEventListener('mouseenter', function () { marcar(d, true); });
-    a.addEventListener('mouseleave', function () { marcar(d, false); });
-    a.addEventListener('focus', function () { marcar(d, true); });
-    a.addEventListener('blur', function () { marcar(d, false); });
+    var card = d.li.querySelector('.sx-card');
+    card.addEventListener('mouseenter', function () { marcar(d, true); });
+    card.addEventListener('mouseleave', function () { marcar(d, false); });
+    card.addEventListener('focusin', function () { marcar(d, true); });
+    card.addEventListener('focusout', function (e) { if (!card.contains(e.relatedTarget)) marcar(d, false); });
   });
 
   /* ---------- Lista / Mapa en celular y tablet ---------- */

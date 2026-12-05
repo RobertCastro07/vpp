@@ -174,6 +174,30 @@
   window.addEventListener('resize', ajustarPerfil);
   window.addEventListener('load', ajustarPerfil);
 
+  // ---- Mapa de Google solo si lo piden ----
+  // El iframe de Google Maps pesa varias veces más que toda la página: en vez de cargarlo en cada visita,
+  // la página muestra una vista previa y lo carga aquí mismo al tocarla.
+  // (Sin JS, la vista previa es un enlace a Google Maps.)
+  var verMapa = document.querySelector('[data-sp-mapa]');
+  if (verMapa) {
+    verMapa.setAttribute('role', 'button');
+    var cargarMapa = function (e) {
+      if (e) e.preventDefault();
+      var caja = verMapa.parentNode;
+      var ifr = document.createElement('iframe');
+      ifr.src = verMapa.getAttribute('data-sp-mapa');
+      ifr.title = verMapa.getAttribute('data-sp-mapa-titulo');
+      ifr.setAttribute('referrerpolicy', 'no-referrer-when-downgrade');
+      ifr.setAttribute('allowfullscreen', '');
+      caja.classList.add('is-cargando');
+      ifr.addEventListener('load', function () { caja.classList.remove('is-cargando'); });
+      caja.replaceChild(ifr, verMapa);
+      ifr.focus();
+    };
+    verMapa.addEventListener('click', cargarMapa);
+    verMapa.addEventListener('keydown', function (e) { if (e.key === ' ') cargarMapa(e); });
+  }
+
   // ---- Secciones que aparecen al hacer scroll ----
   var reducido = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var secciones = document.querySelectorAll('.sp-main > .sp-sec');
