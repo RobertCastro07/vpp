@@ -141,8 +141,7 @@ function pagina(s, todas) {
   ];
 
   const mapaEmbed = `https://maps.google.com/maps?q=${encodeURIComponent(s.destino)}&z=${esCoord ? 17 : 16}&hl=es&output=embed`;
-  const placeId = s.placeId || '';
-  if (placeId && !/^[A-Za-z0-9_-]{10,}$/.test(placeId)) throw new Error(`${s.slug}: placeId no válido`);
+  const placeId = idLugar(s);
   const gmaps = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(s.destino)}` +
     (placeId ? `&destination_place_id=${placeId}` : '');
   const waze = esCoord
@@ -555,6 +554,41 @@ function actualizarSitemap(sucursales) {
   fs.writeFileSync(archivo, xml);
 }
 
+// ID de lugar de Google: el campo placeId o, si no, el que trae el link de reseña
+// (los links "…/local/writereview?placeid=ChIJ…" lo llevan adentro; los g.page/r/… no).
+function idLugar(s) {
+  if (s.resena && !/^https:\/\/([a-z0-9-]+\.)*(google\.com|g\.page|goo\.gl)\//i.test(s.resena)) {
+    throw new Error(`${s.slug}: el link de reseña tiene que ser de Google (https://g.page/… o https://search.google.com/…)`);
+  }
+  const id = s.placeId || ((s.resena || '').match(/[?&]placeid=([A-Za-z0-9_-]+)/i) || [])[1] || '';
+  if (id && !/^[A-Za-z0-9_-]{10,}$/.test(id)) throw new Error(`${s.slug}: placeId no válido`);
+  return id;
+}
+
+// Respaldo del QR: s/<slug>.html. En Vercel nunca se usa (manda la redirección de
+// vercel.json); sirve si el dominio estuviera en un hosting sin esa redirección
+// (p. ej. GitHub Pages), para que un QR impreso nunca dé "página no encontrada".
+function respaldoQR(s) {
+  const destino = `../sucursal/${s.slug}?utm_source=qr&utm_medium=impreso&utm_campaign=sucursal`;
+  return `<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Visual Point ${esc(s.nombre.replace(' — ', ', '))}</title>
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="${DOMINIO}/sucursal/${s.slug}">
+  <meta http-equiv="refresh" content="0; url=${esc(destino)}">
+  <script>location.replace(${JSON.stringify(destino)});</script>
+  <style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0d0c0b;font-family:system-ui,sans-serif}a{color:#F5C800}</style>
+</head>
+<body>
+  <a href="${esc(destino)}">Abrir Visual Point ${esc(s.nombre.replace(' — ', ', '))}</a>
+</body>
+</html>
+`;
+}
+
 /* ---------- Main ---------- */
 const sucursales = cargarSucursales();
 const slugs = new Set();
@@ -565,14 +599,18 @@ for (const s of sucursales) {
 }
 const dir = path.join(RAIZ, 'sucursal');
 fs.mkdirSync(dir, { recursive: true });
+fs.mkdirSync(path.join(RAIZ, 's'), { recursive: true });
 for (const s of sucursales) {
   fs.writeFileSync(path.join(dir, `${s.slug}.html`), pagina(s, sucursales));
   fs.writeFileSync(path.join(dir, `${s.slug}.vcf`), vcard(s));
-  console.log(`✓ sucursal/${s.slug}  ${s.horas ? '' : '(horario por confirmar)'}${s.placeId || s.resena ? '' : ' (sin placeId: sin reseñas de Google)'}`);
+  fs.writeFileSync(path.join(RAIZ, 's', `${s.slug}.html`), respaldoQR(s));
+  const id = idLugar(s);
+  console.log(`✓ sucursal/${s.slug}  ${s.horas ? '' : '(horario por confirmar) '}${s.resena ? '(link de reseña) ' : ''}${id ? '' : '(sin placeId: no muestra la calificación de Google)'}`);
 }
+console.log(`✓ s/<slug>.html (${sucursales.length} respaldos del QR)`);
 // Mapa slug → placeId para la función api/resenas.js (solo sucursales con placeId)
 const lugares = {};
-for (const s of sucursales) if (s.placeId) lugares[s.slug] = s.placeId;
+for (const s of sucursales) if (idLugar(s)) lugares[s.slug] = idLugar(s);
 fs.writeFileSync(path.join(RAIZ, 'api/_lugares.json'), JSON.stringify(lugares, null, 2) + '\n');
 console.log(`✓ api/_lugares.json (${Object.keys(lugares).length} con placeId)`);
 actualizarSitemap(sucursales);

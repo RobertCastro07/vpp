@@ -21,9 +21,12 @@
                 Con él: el botón de reseña abre directo el formulario de Google,
                 los mapas apuntan a la ficha exacta y la página muestra la
                 calificación y las reseñas reales (si GOOGLE_PLACES_KEY está en Vercel).
-     resena   → (opcional) enlace "Pedir reseñas" del Perfil de Negocio; si está,
-                se usa en vez del que se arma con placeId. Sin ninguno de los dos,
-                el botón abre la búsqueda de la sucursal en Google Maps.
+     resena   → enlace directo para dejar la reseña en Google (el que da el Perfil
+                de Negocio: https://g.page/r/…/review o
+                https://search.google.com/local/writereview?placeid=…). Si está, el
+                botón Reseña lo abre. Si trae "placeid=", ese ID se usa también como
+                placeId (no hace falta copiarlo aparte). Sin resena ni placeId, el
+                botón abre la búsqueda de la sucursal en Google Maps.
      aviso, especial, whatsappCentral → opcionales (ver Westland y Costa del Este).
 ================================================ */
 
