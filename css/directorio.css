@@ -1,0 +1,404 @@
+/* ================================================
+   Visual Point Panamá — directorio.css
+   Directorio de sucursales.html (prefijo sx-): tarjetas que
+   llevan al perfil de cada sucursal, filtros, "Más cercana a mí"
+   y mapa. Las tarjetas las escribe herramientas/generar-sucursales.js;
+   la interacción está en js/directorio.js.
+================================================ */
+
+.sx, .sx-flot {
+  --sx-ink: #0d0c0b;
+  --sx-surface: #171513;
+  --sx-line: rgba(244, 240, 232, 0.09);
+  --sx-line-2: rgba(244, 240, 232, 0.16);
+  --sx-ivory: #f4f0e8;
+  --sx-mute: rgba(244, 240, 232, 0.66);
+  --sx-faint: rgba(244, 240, 232, 0.45);
+  --sx-gold: #F5C800;
+  --sx-gold-soft: rgba(245, 200, 0, 0.12);
+  --sx-ok: #10b981;
+  --sx-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+.sx {
+  position: relative;
+  background:
+    radial-gradient(70% 40% at 50% 0, rgba(245, 200, 0, 0.07), transparent 70%),
+    var(--sx-ink);
+  color: var(--sx-ivory);
+}
+.sx [hidden] { display: none !important; }
+
+.sx-ico {
+  width: 18px; height: 18px; flex: none;
+  fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+}
+
+/* ---- Encabezado ---- */
+.sx .section-header { margin-bottom: 1.75rem; }
+.sx-eyebrow {
+  margin: 0 0 0.6rem;
+  font-family: var(--font-heading); font-size: 0.72rem; font-weight: 700;
+  letter-spacing: 0.16em; text-transform: uppercase; color: var(--sx-gold);
+}
+.sx .section-title { color: #fff; }
+.sx .section-header p:last-child { color: var(--sx-mute); }
+
+/* ---- Barra de filtros ---- */
+.sx-tools {
+  display: flex; flex-direction: column; gap: 10px;
+}
+.sx-chips {
+  display: flex; gap: 8px;
+  overflow-x: auto; scrollbar-width: none;
+  /* de borde a borde de la pantalla, aunque el contenedor tenga margen */
+  margin: 0 calc(50% - 50vw); padding: 2px calc(50vw - 50%);
+  scroll-padding-inline: calc(50vw - 50%);
+  scroll-snap-type: x proximity;
+}
+.sx-chips::-webkit-scrollbar { display: none; }
+.sx-chip {
+  display: inline-flex; align-items: center; gap: 8px; flex: none;
+  min-height: 44px; padding: 0 16px;
+  border-radius: 999px; border: 1px solid var(--sx-line-2);
+  background: rgba(244, 240, 232, 0.04); color: var(--sx-ivory);
+  font-family: var(--font-heading); font-size: 0.82rem; font-weight: 600;
+  white-space: nowrap; cursor: pointer; scroll-snap-align: start;
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+.sx-chip span:not(.sx-dot) {
+  display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 6px;
+  border-radius: 999px; background: rgba(244, 240, 232, 0.1);
+  font-size: 0.72rem; font-weight: 700;
+}
+.sx-chip:hover { border-color: rgba(245, 200, 0, 0.5); }
+.sx-chip[aria-pressed="true"] { background: var(--sx-gold); border-color: var(--sx-gold); color: var(--sx-ink); }
+.sx-chip[aria-pressed="true"] span:not(.sx-dot) { background: rgba(13, 12, 11, 0.14); }
+.sx-chip:focus-visible, .sx-cerca:focus-visible, .sx-flot:focus-visible, .sx-map__salto:focus-visible {
+  outline: 3px solid var(--sx-gold); outline-offset: 3px;
+}
+
+.sx-tools__acc { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.sx-tools__acc .sx-chip { justify-content: center; }
+.sx-dot {
+  position: relative; width: 9px; height: 9px; flex: none;
+  border-radius: 50%; background: var(--sx-ok);
+}
+.sx-chip--abiertas[aria-pressed="true"] .sx-dot { background: var(--sx-ink); }
+
+.sx-cerca {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 44px; padding: 0 16px;
+  border-radius: 999px; border: 1px solid rgba(245, 200, 0, 0.6);
+  background: var(--sx-gold-soft); color: var(--sx-gold);
+  font-family: var(--font-heading); font-size: 0.82rem; font-weight: 700;
+  white-space: nowrap; cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+.sx-cerca:hover { background: rgba(245, 200, 0, 0.2); }
+.sx-cerca[aria-pressed="true"] { background: var(--sx-gold); color: var(--sx-ink); }
+.sx-cerca[aria-busy="true"] .sx-ico { animation: sx-giro 1.1s linear infinite; }
+@keyframes sx-giro { to { transform: rotate(360deg); } }
+
+.sx-aviso {
+  margin: 12px 0 0; min-height: 0;
+  font-size: 0.86rem; color: var(--sx-mute);
+}
+.sx-aviso:empty { margin: 0; }
+.sx-aviso button {
+  margin-left: 4px; padding: 0; border: 0; background: none;
+  color: var(--sx-gold); font: inherit; font-weight: 600; text-decoration: underline; cursor: pointer;
+}
+
+/* ---- Lista + mapa ---- */
+.sx-layout { margin-top: 18px; }
+.sx-list {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px;
+}
+.sx-item { display: flex; min-width: 0; }
+
+/* ---- Tarjeta (todo el bloque es el enlace al perfil) ---- */
+.sx-card {
+  position: relative; isolation: isolate;
+  display: flex; flex-direction: column; width: 100%;
+  overflow: hidden;
+  border-radius: 18px; border: 1px solid var(--sx-line);
+  background: linear-gradient(160deg, #1d1a17 0%, #141210 62%);
+  color: var(--sx-ivory); text-decoration: none;
+  transition: transform 0.3s var(--sx-ease), border-color 0.3s, box-shadow 0.3s;
+}
+.sx-card::before { /* filo dorado arriba */
+  content: ''; position: absolute; left: 0; right: 0; top: 0; height: 2px; z-index: 2;
+  background: linear-gradient(90deg, transparent, var(--sx-gold), transparent);
+  opacity: 0.35; transition: opacity 0.3s;
+}
+.sx-card:hover, .sx-item.is-activo .sx-card {
+  transform: translateY(-3px);
+  border-color: rgba(245, 200, 0, 0.5);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(245, 200, 0, 0.1);
+}
+.sx-card:hover::before, .sx-item.is-activo .sx-card::before { opacity: 1; }
+.sx-card:focus-visible { outline: 3px solid var(--sx-gold); outline-offset: 3px; }
+
+.sx-card__foto { display: block; aspect-ratio: 16 / 9; overflow: hidden; background: #201e1b; }
+.sx-card__foto img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s var(--sx-ease); }
+.sx-card:hover .sx-card__foto img { transform: scale(1.04); }
+
+.sx-card__body {
+  position: relative; flex: 1;
+  display: flex; flex-direction: column; gap: 10px;
+  padding: 18px 18px 16px;
+}
+.sx-card__word { /* palabra gigante delineada, de fondo */
+  position: absolute; right: -0.06em; bottom: -0.2em; z-index: -1;
+  font-family: var(--font-heading); font-weight: 800; font-size: 4.2rem; line-height: 1;
+  letter-spacing: -0.02em; white-space: nowrap;
+  color: transparent; -webkit-text-stroke: 1px rgba(245, 200, 0, 0.12);
+  pointer-events: none; user-select: none;
+  transition: -webkit-text-stroke-color 0.3s;
+}
+.sx-card:hover .sx-card__word { -webkit-text-stroke-color: rgba(245, 200, 0, 0.22); }
+
+.sx-card__top { display: flex; align-items: center; gap: 8px; min-height: 38px; }
+.sx-card__mark {
+  display: grid; place-items: center; width: 38px; height: 38px; flex: none;
+  border-radius: 50%;
+  background: conic-gradient(from 210deg, #F5C800, #FFE680, #C9A800, #F5C800);
+  padding: 2px;
+}
+.sx-card__mark svg {
+  width: 100%; height: 100%; border-radius: 50%;
+  background: #111; color: var(--sx-gold); padding: 6px;
+}
+.sx-card__badge, .sx-card__cerca {
+  display: inline-flex; align-items: center; min-height: 24px; padding: 0 10px;
+  border-radius: 999px; border: 1px solid rgba(245, 200, 0, 0.45);
+  font-family: var(--font-heading); font-size: 0.66rem; font-weight: 700;
+  letter-spacing: 0.06em; text-transform: uppercase; color: var(--sx-gold);
+  white-space: nowrap;
+}
+.sx-card__cerca { background: var(--sx-gold); border-color: var(--sx-gold); color: var(--sx-ink); }
+.sx-card__num {
+  margin-left: auto;
+  font-family: var(--font-heading); font-size: 0.78rem; font-weight: 800;
+  letter-spacing: 0.08em; color: var(--sx-faint);
+}
+
+.sx-card__zona { /* zona, arriba del nombre */
+  margin-top: 4px;
+  font-family: var(--font-heading); font-size: 0.68rem; font-weight: 600;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--sx-faint);
+}
+.sx-card__name {
+  margin: 4px 0 0;
+  font-family: var(--font-heading); font-size: 1.22rem; font-weight: 800; line-height: 1.2;
+  color: #fff;
+}
+.sx-card__zona + .sx-card__name { margin-top: -4px; }
+.sx-card__sub {
+  display: block; margin-top: 3px;
+  font-size: 0.9rem; font-weight: 700; color: var(--sx-gold);
+}
+.sx-card__where {
+  display: flex; gap: 8px; align-items: flex-start;
+  font-size: 0.88rem; line-height: 1.5; color: var(--sx-mute);
+}
+.sx-card__where .sx-ico { width: 16px; height: 16px; margin-top: 3px; color: var(--sx-gold); }
+
+.sx-card__estado {
+  display: inline-flex; align-items: center; gap: 8px; align-self: flex-start;
+  min-height: 30px; padding: 4px 12px 4px 10px;
+  border-radius: 999px; border: 1px solid var(--sx-line-2);
+  background: rgba(244, 240, 232, 0.05);
+  font-size: 0.78rem; color: var(--sx-mute);
+}
+.sx-card__estado.is-cargando { visibility: hidden; } /* reserva el espacio: sin saltos al pintar */
+.sx-card__estado strong { font-family: var(--font-heading); font-weight: 700; color: var(--sx-ivory); }
+.sx-card__estado .sx-dot { background: var(--sx-faint); }
+.is-open .sx-dot { background: var(--sx-ok); }
+.is-open .sx-dot::after {
+  content: ''; position: absolute; inset: -4px; border-radius: 50%;
+  border: 2px solid var(--sx-ok); opacity: 0;
+  animation: sx-pulso 2.2s ease-out infinite;
+}
+@keyframes sx-pulso { 0% { transform: scale(0.6); opacity: 0.7; } 100% { transform: scale(1.5); opacity: 0; } }
+.is-open strong { color: #6ee7b7; }
+.is-soon .sx-dot, .is-special .sx-dot, .is-pending .sx-dot { background: var(--sx-gold); }
+.is-soon strong, .is-special strong, .is-pending strong { color: var(--sx-gold); }
+
+.sx-card__foot {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  margin-top: auto; padding-top: 12px;
+  border-top: 1px solid var(--sx-line);
+}
+.sx-card__dist { /* "≈ 2.9 km de ti", solo con "Más cercana a mí" */
+  min-width: 0;
+  font-family: var(--font-heading); font-size: 0.74rem; font-weight: 700; color: var(--sx-gold);
+}
+.sx-card__cta {
+  display: inline-flex; align-items: center; gap: 6px; flex: none; margin-left: auto;
+  font-family: var(--font-heading); font-size: 0.82rem; font-weight: 700; color: var(--sx-gold);
+}
+.sx-card__cta .sx-ico { width: 16px; height: 16px; transition: transform 0.3s var(--sx-ease); }
+.sx-card:hover .sx-card__cta .sx-ico { transform: translateX(4px); }
+
+/* ---- Mapa ---- */
+.sx-mapcol { position: relative; }
+.sx-map {
+  position: relative; height: 100%; min-height: 320px;
+  border-radius: 18px; overflow: hidden;
+  border: 1px solid var(--sx-line-2);
+  background: #1a1816;
+}
+.sx-map__msg {
+  position: absolute; inset: 0; margin: 0;
+  display: grid; place-items: center;
+  font-size: 0.9rem; color: var(--sx-faint);
+}
+/* teselas de OpenStreetMap en versión oscura, para que resalten los pines dorados */
+.sx-map .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) grayscale(1) brightness(0.95) contrast(0.88); }
+.sx-map .leaflet-container, .sx-map.leaflet-container { background: #1a1816; font-family: var(--font-body); }
+.sx-map .leaflet-control-attribution { background: rgba(13, 12, 11, 0.75); color: var(--sx-faint); }
+.sx-map .leaflet-control-attribution a { color: var(--sx-mute); }
+.sx-map .leaflet-bar a { background: #171513; color: var(--sx-ivory); border-color: var(--sx-line-2); }
+.sx-map .leaflet-bar a:hover { background: #24211d; }
+
+.sx-pin {
+  position: relative;
+  display: grid; place-items: center;
+  width: 34px; height: 34px;
+  border-radius: 50% 50% 50% 0; transform: rotate(-45deg);
+  background: var(--sx-gold); border: 2px solid #111;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.5);
+  transition: transform 0.25s var(--sx-ease), background 0.25s;
+}
+.sx-pin span {
+  transform: rotate(45deg);
+  font-family: var(--font-heading); font-size: 0.72rem; font-weight: 800; color: #111;
+}
+.sx-pin.is-activo { transform: rotate(-45deg) scale(1.22); background: #fff; }
+.sx-yo {
+  width: 16px; height: 16px; border-radius: 50%;
+  background: #fff; border: 3px solid var(--sx-gold);
+  box-shadow: 0 0 0 6px rgba(245, 200, 0, 0.25);
+}
+
+.sx-map .leaflet-popup-content-wrapper {
+  background: var(--sx-surface); color: var(--sx-ivory);
+  border: 1px solid rgba(245, 200, 0, 0.35); border-radius: 14px;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.55);
+}
+.sx-map .leaflet-popup-tip { background: var(--sx-surface); border: 1px solid rgba(245, 200, 0, 0.35); }
+.sx-map .leaflet-popup-content { margin: 14px 16px; min-width: 200px; }
+.sx-map a.leaflet-popup-close-button { color: var(--sx-mute); width: 32px; height: 32px; font-size: 22px; line-height: 30px; }
+.sx-pop strong { display: block; font-family: var(--font-heading); font-size: 0.95rem; color: #fff; }
+.sx-pop small { display: block; margin-top: 4px; font-size: 0.8rem; line-height: 1.45; color: var(--sx-mute); }
+.sx-pop .sx-card__estado { margin-top: 10px; }
+.sx-pop a {
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 44px; margin-top: 12px; border-radius: 999px;
+  background: var(--sx-gold); color: var(--sx-ink) !important;
+  font-family: var(--font-heading); font-size: 0.82rem; font-weight: 700; text-decoration: none;
+}
+
+.sx-map__salto {
+  position: absolute; left: 12px; bottom: 12px; z-index: 1000;
+  display: inline-flex; align-items: center; gap: 6px;
+  min-height: 40px; padding: 0 14px;
+  border-radius: 999px; border: 1px solid rgba(245, 200, 0, 0.6);
+  background: rgba(13, 12, 11, 0.88); color: var(--sx-gold);
+  font-family: var(--font-heading); font-size: 0.78rem; font-weight: 700;
+  cursor: pointer; backdrop-filter: blur(6px);
+}
+
+/* ---- Sin resultados ---- */
+.sx-vacio {
+  margin: 18px 0 0; padding: 22px;
+  border-radius: 18px; border: 1px dashed var(--sx-line-2);
+  text-align: center; color: var(--sx-mute);
+}
+.sx-vacio a { color: var(--sx-gold); font-weight: 600; }
+
+/* ---- Botón flotante Mapa / Lista (celular y tablet) ---- */
+/* Botón flotante Mapa/Lista. js/directorio.js lo pasa a <body>: dentro de <main>
+   (que queda con transform por su animación de entrada) el position: fixed no funciona. */
+.sx-flot {
+  position: fixed; left: 50%; bottom: 22px; z-index: 990;
+  display: inline-flex; align-items: center; gap: 8px;
+  min-height: 48px; padding: 0 22px;
+  border-radius: 999px; border: 1px solid rgba(245, 200, 0, 0.7);
+  background: #111; color: var(--sx-gold);
+  font-family: var(--font-heading); font-size: 0.86rem; font-weight: 700;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  cursor: pointer;
+  opacity: 0; pointer-events: none;
+  transform: translate(-50%, 16px);
+  transition: opacity 0.3s, transform 0.3s var(--sx-ease);
+}
+.sx-flot.is-visible { opacity: 1; pointer-events: auto; transform: translate(-50%, 0); }
+.sx-flot .sx-ico + .sx-ico { display: none; }
+.sx-flot.is-mapa .sx-ico:first-of-type { display: none; }
+.sx-flot.is-mapa .sx-ico + .sx-ico { display: block; }
+
+/* Celular y tablet: lista o mapa, uno a la vez */
+@media (max-width: 1023px) {
+  .sx-layout[data-vista="lista"] .sx-mapcol { display: none; }
+  .sx-layout[data-vista="mapa"] .sx-list { display: none; }
+  .sx-layout[data-vista="mapa"] .sx-mapcol { height: calc(100svh - var(--top-offset) - 120px); min-height: 380px; }
+}
+
+@media (max-width: 359px) {
+  .sx-card__body { padding: 16px 14px 14px; }
+  .sx-card__cta { font-size: 0.78rem; }
+  .sx-chip { padding: 0 12px; font-size: 0.78rem; }
+  .sx-cerca { padding: 0 12px; font-size: 0.78rem; }
+  .sx-tools__acc { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (min-width: 600px) {
+  .sx-list { gap: 16px; }
+  /* la sucursal con fotos, si va primera, ocupa la fila: foto a la izquierda */
+  .sx-item--foto:first-child { grid-column: 1 / -1; }
+  .sx-item--foto:first-child .sx-card { flex-direction: row; }
+  .sx-item--foto:first-child .sx-card__foto { flex: 0 0 46%; aspect-ratio: auto; min-height: 240px; }
+  .sx-item--foto:first-child .sx-card__body { padding: 24px 24px 20px; }
+  .sx-item--foto:first-child .sx-card__name { font-size: 1.5rem; }
+  .sx-tools__acc { display: flex; }
+}
+
+/* dos columnas desde 700 px: más angostas, el estado ("Abierto ahora · cierra a las…") se parte */
+@media (min-width: 700px) {
+  .sx-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (min-width: 768px) {
+  .sx-tools { flex-direction: row; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+  .sx-chips { margin: 0; padding: 2px; overflow: visible; flex-wrap: wrap; }
+}
+
+@media (min-width: 1024px) {
+  .sx-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .sx-layout.con-mapa {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
+    gap: 24px; align-items: start;
+  }
+  /* junto al mapa: una columna hasta 1279 px (dos quedan muy angostas), dos desde 1280 */
+  .sx-layout.con-mapa .sx-list { grid-template-columns: minmax(0, 1fr); }
+  .sx-layout.con-mapa .sx-mapcol {
+    position: sticky; top: calc(var(--top-offset) + 16px);
+    height: calc(100vh - var(--top-offset) - 32px); max-height: 780px;
+  }
+  .sx-flot { display: none; }
+}
+
+@media (min-width: 1280px) {
+  .sx-layout.con-mapa { grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); }
+  .sx-layout.con-mapa .sx-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sx-card, .sx-card__foto img, .sx-card__cta .sx-ico, .sx-pin, .sx-flot { transition: none; }
+  .sx-card:hover, .sx-item.is-activo .sx-card { transform: none; }
+  .sx-card:hover .sx-card__foto img { transform: none; }
+  .is-open .sx-dot::after, .sx-cerca[aria-busy="true"] .sx-ico { animation: none; }
+}

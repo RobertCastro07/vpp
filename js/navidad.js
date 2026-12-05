@@ -408,7 +408,8 @@
   }
 
   function avisoSucursales() {
-    var grid = document.getElementById('sucursales-grid');
+    // directorio de sucursales.html (lista + mapa); el id viejo queda por si acaso
+    var grid = document.querySelector('.sx-layout') || document.getElementById('sucursales-grid');
     var temporada = (mes === 12 && dia >= 15) || (mes === 1 && dia <= 1);
     if (!grid || !temporada || document.querySelector('.xmas-note')) return;
     var extra = '';

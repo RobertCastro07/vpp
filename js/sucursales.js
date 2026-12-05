@@ -4,9 +4,11 @@
    ⚠️ Albrook tiene DOS locales distintos
    ⚠️ Costa Verde ya no existe: se mudó a Westland Mall (Arraiján) el 29 ago 2026
 
-   Estos mismos datos generan la página de perfil de cada sucursal
-   (sucursal/<slug>.html, la que abre el QR). Después de editar algo
-   aquí, regenerar con:  node herramientas/generar-sucursales.js
+   Estos datos generan la página de perfil de cada sucursal
+   (sucursal/<slug>.html, la que abre el QR) y las tarjetas del
+   directorio de sucursales.html. Después de editar algo aquí,
+   regenerar con:  node herramientas/generar-sucursales.js
+   (este archivo ya no se carga en el navegador: es la fuente de datos)
 
    Campos del perfil:
      slug     → dirección de la página: /sucursal/<slug> (y el QR: /s/<slug>).
@@ -14,6 +16,8 @@
      zona     → ciudad o distrito que se muestra bajo el nombre.
      lugar    → a dónde llegar ("Llega a …"); descripcion = cómo encontrarnos ahí.
      destino  → lo que se busca en Google Maps / Waze / el mapa (texto o "lat,lng").
+     coords   → [lat, lng] del pin en el mapa de sucursales.html y para
+                "Más cercana a mí" (ordena por distancia en línea recta).
      horas    → horario estructurado (24 h). Claves: lun, mar, mie, jue, vie, sab,
                 dom o rangos como 'lun-sab'; null = cerrado. horas: null = por confirmar.
      feriados → 'dom' si los feriados usan el horario del domingo.
@@ -39,6 +43,7 @@ const SUCURSALES = [
     whatsapp: '50768031895',
     maps: 'https://maps.google.com/?q=Supercentro+El+Dorado+Panama',
     slug: 'el-dorado',
+    coords: [9.0095, -79.5345],
     zona: 'Ciudad de Panamá',
     lugar: 'Súpercentro El Dorado',
     destino: 'Supercentro El Dorado, Panamá',
@@ -54,6 +59,7 @@ const SUCURSALES = [
     whatsapp: '50761078544',
     maps: 'https://maps.google.com/?q=Altaplaza+Mall+Panama',
     slug: 'altaplaza',
+    coords: [9.0288, -79.5343],
     zona: 'Ciudad de Panamá',
     lugar: 'Altaplaza Mall',
     destino: 'Altaplaza Mall, Panamá',
@@ -71,6 +77,7 @@ const SUCURSALES = [
     maps: 'https://maps.google.com/?q=Albrook+Mall+Panama',
     badge: 'Albrook #1',
     slug: 'albrook-central',
+    coords: [8.9746, -79.5523],
     zona: 'Ciudad de Panamá',
     lugar: 'Albrook Mall',
     destino: 'Albrook Mall, Panamá',
@@ -87,6 +94,7 @@ const SUCURSALES = [
     whatsapp: '50761119098',
     maps: 'https://maps.google.com/?q=Los+Pueblos+Panama',
     slug: 'los-pueblos',
+    coords: [9.0465, -79.4493],
     zona: 'Ciudad de Panamá',
     lugar: 'Los Pueblos',
     destino: 'Centro Comercial Los Pueblos, Panamá',
@@ -105,6 +113,7 @@ const SUCURSALES = [
     maps: 'https://maps.google.com/?q=Westland+Mall+Arraijan+Panama',
     badge: 'Antes en Costa Verde',
     slug: 'westland',
+    coords: [8.9295, -79.6975], // pin aproximado: verificar
     zona: 'Arraiján, Panamá Oeste',
     lugar: 'Westland Mall',
     destino: 'Westland Mall, Arraiján, Panamá',
@@ -121,6 +130,7 @@ const SUCURSALES = [
     whatsapp: '50761346538',
     maps: 'https://maps.google.com/?q=Los+Andes+Panama',
     slug: 'los-andes',
+    coords: [9.0494, -79.5086],
     zona: 'San Miguelito, Panamá',
     lugar: 'Estación Los Andes del Metro',
     destino: 'Estación Los Andes, Metro de Panamá',
@@ -136,6 +146,7 @@ const SUCURSALES = [
     whatsapp: '50760735877',
     maps: 'https://maps.google.com/?q=David+Chiriqui+Panama',
     slug: 'david',
+    coords: [8.4292, -82.4254],
     zona: 'David, Chiriquí',
     lugar: 'Hotel Ciudad de David',
     destino: 'Hotel Ciudad de David, David, Chiriquí',
@@ -152,6 +163,7 @@ const SUCURSALES = [
     maps: 'https://maps.google.com/?q=Albrook+Mall+Panama',
     badge: 'Albrook #2',
     slug: 'albrook-dinosaurio',
+    coords: [8.9742, -79.5519],
     zona: 'Ciudad de Panamá',
     lugar: 'Albrook Mall',
     destino: 'Albrook Mall, Panamá',
@@ -171,6 +183,7 @@ const SUCURSALES = [
     maps: 'https://maps.app.goo.gl/pAk8LXnZUUqg3zVq5',
     badge: '¡Nueva!',
     slug: 'costa-del-este',
+    coords: [9.015088, -79.476425],
     zona: 'Ciudad de Panamá',
     lugar: 'Costa del Este',
     destino: '9.015088,-79.476425', // de la invitación de inauguración
@@ -189,115 +202,3 @@ const SUCURSALES = [
     ],
   },
 ];
-
-const CHEVRON_SVG = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
-
-function renderBranchGallery(s) {
-  const imgs = s.fotos.map(function (f, k) {
-    return `<img src="${f.src}" alt="${f.alt}" width="960" height="720" loading="lazy" decoding="async"${k ? ' aria-hidden="true"' : ''}>`;
-  }).join('');
-  const dots = s.fotos.map(function (_, k) {
-    return `<span class="${k === 0 ? 'is-active' : ''}"></span>`;
-  }).join('');
-  return `
-    <div class="branch-card__gallery" role="region" aria-roledescription="carrusel" aria-label="Fotos de la sucursal ${s.nombre}">
-      <div class="branch-card__track" tabindex="0">${imgs}</div>
-      <button type="button" class="branch-card__nav branch-card__nav--prev" aria-label="Foto anterior" disabled>${CHEVRON_SVG}</button>
-      <button type="button" class="branch-card__nav branch-card__nav--next" aria-label="Foto siguiente">${CHEVRON_SVG}</button>
-      <div class="branch-card__dots" aria-hidden="true">${dots}</div>
-    </div>`;
-}
-
-function initBranchGalleries(root) {
-  root.querySelectorAll('.branch-card__gallery').forEach(function (gal) {
-    const track = gal.querySelector('.branch-card__track');
-    const imgs = Array.prototype.slice.call(track.querySelectorAll('img'));
-    const dots = gal.querySelectorAll('.branch-card__dots span');
-    const prev = gal.querySelector('.branch-card__nav--prev');
-    const next = gal.querySelector('.branch-card__nav--next');
-
-    function current() {
-      return Math.round(track.scrollLeft / Math.max(1, track.clientWidth));
-    }
-    function sync() {
-      const i = current();
-      dots.forEach(function (d, k) { d.classList.toggle('is-active', k === i); });
-      imgs.forEach(function (img, k) {
-        if (k === i) img.removeAttribute('aria-hidden'); else img.setAttribute('aria-hidden', 'true');
-      });
-      prev.disabled = i <= 0;
-      next.disabled = i >= imgs.length - 1;
-    }
-    function go(delta) {
-      track.scrollTo({ left: (current() + delta) * track.clientWidth, behavior: 'smooth' });
-    }
-
-    prev.addEventListener('click', function () { go(-1); });
-    next.addEventListener('click', function () { go(1); });
-    let raf = 0;
-    track.addEventListener('scroll', function () {
-      cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(sync);
-    }, { passive: true });
-    window.addEventListener('resize', sync);
-  });
-}
-
-function renderBranchCards() {
-  const container = document.getElementById('sucursales-grid');
-  if (!container) return;
-
-  container.innerHTML = SUCURSALES.map(function (s, i) {
-    const badgeHtml = s.badge
-      ? `<span class="branch-card__badge">${s.badge}</span>`
-      : '';
-    const num = String(i + 1).padStart(2, '0');
-    const featured = Array.isArray(s.fotos) && s.fotos.length > 0;
-
-    const content = `
-        <span class="branch-card__num" aria-hidden="true">${num}</span>
-        <div class="branch-card__pin" aria-hidden="true">
-          <i class="fas fa-location-dot"></i>
-        </div>
-        ${badgeHtml}
-        <h3 class="branch-card__name">${s.nombre}</h3>
-        <div class="branch-card__info">
-          <i class="fas fa-map-pin"></i>
-          <span>${s.descripcion}</span>
-        </div>
-        <div class="branch-card__info">
-          <i class="fas fa-clock"></i>
-          <span>${s.horario}</span>
-        </div>
-        <div class="branch-card__actions">
-          <a href="https://wa.me/${s.whatsapp}?text=Hola,%20me%20interesa%20información%20sobre%20la%20sucursal%20de%20${encodeURIComponent(s.nombre)}"
-             target="_blank" rel="noopener noreferrer"
-             class="btn btn--whatsapp">
-            <i class="fab fa-whatsapp"></i> WhatsApp
-          </a>
-          <a href="${s.maps}" target="_blank" rel="noopener noreferrer"
-             class="btn btn--outline-gold">
-            <i class="fas fa-map"></i> Cómo llegar
-          </a>
-        </div>
-        <a href="sucursal/${s.slug}" class="branch-card__more">
-          Ver perfil de la sucursal <i class="fas fa-arrow-right" aria-hidden="true"></i>
-        </a>`;
-
-    if (featured) {
-      return `
-      <article class="branch-card branch-card--featured" data-aos="fade-up">
-        ${renderBranchGallery(s)}
-        <div class="branch-card__body">${content}</div>
-      </article>`;
-    }
-    return `
-      <article class="branch-card" data-aos="fade-up" data-aos-delay="${(i % 4) * 75}">${content}
-      </article>`;
-  }).join('');
-
-  initBranchGalleries(container);
-  if (typeof AOS !== 'undefined') AOS.refresh();
-}
-
-document.addEventListener('DOMContentLoaded', renderBranchCards);

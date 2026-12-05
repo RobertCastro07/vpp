@@ -1,0 +1,5 @@
+Leaflet 1.9.4 (https://leafletjs.com), licencia BSD-2 (ver LICENSE).
+Copiado tal cual de npm (leaflet@1.9.4/dist). SHA-256 base64:
+  leaflet.js  20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=
+  leaflet.css p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=
+Lo usa el mapa del directorio (js/directorio.js).

@@ -8,10 +8,15 @@
      sucursal/<slug>.html   página (sin menú ni pie)
      sucursal/<slug>.vcf    contacto para "Guardar en el teléfono"
      sitemap.xml            bloque de las 9 páginas
+     sucursales.html        directorio: tarjetas (cada una lleva a su
+                            perfil), filtros y contenedor del mapa
+     s/<slug>.html          respaldo de la redirección del QR
+     api/_lugares.json      slug → placeId para api/resenas.js
 
    Uso:   node herramientas/generar-sucursales.js
    Sin dependencias: solo Node.
-   Estilos: css/sucursal.css · Interacción: js/sucursal.js
+   Perfil: css/sucursal.css + js/sucursal.js
+   Directorio: css/directorio.css + js/directorio.js
 ================================================ */
 'use strict';
 
@@ -554,6 +559,115 @@ function actualizarSitemap(sucursales) {
   fs.writeFileSync(archivo, xml);
 }
 
+/* ---------- Directorio de sucursales.html ---------- */
+// Orden en el directorio: la nueva (con fotos) primero, las dos de Albrook juntas,
+// luego Panamá Oeste y Chiriquí. Una sucursal que no esté en la lista va al final.
+const ORDEN_DIRECTORIO = ['costa-del-este', 'el-dorado', 'altaplaza', 'albrook-central', 'albrook-dinosaurio', 'los-pueblos', 'los-andes', 'westland', 'david'];
+const REGIONES = [
+  { id: 'panama', nombre: 'Ciudad de Panamá' },
+  { id: 'oeste', nombre: 'Panamá Oeste' },
+  { id: 'chiriqui', nombre: 'Chiriquí' },
+];
+const region = (s) => (/Chiriquí/.test(s.zona) ? 'chiriqui' : /Panamá Oeste/.test(s.zona) ? 'oeste' : 'panama');
+const LENTES = '<g fill="none" stroke="currentColor" stroke-linecap="round"><circle cx="33" cy="52" r="16" stroke-width="7"/><circle cx="67" cy="52" r="16" stroke-width="7"/><path d="M49 48 Q50 42 51 48" stroke-width="6"/><path d="M17 50 L11 46" stroke-width="6"/><path d="M83 50 L89 46" stroke-width="6"/></g>';
+
+function directorio(sucursales) {
+  const usadosDir = new Set();
+  const ic = (nombre) => {
+    if (!UI[nombre] && !MARCAS[nombre]) throw new Error('Ícono desconocido: ' + nombre);
+    usadosDir.add(nombre);
+    return `<svg class="sx-ico" aria-hidden="true"><use href="#sx-i-${nombre}"/></svg>`;
+  };
+  const pos = (s) => { const i = ORDEN_DIRECTORIO.indexOf(s.slug); return i < 0 ? 99 : i; };
+  const lista = [...sucursales].sort((a, b) => pos(a) - pos(b));
+  for (const s of lista) {
+    if (!Array.isArray(s.coords) || s.coords.length !== 2 || !s.coords.every(Number.isFinite)) throw new Error(`${s.slug}: falta coords [lat, lng]`);
+  }
+
+  const tarjetas = lista.map((s, i) => {
+    const [base, sub] = s.nombre.split(' — ');
+    const titulo = base.includes(', ') ? base.split(', ')[0] : base;
+    const palabra = titulo.replace(/\b(Mall|Súpercentro)\b/g, '').trim().toUpperCase();
+    const sem = semana(s);
+    const foto = Array.isArray(s.fotos) && s.fotos[0];
+    const num = String(i + 1).padStart(2, '0');
+    return `
+      <li class="sx-item${foto ? ' sx-item--foto' : ''}" data-slug="${s.slug}" data-region="${region(s)}" data-num="${num}"
+          data-lat="${s.coords[0]}" data-lng="${s.coords[1]}" data-semana="${sem ? esc(JSON.stringify(sem)) : ''}"
+          data-nombre="${esc(sub ? `${base} — ${sub}` : base)}" data-donde="${esc(s.descripcion)}">
+        <a class="sx-card" href="sucursal/${s.slug}">${foto ? `
+          <span class="sx-card__foto"><img src="${foto.src}" alt="" width="960" height="720" loading="lazy" decoding="async"></span>` : ''}
+          <span class="sx-card__body">
+            <span class="sx-card__word" aria-hidden="true">${esc(palabra)}</span>
+            <span class="sx-card__top">
+              <span class="sx-card__mark" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="#sx-i-lentes"/></svg></span>${s.badge ? `
+              <span class="sx-card__badge">${esc(s.badge)}</span>` : ''}
+              <span class="sx-card__num" aria-hidden="true">${num}</span>
+            </span>
+            <span class="sx-card__zona">${esc(s.zona)}</span>
+            <h3 class="sx-card__name">${esc(titulo)}${sub ? `<span class="sx-card__sub">${esc(sub)}</span>` : ''}</h3>
+            <span class="sx-card__where">${ic('map-pin')}<span>${esc(s.descripcion)}</span></span>
+            <span class="sx-card__estado is-cargando" data-sx-estado>&nbsp;</span>
+            <span class="sx-card__foot">
+              <span class="sx-card__dist" data-sx-dist hidden></span>
+              <span class="sx-card__cta">Ver sucursal ${ic('arrow-right')}</span>
+            </span>
+          </span>
+        </a>
+      </li>`;
+  }).join('');
+
+  const chips = [{ id: '', nombre: 'Todas', n: lista.length }]
+    .concat(REGIONES.map((r) => ({ ...r, n: lista.filter((s) => region(s) === r.id).length })).filter((r) => r.n))
+    .map((r, i) => `<button type="button" class="sx-chip" aria-pressed="${i === 0}" data-sx-region="${r.id}">${r.nombre} <span>${r.n}</span></button>`)
+    .join('\n          ');
+
+  const cuerpo = `
+      <div class="section-header">
+        <p class="sx-eyebrow">Directorio</p>
+        <h2 id="lista-titulo" class="section-title">Elige tu sucursal</h2>
+        <p>Toca cualquiera para ver su perfil: cómo llegar, horario de hoy, WhatsApp directo y reseñas.</p>
+      </div>
+
+      <div class="sx-tools" data-sx-tools hidden>
+        <div class="sx-chips" role="group" aria-label="Filtrar por zona">
+          ${chips}
+        </div>
+        <div class="sx-tools__acc">
+          <button type="button" class="sx-chip sx-chip--abiertas" aria-pressed="false" data-sx-abiertas hidden><span class="sx-dot" aria-hidden="true"></span>Abiertas ahora</button>
+          <button type="button" class="sx-cerca" aria-pressed="false" data-sx-cerca hidden>${ic('locate-fixed')}<span data-sx-cerca-txt>Más cercana a mí</span></button>
+        </div>
+      </div>
+      <p class="sx-aviso" data-sx-aviso role="status" aria-live="polite"></p>
+
+      <div class="sx-layout" data-vista="lista">
+        <ol class="sx-list" data-sx-lista>${tarjetas}
+        </ol>
+        <div class="sx-mapcol" data-sx-mapcol hidden>
+          <div class="sx-map" id="sx-mapa" role="region" aria-label="Mapa de las sucursales de Visual Point"><p class="sx-map__msg">Cargando mapa…</p></div>
+          <button type="button" class="sx-map__salto" data-sx-salto hidden></button>
+        </div>
+      </div>
+      <p class="sx-vacio" data-sx-vacio hidden>No hay sucursales abiertas ahora con ese filtro.
+        <a href="https://wa.me/${WA_CENTRAL}?text=${encodeURIComponent('Hola, ¿qué sucursal de Visual Point está abierta ahora?')}" target="_blank" rel="noopener noreferrer">Escríbenos por WhatsApp</a> y te respondemos.</p>
+
+      <button type="button" class="sx-flot" data-sx-flot hidden>${ic('map')}${ic('list')}<span data-sx-flot-txt>Ver mapa</span></button>`;
+
+  const simbolos = [...usadosDir].sort().map((n) => MARCAS[n]
+    ? `<symbol id="sx-i-${n}" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="${MARCAS[n]}"/></symbol>`
+    : `<symbol id="sx-i-${n}" viewBox="0 0 24 24">${UI[n]}</symbol>`);
+  simbolos.push(`<symbol id="sx-i-lentes" viewBox="0 0 100 100">${LENTES}</symbol>`);
+  return `<svg xmlns="http://www.w3.org/2000/svg" style="display:none">\n        ${simbolos.join('\n        ')}\n      </svg>${cuerpo}`;
+}
+
+function actualizarDirectorio(sucursales) {
+  const archivo = path.join(RAIZ, 'sucursales.html');
+  const html = fs.readFileSync(archivo, 'utf8');
+  const re = /(<!-- directorio de sucursales[^\n]*-->)[\s\S]*?(<!-- \/directorio de sucursales -->)/;
+  if (!re.test(html)) throw new Error('sucursales.html: faltan las marcas <!-- directorio de sucursales … --> … <!-- /directorio de sucursales -->');
+  fs.writeFileSync(archivo, html.replace(re, (_, a, b) => `${a}\n      ${directorio(sucursales).trim()}\n      ${b}`));
+}
+
 // ID de lugar de Google: el campo placeId o, si no, el que trae el link de reseña
 // (los links "…/local/writereview?placeid=ChIJ…" lo llevan adentro; los g.page/r/… no).
 function idLugar(s) {
@@ -615,3 +729,5 @@ fs.writeFileSync(path.join(RAIZ, 'api/_lugares.json'), JSON.stringify(lugares, n
 console.log(`✓ api/_lugares.json (${Object.keys(lugares).length} con placeId)`);
 actualizarSitemap(sucursales);
 console.log(`✓ sitemap.xml (${sucursales.length} perfiles)`);
+actualizarDirectorio(sucursales);
+console.log(`✓ sucursales.html (directorio con ${sucursales.length} sucursales)`);
