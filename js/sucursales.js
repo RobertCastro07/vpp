@@ -3,6 +3,23 @@
    Datos reales de las 9 sucursales
    ⚠️ Albrook tiene DOS locales distintos
    ⚠️ Costa Verde ya no existe: se mudó a Westland Mall (Arraiján) el 29 ago 2026
+
+   Estos mismos datos generan la página de perfil de cada sucursal
+   (sucursal/<slug>.html, la que abre el QR). Después de editar algo
+   aquí, regenerar con:  node herramientas/generar-sucursales.js
+
+   Campos del perfil:
+     slug     → dirección de la página: /sucursal/<slug> (y el QR: /s/<slug>).
+                NO cambiarlo después de imprimir los QR.
+     zona     → ciudad o distrito que se muestra bajo el nombre.
+     lugar    → a dónde llegar ("Llega a …"); descripcion = cómo encontrarnos ahí.
+     destino  → lo que se busca en Google Maps / Waze / el mapa (texto o "lat,lng").
+     horas    → horario estructurado (24 h). Claves: lun, mar, mie, jue, vie, sab,
+                dom o rangos como 'lun-sab'; null = cerrado. horas: null = por confirmar.
+     feriados → 'dom' si los feriados usan el horario del domingo.
+     resena   → enlace para dejar reseña en Google (Perfil de Negocio → "Pedir
+                reseñas"). Vacío = abre la búsqueda de la sucursal en Google Maps.
+     aviso, especial, whatsappCentral → opcionales (ver Westland y Costa del Este).
 ================================================ */
 
 const SUCURSALES = [
@@ -13,6 +30,12 @@ const SUCURSALES = [
     horario: 'Lun–Sáb: 10:00 a.m – 7:00 p.m | Dom: 11:00 a.m – 6:00 p.m',
     whatsapp: '50768031895',
     maps: 'https://maps.google.com/?q=Supercentro+El+Dorado+Panama',
+    slug: 'el-dorado',
+    zona: 'Ciudad de Panamá',
+    lugar: 'Súpercentro El Dorado',
+    destino: 'Supercentro El Dorado, Panamá',
+    horas: { 'lun-sab': '10:00-19:00', dom: '11:00-18:00' },
+    resena: '', // PENDIENTE: enlace "Pedir reseñas" del Perfil de Negocio de Google
   },
   {
     id: 2,
@@ -21,6 +44,13 @@ const SUCURSALES = [
     horario: 'Lun–Sáb: 11:00 a.m – 8:00 p.m | Dom y Feriados: 11:00 a.m – 7:00 p.m',
     whatsapp: '50761078544',
     maps: 'https://maps.google.com/?q=Altaplaza+Mall+Panama',
+    slug: 'altaplaza',
+    zona: 'Ciudad de Panamá',
+    lugar: 'Altaplaza Mall',
+    destino: 'Altaplaza Mall, Panamá',
+    horas: { 'lun-sab': '11:00-20:00', dom: '11:00-19:00' },
+    feriados: 'dom', // los feriados usan el horario del domingo
+    resena: '',
   },
   {
     id: 3,
@@ -30,6 +60,13 @@ const SUCURSALES = [
     whatsapp: '50760911977',
     maps: 'https://maps.google.com/?q=Albrook+Mall+Panama',
     badge: 'Albrook #1',
+    slug: 'albrook-central',
+    zona: 'Ciudad de Panamá',
+    lugar: 'Albrook Mall',
+    destino: 'Albrook Mall, Panamá',
+    horas: { 'lun-sab': '10:00-19:00', dom: '11:00-18:00' },
+    feriados: 'dom',
+    resena: '',
   },
   {
     id: 4,
@@ -38,6 +75,12 @@ const SUCURSALES = [
     horario: 'Lun–Sáb: 9:00 a.m – 6:00 p.m | Dom: Cerrado',
     whatsapp: '50761119098',
     maps: 'https://maps.google.com/?q=Los+Pueblos+Panama',
+    slug: 'los-pueblos',
+    zona: 'Ciudad de Panamá',
+    lugar: 'Los Pueblos',
+    destino: 'Centro Comercial Los Pueblos, Panamá',
+    horas: { 'lun-sab': '09:00-18:00', dom: null },
+    resena: '',
   },
   {
     id: 5,
@@ -49,6 +92,13 @@ const SUCURSALES = [
     whatsapp: '50761495296',
     maps: 'https://maps.google.com/?q=Westland+Mall+Arraijan+Panama',
     badge: 'Antes en Costa Verde',
+    slug: 'westland',
+    zona: 'Arraiján, Panamá Oeste',
+    lugar: 'Westland Mall',
+    destino: 'Westland Mall, Arraiján, Panamá',
+    horas: null, // PENDIENTE: confirmar horario en Westland
+    resena: '',
+    aviso: { titulo: '¡Nos mudamos!', texto: 'El equipo que te atendía en Costa Verde ahora te espera en Westland Mall.' },
   },
   {
     id: 6,
@@ -57,6 +107,12 @@ const SUCURSALES = [
     horario: 'Lun–Sáb: 9:30 a.m – 6:00 p.m | Dom: Cerrado',
     whatsapp: '50761346538',
     maps: 'https://maps.google.com/?q=Los+Andes+Panama',
+    slug: 'los-andes',
+    zona: 'San Miguelito, Panamá',
+    lugar: 'Estación Los Andes del Metro',
+    destino: 'Estación Los Andes, Metro de Panamá',
+    horas: { 'lun-sab': '09:30-18:00', dom: null },
+    resena: '',
   },
   {
     id: 7,
@@ -65,6 +121,12 @@ const SUCURSALES = [
     horario: 'Lun–Vie: 9:00 a.m – 6:00 p.m | Sáb: 9:00 a.m – 3:00 p.m | Dom: Cerrado',
     whatsapp: '50760735877',
     maps: 'https://maps.google.com/?q=David+Chiriqui+Panama',
+    slug: 'david',
+    zona: 'David, Chiriquí',
+    lugar: 'Hotel Ciudad de David',
+    destino: 'Hotel Ciudad de David, David, Chiriquí',
+    horas: { 'lun-vie': '09:00-18:00', sab: '09:00-15:00', dom: null },
+    resena: '',
   },
   {
     id: 8,
@@ -74,6 +136,13 @@ const SUCURSALES = [
     whatsapp: '50764254433',
     maps: 'https://maps.google.com/?q=Albrook+Mall+Panama',
     badge: 'Albrook #2',
+    slug: 'albrook-dinosaurio',
+    zona: 'Ciudad de Panamá',
+    lugar: 'Albrook Mall',
+    destino: 'Albrook Mall, Panamá',
+    horas: { 'lun-sab': '10:00-19:00', dom: '11:00-18:00' },
+    feriados: 'dom',
+    resena: '',
   },
   {
     // Local a pie de calle (edificio con letrero propio), abierto desde oct 2026.
@@ -85,6 +154,14 @@ const SUCURSALES = [
     whatsapp: '50760964657',
     maps: 'https://maps.app.goo.gl/pAk8LXnZUUqg3zVq5',
     badge: '¡Nueva!',
+    slug: 'costa-del-este',
+    zona: 'Ciudad de Panamá',
+    lugar: 'Costa del Este',
+    destino: '9.015088,-79.476425', // de la invitación de inauguración
+    horas: null, // PENDIENTE: horario de la sucursal
+    resena: '',
+    whatsappCentral: true, // usa el WhatsApp central mientras no tenga uno propio
+    especial: ['Kids Zone para los más pequeños', 'Probador virtual de aros', 'Simulador de tratamientos en cristales'],
     // Con fotos, la tarjeta se muestra destacada (ancho completo + galería).
     fotos: [
       { src: 'images/sucursales/costa-del-este-1.webp', alt: 'Sala de exhibición de Visual Point Costa del Este con aros Kate Spade, Longchamp, Ferragamo y Nine West' },
@@ -185,7 +262,10 @@ function renderBranchCards() {
              class="btn btn--outline-gold">
             <i class="fas fa-map"></i> Cómo llegar
           </a>
-        </div>`;
+        </div>
+        <a href="sucursal/${s.slug}" class="branch-card__more">
+          Ver perfil de la sucursal <i class="fas fa-arrow-right" aria-hidden="true"></i>
+        </a>`;
 
     if (featured) {
       return `

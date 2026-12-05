@@ -1,6 +1,18 @@
 {
   "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/s/:slug",
+      "destination": "/sucursal/:slug?utm_source=qr&utm_medium=impreso&utm_campaign=sucursal",
+      "permanent": false
+    },
+    {
+      "source": "/sucursal",
+      "destination": "/sucursales",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
       "source": "/i/:slug",
@@ -36,6 +48,15 @@
         {
           "key": "Content-Disposition",
           "value": "inline; filename=\"Visual-Point-Programa-Empresarial.pdf\""
+        }
+      ]
+    },
+    {
+      "source": "/sucursal/(.*).vcf",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/vcard; charset=utf-8"
         }
       ]
     }

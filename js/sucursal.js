@@ -1,0 +1,210 @@
+/* ================================================
+   Visual Point Panamá — sucursal.js
+   Página de perfil de una sucursal (la que abre el QR):
+   abierto/cerrado en hora de Panamá, horario de hoy,
+   compartir, copiar el número, barra fija y animaciones.
+   Los datos vienen del <script id="sp-datos"> que escribe
+   herramientas/generar-sucursales.js.
+================================================ */
+(function () {
+  'use strict';
+
+  var datosEl = document.getElementById('sp-datos');
+  if (!datosEl) return;
+  var D;
+  try { D = JSON.parse(datosEl.textContent); } catch (e) { return; }
+
+  var DIAS = ['lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado', 'domingo'];
+
+  // ---- Hora de Panamá (UTC-5 todo el año, sin horario de verano) ----
+  function ahoraPanama() {
+    var d = new Date(Date.now() - 5 * 3600 * 1000);
+    var params = new URLSearchParams(location.search);
+    var prueba = params.get('hora'); // ?hora=2026-12-24T18:30 para probar
+    if (prueba && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(prueba)) d = new Date(prueba + ':00Z');
+    return {
+      dia: (d.getUTCDay() + 6) % 7, // 0 = lunes … 6 = domingo
+      min: d.getUTCHours() * 60 + d.getUTCMinutes(),
+      mes: d.getUTCMonth() + 1,
+      fecha: d.getUTCDate()
+    };
+  }
+
+  function aMin(hhmm) { var p = hhmm.split(':'); return +p[0] * 60 + +p[1]; }
+  function hora12(hhmm) {
+    var m = aMin(hhmm), h = Math.floor(m / 60), mm = m % 60;
+    var suf = h < 12 ? 'a.m.' : 'p.m.';
+    h = h % 12 || 12;
+    return (mm ? h + ':' + (mm < 10 ? '0' : '') + mm : h) + ' ' + suf; // 9 a.m. · 9:30 a.m.
+  }
+
+  function esFiestaEspecial(n) { // días en que los malls cambian el horario
+    return (n.mes === 12 && (n.fecha === 24 || n.fecha === 25 || n.fecha === 31)) || (n.mes === 1 && n.fecha === 1);
+  }
+  function enFechasFestivas(n) { // del 15 de diciembre al 1 de enero
+    return (n.mes === 12 && n.fecha >= 15) || (n.mes === 1 && n.fecha === 1);
+  }
+
+  // Devuelve { clase, titulo, detalle }
+  function estado() {
+    var n = ahoraPanama();
+    if (D.pendiente) return { clase: 'is-pending', titulo: 'Horario por confirmar', detalle: 'pregúntanos', n: n };
+    if (esFiestaEspecial(n)) return { clase: 'is-special', titulo: 'Horario especial por fiestas', detalle: 'confírmalo por WhatsApp', n: n };
+
+    var hoy = D.semana[n.dia];
+    if (hoy) {
+      var abre = aMin(hoy[0]), cierra = aMin(hoy[1]);
+      if (n.min >= abre && n.min < cierra) {
+        if (cierra - n.min <= 60) return { clase: 'is-soon', titulo: 'Cierra pronto', detalle: 'a las ' + hora12(hoy[1]), n: n };
+        return { clase: 'is-open', titulo: 'Abierto ahora', detalle: 'cierra a las ' + hora12(hoy[1]), n: n };
+      }
+      if (n.min < abre) return { clase: 'is-closed', titulo: 'Cerrado ahora', detalle: 'abre hoy a las ' + hora12(hoy[0]), n: n };
+    }
+    for (var k = 1; k <= 7; k++) {
+      var d = (n.dia + k) % 7, h = D.semana[d];
+      if (h) {
+        var cuando = k === 1 ? 'mañana' : 'el ' + DIAS[d];
+        return { clase: 'is-closed', titulo: 'Cerrado ahora', detalle: 'abre ' + cuando + ' a las ' + hora12(h[0]), n: n };
+      }
+    }
+    return { clase: 'is-closed', titulo: 'Cerrado ahora', detalle: '', n: n };
+  }
+
+  function pintarEstado() {
+    var e = estado();
+    var html = '<span class="sp-dot" aria-hidden="true"></span><span><strong>' + e.titulo + '</strong>' +
+      (e.detalle ? ' · ' + e.detalle : '') + '</span>';
+    document.querySelectorAll('[data-sp-estado]').forEach(function (el) {
+      el.className = el.getAttribute('data-sp-estado') + ' ' + e.clase;
+      el.innerHTML = html;
+      el.hidden = false;
+    });
+
+    // Resalta la fila de hoy en el horario
+    document.querySelectorAll('.sp-hours li').forEach(function (li) {
+      var dias = (li.getAttribute('data-dias') || '').split(',').map(Number);
+      var esHoy = dias.indexOf(e.n.dia) !== -1;
+      li.classList.toggle('is-today', esHoy);
+      var tag = li.querySelector('.sp-today-tag');
+      if (esHoy && !tag) {
+        li.querySelector('.sp-hours__day').insertAdjacentHTML('beforeend', '<span class="sp-today-tag">Hoy</span>');
+      } else if (!esHoy && tag) {
+        tag.remove();
+      }
+    });
+
+    var fest = document.getElementById('sp-festivas');
+    if (fest) fest.hidden = !enFechasFestivas(e.n);
+  }
+
+  pintarEstado();
+  setInterval(pintarEstado, 60 * 1000);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) pintarEstado(); });
+
+  // ---- Aviso flotante ----
+  var toast = document.querySelector('.sp-toast');
+  var toastT = 0;
+  function avisar(texto) {
+    if (!toast) return;
+    toast.textContent = texto;
+    toast.classList.add('is-on');
+    clearTimeout(toastT);
+    toastT = setTimeout(function () { toast.classList.remove('is-on'); }, 2200);
+  }
+
+  function copiar(texto, ok) {
+    function viejo() {
+      var t = document.createElement('textarea');
+      t.value = texto; t.setAttribute('readonly', '');
+      t.style.position = 'fixed'; t.style.opacity = '0';
+      document.body.appendChild(t); t.select();
+      try { document.execCommand('copy'); ok(); } catch (e) { /* nada */ }
+      t.remove();
+    }
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(texto).then(ok, viejo);
+    else viejo();
+  }
+
+  // ---- Compartir la página ----
+  document.querySelectorAll('[data-sp-compartir]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var datos = { title: D.titulo, text: D.titulo + ' — horario, cómo llegar y WhatsApp', url: D.url };
+      if (navigator.share) {
+        navigator.share(datos).catch(function () { /* cancelado */ });
+      } else {
+        copiar(D.url, function () { avisar('Enlace copiado'); });
+      }
+    });
+  });
+
+  // ---- Copiar el número de WhatsApp ----
+  document.querySelectorAll('[data-sp-copiar]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      copiar(btn.getAttribute('data-sp-copiar'), function () {
+        btn.classList.add('is-done');
+        avisar('Número copiado');
+        setTimeout(function () { btn.classList.remove('is-done'); }, 2000);
+      });
+    });
+  });
+
+  // ---- Barra fija: aparece cuando los botones de arriba salen de la pantalla ----
+  var bar = document.querySelector('.sp-bar');
+  var acciones = document.querySelector('.sp-actions');
+  if (bar && acciones && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (entradas) {
+      var fuera = !entradas[0].isIntersecting && entradas[0].boundingClientRect.top < 0;
+      bar.classList.toggle('is-on', fuera);
+      bar.setAttribute('aria-hidden', fuera ? 'false' : 'true');
+      bar.querySelectorAll('a').forEach(function (a) { a.tabIndex = fuera ? 0 : -1; });
+    }).observe(acciones);
+  }
+
+  // ---- Escritorio: el perfil fijo de la izquierda puede ser más alto que la
+  //      pantalla; se pega por abajo para que la promo siempre se pueda ver ----
+  var head = document.querySelector('.sp-head');
+  var mqEscritorio = window.matchMedia && window.matchMedia('(min-width: 960px)');
+  function ajustarPerfil() {
+    if (!head || !mqEscritorio) return;
+    if (!mqEscritorio.matches) { head.style.removeProperty('--sp-head-top'); return; }
+    var top = Math.min(32, window.innerHeight - head.offsetHeight - 32);
+    head.style.setProperty('--sp-head-top', top + 'px');
+  }
+  ajustarPerfil();
+  window.addEventListener('resize', ajustarPerfil);
+  window.addEventListener('load', ajustarPerfil);
+
+  // ---- Secciones que aparecen al hacer scroll ----
+  var reducido = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var secciones = document.querySelectorAll('.sp-main > .sp-sec');
+  if (!reducido && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entradas) {
+      entradas.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); }
+      });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    secciones.forEach(function (s) {
+      if (s.getBoundingClientRect().top < window.innerHeight) return; // ya visible: sin animación
+      s.classList.add('sp-reveal');
+      io.observe(s);
+    });
+  }
+
+  // ---- Galería: contador 1/5 ----
+  document.querySelectorAll('.sp-gal').forEach(function (gal) {
+    var track = gal.querySelector('.sp-gal__track');
+    var figs = track.querySelectorAll('figure');
+    var cont = gal.querySelector('.sp-gal__count');
+    if (!cont || !figs.length) return;
+    var raf = 0;
+    track.addEventListener('scroll', function () {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(function () {
+        var paso = figs.length > 1 ? figs[1].offsetLeft - figs[0].offsetLeft : track.clientWidth;
+        var i = Math.min(figs.length - 1, Math.round(track.scrollLeft / Math.max(1, paso)));
+        if (track.scrollLeft + track.clientWidth >= track.scrollWidth - 4) i = figs.length - 1;
+        cont.textContent = (i + 1) + ' / ' + figs.length;
+      });
+    }, { passive: true });
+  });
+})();
