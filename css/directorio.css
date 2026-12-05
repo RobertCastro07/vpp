@@ -28,6 +28,13 @@
 }
 .sx [hidden] { display: none !important; }
 
+/* styles.css pone overflow-x: hidden en html y body: eso vuelve a body un contenedor de
+   desplazamiento que nunca se desplaza y el mapa (position: sticky) no se queda fijo.
+   clip recorta igual sin crear ese contenedor. Sin soporte de clip, el mapa solo no se fija. */
+@supports (overflow-x: clip) {
+  html, body { overflow-x: clip; }
+}
+
 .sx-ico {
   width: 18px; height: 18px; flex: none;
   fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
