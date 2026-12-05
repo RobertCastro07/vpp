@@ -17,8 +17,13 @@
      horas    → horario estructurado (24 h). Claves: lun, mar, mie, jue, vie, sab,
                 dom o rangos como 'lun-sab'; null = cerrado. horas: null = por confirmar.
      feriados → 'dom' si los feriados usan el horario del domingo.
-     resena   → enlace para dejar reseña en Google (Perfil de Negocio → "Pedir
-                reseñas"). Vacío = abre la búsqueda de la sucursal en Google Maps.
+     placeId  → ID de lugar de Google de la sucursal (empieza con "ChIJ…").
+                Con él: el botón de reseña abre directo el formulario de Google,
+                los mapas apuntan a la ficha exacta y la página muestra la
+                calificación y las reseñas reales (si GOOGLE_PLACES_KEY está en Vercel).
+     resena   → (opcional) enlace "Pedir reseñas" del Perfil de Negocio; si está,
+                se usa en vez del que se arma con placeId. Sin ninguno de los dos,
+                el botón abre la búsqueda de la sucursal en Google Maps.
      aviso, especial, whatsappCentral → opcionales (ver Westland y Costa del Este).
 ================================================ */
 
@@ -36,6 +41,7 @@ const SUCURSALES = [
     destino: 'Supercentro El Dorado, Panamá',
     horas: { 'lun-sab': '10:00-19:00', dom: '11:00-18:00' },
     resena: '', // PENDIENTE: enlace "Pedir reseñas" del Perfil de Negocio de Google
+    placeId: '', // PENDIENTE: ID de lugar de Google (ver CLAUDE.md, "Reseñas de Google")
   },
   {
     id: 2,
@@ -51,6 +57,7 @@ const SUCURSALES = [
     horas: { 'lun-sab': '11:00-20:00', dom: '11:00-19:00' },
     feriados: 'dom', // los feriados usan el horario del domingo
     resena: '',
+    placeId: '',
   },
   {
     id: 3,
@@ -67,6 +74,7 @@ const SUCURSALES = [
     horas: { 'lun-sab': '10:00-19:00', dom: '11:00-18:00' },
     feriados: 'dom',
     resena: '',
+    placeId: '',
   },
   {
     id: 4,
@@ -81,6 +89,7 @@ const SUCURSALES = [
     destino: 'Centro Comercial Los Pueblos, Panamá',
     horas: { 'lun-sab': '09:00-18:00', dom: null },
     resena: '',
+    placeId: '',
   },
   {
     id: 5,
@@ -98,6 +107,7 @@ const SUCURSALES = [
     destino: 'Westland Mall, Arraiján, Panamá',
     horas: null, // PENDIENTE: confirmar horario en Westland
     resena: '',
+    placeId: '',
     aviso: { titulo: '¡Nos mudamos!', texto: 'El equipo que te atendía en Costa Verde ahora te espera en Westland Mall.' },
   },
   {
@@ -113,6 +123,7 @@ const SUCURSALES = [
     destino: 'Estación Los Andes, Metro de Panamá',
     horas: { 'lun-sab': '09:30-18:00', dom: null },
     resena: '',
+    placeId: '',
   },
   {
     id: 7,
@@ -127,6 +138,7 @@ const SUCURSALES = [
     destino: 'Hotel Ciudad de David, David, Chiriquí',
     horas: { 'lun-vie': '09:00-18:00', sab: '09:00-15:00', dom: null },
     resena: '',
+    placeId: '',
   },
   {
     id: 8,
@@ -143,6 +155,7 @@ const SUCURSALES = [
     horas: { 'lun-sab': '10:00-19:00', dom: '11:00-18:00' },
     feriados: 'dom',
     resena: '',
+    placeId: '',
   },
   {
     // Local a pie de calle (edificio con letrero propio), abierto desde oct 2026.
@@ -160,6 +173,7 @@ const SUCURSALES = [
     destino: '9.015088,-79.476425', // de la invitación de inauguración
     horas: null, // PENDIENTE: horario de la sucursal
     resena: '',
+    placeId: '',
     whatsappCentral: true, // usa el WhatsApp central mientras no tenga uno propio
     especial: ['Kids Zone para los más pequeños', 'Probador virtual de aros', 'Simulador de tratamientos en cristales'],
     // Con fotos, la tarjeta se muestra destacada (ancho completo + galería).

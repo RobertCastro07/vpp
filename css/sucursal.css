@@ -886,3 +886,91 @@ h1, h2, h3, p { margin: 0; }
   .sp-toast { bottom: 32px; }
   .sp-end { grid-column: 1 / -1; padding-bottom: 32px; }
 }
+
+/* ================================================
+   RESEÑAS REALES DE GOOGLE (las llena sucursal.js
+   con lo que devuelve api/resenas.js)
+================================================ */
+/* Estrellas con relleno parcial (4.6 → 92 %) */
+.sp-stars-v { position: relative; display: inline-flex; vertical-align: middle; line-height: 0; }
+.sp-stars-v__base, .sp-stars-v__fill { display: inline-flex; gap: 2px; }
+.sp-stars-v__base { color: rgba(244, 240, 232, 0.2); }
+.sp-stars-v__fill { position: absolute; inset: 0 auto 0 0; overflow: hidden; color: var(--sp-gold); white-space: nowrap; }
+.sp-stars-v .sp-ico { width: 15px; height: 15px; fill: currentColor; stroke: none; }
+.sp-stars-v.is-sm .sp-ico { width: 13px; height: 13px; }
+.sp-stars-v.is-lg .sp-ico { width: 22px; height: 22px; }
+
+/* Calificación en el perfil */
+.sp-rating {
+  display: inline-flex; align-items: center; gap: 8px;
+  margin-top: 12px;
+  min-height: 36px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--sp-gold-soft);
+  border: 1px solid rgba(245, 200, 0, 0.35);
+  text-decoration: none;
+  font-size: 0.84rem;
+  color: var(--sp-mute);
+  animation: sp-up 0.6s var(--sp-ease) both;
+}
+.sp-rating strong { font-family: var(--sp-head); font-weight: 800; font-size: 0.95rem; color: var(--sp-ivory); }
+.sp-rating[hidden] { display: none; }
+
+/* Sección de reseñas */
+.sp-gr__sum { display: flex; align-items: center; gap: 16px; margin-bottom: 16px; }
+.sp-gr__num {
+  font-family: var(--sp-head); font-weight: 800;
+  font-size: 3.2rem; line-height: 1; letter-spacing: -0.03em;
+  color: var(--sp-ivory);
+}
+.sp-gr__meta { display: flex; flex-direction: column; gap: 6px; }
+.sp-gr__count { font-size: 0.86rem; color: var(--sp-mute); }
+
+.sp-gr__track {
+  display: flex; gap: 10px;
+  list-style: none;
+  margin: 0 -20px; padding: 0 20px 2px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding: 0 20px;
+  scrollbar-width: none;
+}
+.sp-gr__track::-webkit-scrollbar { display: none; }
+.sp-gr__card {
+  flex: 0 0 84%;
+  scroll-snap-align: start;
+  display: flex; flex-direction: column; gap: 10px;
+  padding: 16px;
+  border-radius: 16px;
+  background: var(--sp-surface-2);
+  border: 1px solid var(--sp-line);
+}
+.sp-gr__who { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.sp-gr__who img, .sp-gr__ini {
+  width: 40px; height: 40px; flex: none;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.sp-gr__ini {
+  display: grid; place-items: center;
+  background: var(--sp-gold); color: #111;
+  font-family: var(--sp-head); font-weight: 800; font-size: 1rem;
+}
+.sp-gr__who > span { min-width: 0; }
+.sp-gr__who strong { display: block; font-family: var(--sp-head); font-size: 0.86rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sp-gr__who strong a { text-decoration: none; }
+.sp-gr__who small { display: block; font-size: 0.74rem; color: var(--sp-faint); }
+.sp-gr__text {
+  font-size: 0.9rem; line-height: 1.5; color: var(--sp-ivory);
+  display: -webkit-box; -webkit-line-clamp: 6; -webkit-box-orient: vertical; overflow: hidden;
+}
+.sp-gr__text.is-cut { cursor: pointer; }
+.sp-gr__text.is-open { -webkit-line-clamp: unset; display: block; }
+.sp-gr__more { margin-top: auto; font-size: 0.78rem; font-weight: 600; color: var(--sp-gold); text-decoration: none; }
+
+@media (min-width: 600px) { .sp-gr__card { flex-basis: 62%; } }
+@media (min-width: 960px) {
+  .sp-gr__track { margin: 0 -28px; padding: 0 28px 2px; scroll-padding: 0 28px; }
+  .sp-gr__card { flex-basis: 46%; }
+}

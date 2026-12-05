@@ -190,6 +190,93 @@
     });
   }
 
+  // ---- Reseñas REALES de Google (api/resenas.js) ----
+  // Solo se muestra lo que devuelve Google. Si la sucursal no tiene placeId,
+  // falta la clave o no hay reseñas, la página se queda con la invitación a
+  // dejar reseña y no aparece ninguna calificación.
+  function escapar(t) {
+    return String(t).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function svgEstrella() { return '<svg class="sp-ico" aria-hidden="true"><use href="#i-star"/></svg>'; }
+  function estrellas(valor, clase) {
+    var cinco = svgEstrella() + svgEstrella() + svgEstrella() + svgEstrella() + svgEstrella();
+    var pct = Math.max(0, Math.min(100, (valor / 5) * 100));
+    return '<span class="sp-stars-v ' + (clase || '') + '" aria-hidden="true">' +
+      '<span class="sp-stars-v__base">' + cinco + '</span>' +
+      '<span class="sp-stars-v__fill" style="width:' + pct.toFixed(1) + '%">' + cinco + '</span></span>';
+  }
+  function numero(v, dec) {
+    try { return v.toLocaleString('es-PA', { minimumFractionDigits: dec, maximumFractionDigits: dec }); }
+    catch (e) { return dec ? v.toFixed(dec) : String(v); }
+  }
+  function cuantas(n) { return numero(n, 0) + (n === 1 ? ' reseña' : ' reseñas'); }
+
+  function pintarResenas(g) {
+    var chip = document.querySelector('[data-sp-rating]');
+    var sec = document.getElementById('opiniones');
+    var hay = g && typeof g.calificacion === 'number' && g.total > 0;
+    if (!hay) {
+      if (chip) chip.remove();
+      if (sec) sec.remove();
+      return;
+    }
+    var nota = numero(g.calificacion, 1);
+
+    if (chip) {
+      chip.innerHTML = estrellas(g.calificacion) + '<strong>' + nota + '</strong><span>(' + numero(g.total, 0) + ') en Google</span>';
+      chip.setAttribute('aria-label', 'Calificación ' + nota + ' de 5 en Google, ' + cuantas(g.total) + '. Ver reseñas');
+      chip.classList.remove('is-loading');
+    }
+    if (!sec) return;
+
+    var tarjetas = (g.resenas || []).map(function (r) {
+      var inicial = escapar((r.autor || '?').trim().charAt(0).toUpperCase());
+      var avatar = r.foto
+        ? '<img src="' + escapar(r.foto) + '" alt="" width="40" height="40" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement(\'span\'),{className:\'sp-gr__ini\',textContent:\'' + inicial + '\'}))">'
+        : '<span class="sp-gr__ini">' + inicial + '</span>';
+      var nombre = r.autorUrl
+        ? '<a href="' + escapar(r.autorUrl) + '" target="_blank" rel="noopener">' + escapar(r.autor) + '</a>'
+        : escapar(r.autor);
+      return '<li class="sp-gr__card">' +
+        '<div class="sp-gr__who">' + avatar + '<span><strong>' + nombre + '</strong><small>' + escapar(r.cuando) + '</small></span></div>' +
+        '<div class="sp-gr__rate" role="img" aria-label="' + r.estrellas + ' de 5 estrellas">' + estrellas(r.estrellas, 'is-sm') + '</div>' +
+        '<p class="sp-gr__text">' + escapar(r.texto) + '</p>' +
+        (r.url ? '<a class="sp-gr__more" href="' + escapar(r.url) + '" target="_blank" rel="noopener">Ver en Google</a>' : '') +
+        '</li>';
+    }).join('');
+
+    sec.querySelector('[data-sp-opiniones]').innerHTML =
+      '<div class="sp-gr__sum">' +
+        '<span class="sp-gr__num">' + nota + '</span>' +
+        '<span class="sp-gr__meta">' + estrellas(g.calificacion, 'is-lg') +
+          '<span class="sp-gr__count">' + cuantas(g.total) + ' en Google</span></span>' +
+      '</div>' +
+      (tarjetas ? '<ul class="sp-gr__track" tabindex="0" aria-label="Reseñas recientes (desliza para ver más)">' + tarjetas + '</ul>' : '');
+    if (g.url) sec.querySelector('[data-sp-ver-todas]').href = g.url;
+    sec.hidden = false;
+
+    // Tocar una reseña larga la abre completa
+    sec.querySelectorAll('.sp-gr__text').forEach(function (p) {
+      if (p.scrollHeight <= p.clientHeight + 2) return;
+      p.classList.add('is-cut');
+      p.tabIndex = 0;
+      p.setAttribute('role', 'button');
+      p.setAttribute('aria-expanded', 'false');
+      function abrir() { p.classList.toggle('is-open'); p.setAttribute('aria-expanded', p.classList.contains('is-open') ? 'true' : 'false'); }
+      p.addEventListener('click', abrir);
+      p.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abrir(); } });
+    });
+  }
+
+  if (D.resenas && window.fetch) {
+    fetch(D.resenas, { headers: { Accept: 'application/json' } })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(pintarResenas)
+      .catch(function () { pintarResenas(null); });
+  }
+
   // ---- Galería: contador 1/5 ----
   document.querySelectorAll('.sp-gal').forEach(function (gal) {
     var track = gal.querySelector('.sp-gal__track');
