@@ -57,6 +57,8 @@
   <link rel="preload" as="font" type="font/woff2" href="fonts/montserrat-latin-variable.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="fonts/opensans-latin-variable.woff2" crossorigin>
   <!-- Estilos propios -->
+  <!-- Pantalla de las gafas: solo la primera vez que se entra al sitio en esta pestaña (ver js/main.js) -->
+  <script>try{sessionStorage.getItem('vp-intro')?document.documentElement.classList.add('vp-sin-intro'):sessionStorage.setItem('vp-intro','1')}catch(e){}</script>
   <link rel="stylesheet" href="css/styles.css">
 
   <title>Ópticas Visual Point Panamá | Expertos en Visión — 9 Sucursales</title>

@@ -43,7 +43,7 @@
       if (loader.classList.contains('loader-hidden')) { mo.disconnect(); listo(); }
     });
     mo.observe(loader, { attributes: true, attributeFilter: ['class'] });
-    setTimeout(listo, 4200); // por si acaso
+    setTimeout(listo, 2200); // por si acaso (la pantalla dura 1,6 s como máximo)
   })();
 
   // ---------------------------------------------

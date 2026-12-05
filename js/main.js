@@ -275,27 +275,34 @@
   }
 })();
 
-// ---- Preloader ----
+// ---- Preloader (pantalla de las gafas) ----
+// Sale solo la primera vez por pestaña (en las demás, el <head> pone
+// vp-sin-intro y el CSS la oculta). Se va cuando la página está lista:
+// mínimo 0,8 s (lo que tarda en dibujarse) y máximo 1,6 s.
 (function () {
   var loader = document.getElementById('page-loader');
   if (!loader) return;
 
-  function hideLoader() {
-    // Dar al menos 1.5s para que se vea la animación de las gafas
+  var hecho = false;
+  function quitar() {
+    if (hecho) return;
+    hecho = true;
+    loader.classList.add('loader-hidden'); // corporativo.js espera esta clase
     setTimeout(function () {
-      loader.classList.add('loader-hidden');
-      // Eliminar del DOM tras la transición para liberar memoria
-      loader.addEventListener('transitionend', function () {
-        if (loader.parentNode) loader.parentNode.removeChild(loader);
-      }, { once: true });
-    }, 1500);
+      if (loader.parentNode) loader.parentNode.removeChild(loader);
+    }, 400);
   }
 
-  if (document.readyState === 'complete') {
-    hideLoader();
-  } else {
-    window.addEventListener('load', hideLoader);
-    // Fallback máximo 3.5s para que no se quede bloqueado
-    setTimeout(hideLoader, 3500);
-  }
+  // Oculta (otra página de la misma visita o "reducir movimiento"): fuera ya
+  if (getComputedStyle(loader).display === 'none') { quitar(); return; }
+
+  var MINIMO = 800, MAXIMO = 1600;
+  var desde = window.performance && performance.now ? performance.now() : 0;
+  function cuandoEsteLista() { setTimeout(quitar, Math.max(0, MINIMO - desde)); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () {
+    desde = window.performance && performance.now ? performance.now() : MINIMO;
+    cuandoEsteLista();
+  });
+  else cuandoEsteLista();
+  setTimeout(quitar, Math.max(0, MAXIMO - desde));
 })();

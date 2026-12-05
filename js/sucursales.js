@@ -177,11 +177,12 @@ const SUCURSALES = [
   },
   {
     // Local a pie de calle (edificio con letrero propio), abierto desde oct 2026.
-    // PENDIENTE: horario y WhatsApp propio de la sucursal (mientras tanto, WhatsApp central).
+    // PENDIENTE: WhatsApp propio de la sucursal (mientras tanto, WhatsApp central).
+    // Horario confirmado por el usuario el 2026-12-05 (no mencionó el domingo: se puso cerrado).
     id: 9,
     nombre: 'Costa del Este',
     descripcion: 'Green Plaza, Av. Centenario, frente a Leonardo Pizza.',
-    horario: 'Escríbenos por WhatsApp para confirmar el horario.',
+    horario: 'Lun–Vie: 9:00 a.m – 7:00 p.m | Sáb: 9:00 a.m – 5:00 p.m | Dom: Cerrado',
     whatsapp: '50760964657',
     maps: 'https://maps.app.goo.gl/pAk8LXnZUUqg3zVq5',
     badge: '¡Nueva!',
@@ -190,8 +191,8 @@ const SUCURSALES = [
     zona: 'Ciudad de Panamá',
     lugar: 'Costa del Este',
     destino: '9.015088,-79.476425', // de la invitación de inauguración
-    horas: null, // PENDIENTE: horario de la sucursal
-    resena: '',
+    horas: { 'lun-vie': '09:00-19:00', sab: '09:00-17:00', dom: null },
+    resena: 'https://g.page/r/CZrh6Xh38FgUECE/review', // link oficial de Google para dejar reseña (2026-12-05)
     placeId: '',
     whatsappCentral: true, // usa el WhatsApp central mientras no tenga uno propio
     especial: ['Kids Zone para los más pequeños', 'Probador virtual de aros', 'Simulador de tratamientos en cristales'],
