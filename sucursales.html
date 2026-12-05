@@ -48,6 +48,7 @@
         "@type": "Optician",
         "branchOf": { "@id": "https://visualpointopticas.com/#organization" },
         "name": "Visual Point — Súpercentro El Dorado",
+        "url": "https://visualpointopticas.com/sucursal/el-dorado",
         "description": "Piso 1, frente a las escaleras mecánicas del cine, Súpercentro El Dorado.",
         "telephone": "+50768031895",
         "address": { "@type": "PostalAddress", "addressLocality": "El Dorado, Ciudad de Panamá", "addressCountry": "PA" },
@@ -60,6 +61,7 @@
         "@type": "Optician",
         "branchOf": { "@id": "https://visualpointopticas.com/#organization" },
         "name": "Visual Point — Altaplaza Mall",
+        "url": "https://visualpointopticas.com/sucursal/altaplaza",
         "description": "Planta baja de Altaplaza Mall, entre Swarovski y Félix.",
         "telephone": "+50761078544",
         "address": { "@type": "PostalAddress", "addressLocality": "Altaplaza Mall, Ciudad de Panamá", "addressCountry": "PA" },
@@ -72,6 +74,7 @@
         "@type": "Optician",
         "branchOf": { "@id": "https://visualpointopticas.com/#organization" },
         "name": "Visual Point — Albrook Mall (Pasillo Central)",
+        "url": "https://visualpointopticas.com/sucursal/albrook-central",
         "description": "Pasillo central de Albrook Mall, segundo piso, frente a Zara.",
         "telephone": "+50760911977",
         "address": { "@type": "PostalAddress", "addressLocality": "Albrook Mall, Ciudad de Panamá", "addressCountry": "PA" },
@@ -84,6 +87,7 @@
         "@type": "Optician",
         "branchOf": { "@id": "https://visualpointopticas.com/#organization" },
         "name": "Visual Point — Albrook Mall (Pasillo del Dinosaurio)",
+        "url": "https://visualpointopticas.com/sucursal/albrook-dinosaurio",
         "description": "Pasillo del Dinosaurio, Albrook Mall.",
         "telephone": "+50764254433",
         "address": { "@type": "PostalAddress", "addressLocality": "Albrook Mall, Ciudad de Panamá", "addressCountry": "PA" },
@@ -96,6 +100,7 @@
         "@type": "Optician",
         "branchOf": { "@id": "https://visualpointopticas.com/#organization" },
         "name": "Visual Point — Los Pueblos",
+        "url": "https://visualpointopticas.com/sucursal/los-pueblos",
         "description": "Entre el Súper 99 y Credichips, Los Pueblos.",
         "telephone": "+50761119098",
         "address": { "@type": "PostalAddress", "addressLocality": "Los Pueblos, Ciudad de Panamá", "addressCountry": "PA" },
@@ -107,6 +112,7 @@
         "@type": "Optician",
         "branchOf": { "@id": "https://visualpointopticas.com/#organization" },
         "name": "Visual Point — Westland Mall",
+        "url": "https://visualpointopticas.com/sucursal/westland",
         "description": "Westland Mall, planta baja: entrada 1, pasillo amarillo, al lado de la panadería Mambo, frente a Caja de Ahorros.",
         "telephone": "+50761495296",
         "address": { "@type": "PostalAddress", "streetAddress": "Westland Mall, Local PB-G12, Autopista Panamá–La Chorrera", "addressLocality": "Vista Alegre, Arraiján", "addressRegion": "Panamá Oeste", "addressCountry": "PA" }
@@ -115,6 +121,7 @@
         "@type": "Optician",
         "branchOf": { "@id": "https://visualpointopticas.com/#organization" },
         "name": "Visual Point — Los Andes",
+        "url": "https://visualpointopticas.com/sucursal/los-andes",
         "description": "Frente a la salida de la estación del metro, Los Andes.",
         "telephone": "+50761346538",
         "address": { "@type": "PostalAddress", "addressLocality": "Los Andes, Ciudad de Panamá", "addressCountry": "PA" },
@@ -126,6 +133,7 @@
         "@type": "Optician",
         "branchOf": { "@id": "https://visualpointopticas.com/#organization" },
         "name": "Visual Point — David, Chiriquí",
+        "url": "https://visualpointopticas.com/sucursal/david",
         "description": "Calle José Linton Navarro, al lado del Hotel Ciudad de David, frente a plaza Oteima.",
         "telephone": "+50760735877",
         "address": { "@type": "PostalAddress", "addressLocality": "David", "addressRegion": "Chiriquí", "addressCountry": "PA" },
@@ -138,6 +146,7 @@
         "@type": "Optician",
         "branchOf": { "@id": "https://visualpointopticas.com/#organization" },
         "name": "Visual Point — Costa del Este",
+        "url": "https://visualpointopticas.com/sucursal/costa-del-este",
         "description": "Green Plaza, Av. Centenario, frente a Leonardo Pizza, Costa del Este.",
         "image": "https://visualpointopticas.com/images/sucursales/costa-del-este-1.webp",
         "address": { "@type": "PostalAddress", "streetAddress": "Green Plaza, Av. Centenario", "addressLocality": "Costa del Este, Ciudad de Panamá", "addressCountry": "PA" },
@@ -156,6 +165,7 @@
   <link rel="preload" as="font" type="font/woff2" href="fonts/opensans-latin-variable.woff2" crossorigin>
   <!-- Estilos propios -->
   <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/directorio.css">
 
   <title>Nuestras Sucursales | Ópticas Visual Point Panamá</title>
 </head>
@@ -268,8 +278,8 @@
           </p>
 
           <div class="hero__actions" data-aos="fade-up" data-aos-delay="300">
-            <a href="#mapa-sucursales" class="btn btn--primary">
-              Ver mapa &nbsp;<i class="fas fa-map-location-dot"></i>
+            <a href="#lista-sucursales" class="btn btn--primary" data-sx-cerca-hero>
+              <i class="fas fa-location-dot"></i>&nbsp; La más cercana a mí
             </a>
             <a href="#lista-sucursales" class="btn btn--secondary">
               <i class="fas fa-list"></i>&nbsp; Ver todas
@@ -286,54 +296,248 @@
     </section>
 
     <!-- ================================================
-         MAPA INTERACTIVO
+         DIRECTORIO — cada tarjeta lleva al perfil de la
+         sucursal (sucursal/<slug>). Filtros, "Abierta ahora",
+         "Más cercana a mí" y mapa: js/directorio.js
     ================================================ -->
-    <section class="section map-preview-section" id="mapa-sucursales" aria-labelledby="mapa-titulo">
+    <section class="section sx" id="lista-sucursales" aria-labelledby="lista-titulo">
       <div class="container">
-        <div class="section-header">
-          <h2 id="mapa-titulo" class="section-title" data-aos="fade-up">Ubícanos en el Mapa</h2>
-          <p data-aos="fade-up" data-aos-delay="100">
-            Explora nuestras 9 sucursales y elige la más cercana a ti.
-          </p>
-        </div>
+      <!-- directorio de sucursales (lo escribe herramientas/generar-sucursales.js desde js/sucursales.js: no editar a mano) -->
+      <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+        <symbol id="sx-i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+        <symbol id="sx-i-list" viewBox="0 0 24 24"><path d="M3 5h.01"/><path d="M3 12h.01"/><path d="M3 19h.01"/><path d="M8 5h13"/><path d="M8 12h13"/><path d="M8 19h13"/></symbol>
+        <symbol id="sx-i-locate-fixed" viewBox="0 0 24 24"><line x1="2" x2="5" y1="12" y2="12"/><line x1="19" x2="22" y1="12" y2="12"/><line x1="12" x2="12" y1="2" y2="5"/><line x1="12" x2="12" y1="19" y2="22"/><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="3"/></symbol>
+        <symbol id="sx-i-map" viewBox="0 0 24 24"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/></symbol>
+        <symbol id="sx-i-map-pin" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol>
+        <symbol id="sx-i-lentes" viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-linecap="round"><circle cx="33" cy="52" r="16" stroke-width="7"/><circle cx="67" cy="52" r="16" stroke-width="7"/><path d="M49 48 Q50 42 51 48" stroke-width="6"/><path d="M17 50 L11 46" stroke-width="6"/><path d="M83 50 L89 46" stroke-width="6"/></g></symbol>
+      </svg>
+      <div class="section-header">
+        <p class="sx-eyebrow">Directorio</p>
+        <h2 id="lista-titulo" class="section-title">Elige tu sucursal</h2>
+        <p>Toca cualquiera para ver su perfil: cómo llegar, horario de hoy, WhatsApp directo y reseñas.</p>
+      </div>
 
-        <div class="map-embed-col" style="max-width:960px;margin:2.5rem auto 0;" data-aos="fade-up" data-aos-delay="150">
-          <div class="map-embed-frame" style="height:460px;">
-            <div class="map-frame-corner map-frame-corner--tl"></div>
-            <div class="map-frame-corner map-frame-corner--br"></div>
-            <div id="vp-map" style="width:100%;height:100%;border-radius:var(--radius-lg);"
-                 aria-label="Mapa interactivo con las 9 sucursales de Visual Point Panamá">
-              <div class="map-loading-placeholder">
-                <i class="fas fa-map-location-dot"></i>
-                <span>Cargando mapa…</span>
-              </div>
-            </div>
-          </div>
-          <div class="map-badge">
-            <i class="fas fa-map-marker-alt"></i>
-            <span>9 Sucursales</span>
-          </div>
+      <div class="sx-tools" data-sx-tools hidden>
+        <div class="sx-chips" role="group" aria-label="Filtrar por zona">
+          <button type="button" class="sx-chip" aria-pressed="true" data-sx-region="">Todas <span>9</span></button>
+          <button type="button" class="sx-chip" aria-pressed="false" data-sx-region="panama">Ciudad de Panamá <span>7</span></button>
+          <button type="button" class="sx-chip" aria-pressed="false" data-sx-region="oeste">Panamá Oeste <span>1</span></button>
+          <button type="button" class="sx-chip" aria-pressed="false" data-sx-region="chiriqui">Chiriquí <span>1</span></button>
+        </div>
+        <div class="sx-tools__acc">
+          <button type="button" class="sx-chip sx-chip--abiertas" aria-pressed="false" data-sx-abiertas hidden><span class="sx-dot" aria-hidden="true"></span>Abiertas ahora</button>
+          <button type="button" class="sx-cerca" aria-pressed="false" data-sx-cerca hidden><svg class="sx-ico" aria-hidden="true"><use href="#sx-i-locate-fixed"/></svg><span data-sx-cerca-txt>Más cercana a mí</span></button>
         </div>
       </div>
-    </section>
+      <p class="sx-aviso" data-sx-aviso role="status" aria-live="polite"></p>
 
-    <!-- ================================================
-         GRID DE SUCURSALES — datos reales via sucursales.js
-    ================================================ -->
-    <section class="section section--dark" id="lista-sucursales" aria-labelledby="lista-titulo">
-      <div class="container">
-        <div class="section-header">
-          <h2 id="lista-titulo" class="section-title" style="color:#fff;" data-aos="fade-up">
-            Todas Nuestras Sucursales
-          </h2>
-          <p style="color:rgba(255,255,255,0.55);" data-aos="fade-up" data-aos-delay="100">
-            Horarios, ubicación exacta y contacto directo por WhatsApp de cada sucursal.
-          </p>
+      <div class="sx-layout" data-vista="lista">
+        <ol class="sx-list" data-sx-lista>
+      <li class="sx-item sx-item--foto" data-slug="costa-del-este" data-region="panama" data-num="01"
+          data-lat="9.015088" data-lng="-79.476425" data-semana=""
+          data-nombre="Costa del Este" data-donde="Green Plaza, Av. Centenario, frente a Leonardo Pizza.">
+        <a class="sx-card" href="sucursal/costa-del-este">
+          <span class="sx-card__foto"><img src="images/sucursales/costa-del-este-1.webp" alt="" width="960" height="720" loading="lazy" decoding="async"></span>
+          <span class="sx-card__body">
+            <span class="sx-card__word" aria-hidden="true">COSTA DEL ESTE</span>
+            <span class="sx-card__top">
+              <span class="sx-card__mark" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="#sx-i-lentes"/></svg></span>
+              <span class="sx-card__badge">¡Nueva!</span>
+              <span class="sx-card__num" aria-hidden="true">01</span>
+            </span>
+            <span class="sx-card__zona">Ciudad de Panamá</span>
+            <h3 class="sx-card__name">Costa del Este</h3>
+            <span class="sx-card__where"><svg class="sx-ico" aria-hidden="true"><use href="#sx-i-map-pin"/></svg><span>Green Plaza, Av. Centenario, frente a Leonardo Pizza.</span></span>
+            <span class="sx-card__estado is-cargando" data-sx-estado>&nbsp;</span>
+            <span class="sx-card__foot">
+              <span class="sx-card__dist" data-sx-dist hidden></span>
+              <span class="sx-card__cta">Ver sucursal <svg class="sx-ico" aria-hidden="true"><use href="#sx-i-arrow-right"/></svg></span>
+            </span>
+          </span>
+        </a>
+      </li>
+      <li class="sx-item" data-slug="el-dorado" data-region="panama" data-num="02"
+          data-lat="9.0095" data-lng="-79.5345" data-semana="[[&quot;10:00&quot;,&quot;19:00&quot;],[&quot;10:00&quot;,&quot;19:00&quot;],[&quot;10:00&quot;,&quot;19:00&quot;],[&quot;10:00&quot;,&quot;19:00&quot;],[&quot;10:00&quot;,&quot;19:00&quot;],[&quot;10:00&quot;,&quot;19:00&quot;],[&quot;11:00&quot;,&quot;18:00&quot;]]"
+          data-nombre="Súpercentro El Dorado" data-donde="Piso 1, frente a las escaleras mecánicas del cine. Sector nuevo.">
+        <a class="sx-card" href="sucursal/el-dorado">
+          <span class="sx-card__body">
+            <span class="sx-card__word" aria-hidden="true">EL DORADO</span>
+            <span class="sx-card__top">
+              <span class="sx-card__mark" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="#sx-i-lentes"/></svg></span>
+              <span class="sx-card__num" aria-hidden="true">02</span>
+            </span>
+            <span class="sx-card__zona">Ciudad de Panamá</span>
+            <h3 class="sx-card__name">Súpercentro El Dorado</h3>
+            <span class="sx-card__where"><svg class="sx-ico" aria-hidden="true"><use href="#sx-i-map-pin"/></svg><span>Piso 1, frente a las escaleras mecánicas del cine. Sector nuevo.</span></span>
+            <span class="sx-card__estado is-cargando" data-sx-estado>&nbsp;</span>
+            <span class="sx-card__foot">
+              <span class="sx-card__dist" data-sx-dist hidden></span>
+              <span class="sx-card__cta">Ver sucursal <svg class="sx-ico" aria-hidden="true"><use href="#sx-i-arrow-right"/></svg></span>
+            </span>
+          </span>
+        </a>
+      </li>
+      <li class="sx-item" data-slug="altaplaza" data-region="panama" data-num="03"
+          data-lat="9.0288" data-lng="-79.5343" data-semana="[[&quot;11:00&quot;,&quot;20:00&quot;],[&quot;11:00&quot;,&quot;20:00&quot;],[&quot;11:00&quot;,&quot;20:00&quot;],[&quot;11:00&quot;,&quot;20:00&quot;],[&quot;11:00&quot;,&quot;20:00&quot;],[&quot;11:00&quot;,&quot;20:00&quot;],[&quot;11:00&quot;,&quot;19:00&quot;]]"
+          data-nombre="Altaplaza Mall" data-donde="Planta baja, entre Swarovski y Félix.">
+        <a class="sx-card" href="sucursal/altaplaza">
+          <span class="sx-card__body">
+            <span class="sx-card__word" aria-hidden="true">ALTAPLAZA</span>
+            <span class="sx-card__top">
+              <span class="sx-card__mark" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="#sx-i-lentes"/></svg></span>
+              <span class="sx-card__num" aria-hidden="true">03</span>
+            </span>
+            <span class="sx-card__zona">Ciudad de Panamá</span>
+            <h3 class="sx-card__name">Altaplaza Mall</h3>
+            <span class="sx-card__where"><svg class="sx-ico" aria-hidden="true"><use href="#sx-i-map-pin"/></svg><span>Planta baja, entre Swarovski y Félix.</span></span>
+            <span class="sx-card__estado is-cargando" data-sx-estado>&nbsp;</span>
+            <span class="sx-card__foot">
+              <span class="sx-card__dist" data-sx-dist hidden></span>
+              <span class="sx-card__cta">Ver sucursal <svg class="sx-ico" aria-hidden="true"><use href="#sx-i-arrow-right"/></svg></span>
+            </span>
+          </span>
+        </a>
+      </li>
+      <li class="sx-item" data-slug="albrook-central" data-region="panama" data-num="04"
+          data-lat="8.9746" data-lng="-79.5523" data-semana="[[&quot;10:00&quot;,&quot;19:00&quot;],[&quot;10:00&quot;,&quot;19:00&quot;],[&quot;10:00&quot;,&quot;19:00&quot;],[&quot;10:00&quot;,&quot;19:00&quot;],[&quot;10:00&quot;,&quot;19:00&quot;],[&quot;10:00&quot;,&quot;19:00&quot;],[&quot;11:00&quot;,&quot;18:00&quot;]]"
+          data-nombre="Albrook Mall — Pasillo Central" data-donde="Pasillo central, segundo piso, frente a Zara.">
+        <a class="sx-card" href="sucursal/albrook-central">
+          <span class="sx-card__body">
+            <span class="sx-card__word" aria-hidden="true">ALBROOK</span>
+            <span class="sx-card__top">
+              <span class="sx-card__mark" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="#sx-i-lentes"/></svg></span>
+              <span class="sx-card__badge">Albrook #1</span>
+              <span class="sx-card__num" aria-hidden="true">04</span>
+            </span>
+            <span class="sx-card__zona">Ciudad de Panamá</span>
+            <h3 class="sx-card__name">Albrook Mall<span class="sx-card__sub">Pasillo Central</span></h3>
+            <span class="sx-card__where"><svg class="sx-ico" aria-hidden="true"><use href="#sx-i-map-pin"/></svg><span>Pasillo central, segundo piso, frente a Zara.</span></span>
+            <span class="sx-card__estado is-cargando" data-sx-estado>&nbsp;</span>
+            <span class="sx-card__foot">
+              <span class="sx-card__dist" data-sx-dist hidden></span>
+              <span class="sx-card__cta">Ver sucursal <svg class="sx-ico" aria-hidden="true"><use href="#sx-i-arrow-right"/></svg></span>
+            </span>
+          </span>
+        </a>
+      </li>
+      <li class="sx-item" data-slug="albrook-dinosaurio" data-region="panama" data-num="05"
+          data-lat="8.9742" data-lng="-79.5519" data-semana="[[&quot;10:00&quot;,&quot;19:00&quot;],[&quot;10:00&quot;,&quot;19:00&quot;],[&quot;10:00&quot;,&quot;19:00&quot;],[&quot;10:00&quot;,&quot;19:00&quot;],[&quot;10:00&quot;,&quot;19:00&quot;],[&quot;10:00&quot;,&quot;19:00&quot;],[&quot;11:00&quot;,&quot;18:00&quot;]]"
+          data-nombre="Albrook Mall — Pasillo del Dinosaurio" data-donde="Por el pasillo Dinosaurio.">
+        <a class="sx-card" href="sucursal/albrook-dinosaurio">
+          <span class="sx-card__body">
+            <span class="sx-card__word" aria-hidden="true">ALBROOK</span>
+            <span class="sx-card__top">
+              <span class="sx-card__mark" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="#sx-i-lentes"/></svg></span>
+              <span class="sx-card__badge">Albrook #2</span>
+              <span class="sx-card__num" aria-hidden="true">05</span>
+            </span>
+            <span class="sx-card__zona">Ciudad de Panamá</span>
+            <h3 class="sx-card__name">Albrook Mall<span class="sx-card__sub">Pasillo del Dinosaurio</span></h3>
+            <span class="sx-card__where"><svg class="sx-ico" aria-hidden="true"><use href="#sx-i-map-pin"/></svg><span>Por el pasillo Dinosaurio.</span></span>
+            <span class="sx-card__estado is-cargando" data-sx-estado>&nbsp;</span>
+            <span class="sx-card__foot">
+              <span class="sx-card__dist" data-sx-dist hidden></span>
+              <span class="sx-card__cta">Ver sucursal <svg class="sx-ico" aria-hidden="true"><use href="#sx-i-arrow-right"/></svg></span>
+            </span>
+          </span>
+        </a>
+      </li>
+      <li class="sx-item" data-slug="los-pueblos" data-region="panama" data-num="06"
+          data-lat="9.0465" data-lng="-79.4493" data-semana="[[&quot;09:00&quot;,&quot;18:00&quot;],[&quot;09:00&quot;,&quot;18:00&quot;],[&quot;09:00&quot;,&quot;18:00&quot;],[&quot;09:00&quot;,&quot;18:00&quot;],[&quot;09:00&quot;,&quot;18:00&quot;],[&quot;09:00&quot;,&quot;18:00&quot;],null]"
+          data-nombre="Los Pueblos" data-donde="Entre el Súper 99 y Credichips.">
+        <a class="sx-card" href="sucursal/los-pueblos">
+          <span class="sx-card__body">
+            <span class="sx-card__word" aria-hidden="true">LOS PUEBLOS</span>
+            <span class="sx-card__top">
+              <span class="sx-card__mark" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="#sx-i-lentes"/></svg></span>
+              <span class="sx-card__num" aria-hidden="true">06</span>
+            </span>
+            <span class="sx-card__zona">Ciudad de Panamá</span>
+            <h3 class="sx-card__name">Los Pueblos</h3>
+            <span class="sx-card__where"><svg class="sx-ico" aria-hidden="true"><use href="#sx-i-map-pin"/></svg><span>Entre el Súper 99 y Credichips.</span></span>
+            <span class="sx-card__estado is-cargando" data-sx-estado>&nbsp;</span>
+            <span class="sx-card__foot">
+              <span class="sx-card__dist" data-sx-dist hidden></span>
+              <span class="sx-card__cta">Ver sucursal <svg class="sx-ico" aria-hidden="true"><use href="#sx-i-arrow-right"/></svg></span>
+            </span>
+          </span>
+        </a>
+      </li>
+      <li class="sx-item" data-slug="los-andes" data-region="panama" data-num="07"
+          data-lat="9.0494" data-lng="-79.5086" data-semana="[[&quot;09:30&quot;,&quot;18:00&quot;],[&quot;09:30&quot;,&quot;18:00&quot;],[&quot;09:30&quot;,&quot;18:00&quot;],[&quot;09:30&quot;,&quot;18:00&quot;],[&quot;09:30&quot;,&quot;18:00&quot;],[&quot;09:30&quot;,&quot;18:00&quot;],null]"
+          data-nombre="Los Andes" data-donde="Frente a la salida de la estación del metro.">
+        <a class="sx-card" href="sucursal/los-andes">
+          <span class="sx-card__body">
+            <span class="sx-card__word" aria-hidden="true">LOS ANDES</span>
+            <span class="sx-card__top">
+              <span class="sx-card__mark" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="#sx-i-lentes"/></svg></span>
+              <span class="sx-card__num" aria-hidden="true">07</span>
+            </span>
+            <span class="sx-card__zona">San Miguelito, Panamá</span>
+            <h3 class="sx-card__name">Los Andes</h3>
+            <span class="sx-card__where"><svg class="sx-ico" aria-hidden="true"><use href="#sx-i-map-pin"/></svg><span>Frente a la salida de la estación del metro.</span></span>
+            <span class="sx-card__estado is-cargando" data-sx-estado>&nbsp;</span>
+            <span class="sx-card__foot">
+              <span class="sx-card__dist" data-sx-dist hidden></span>
+              <span class="sx-card__cta">Ver sucursal <svg class="sx-ico" aria-hidden="true"><use href="#sx-i-arrow-right"/></svg></span>
+            </span>
+          </span>
+        </a>
+      </li>
+      <li class="sx-item" data-slug="westland" data-region="oeste" data-num="08"
+          data-lat="8.9295" data-lng="-79.6975" data-semana=""
+          data-nombre="Westland Mall" data-donde="Entrada 1, pasillo amarillo, al lado de la panadería Mambo, frente a Caja de Ahorros.">
+        <a class="sx-card" href="sucursal/westland">
+          <span class="sx-card__body">
+            <span class="sx-card__word" aria-hidden="true">WESTLAND</span>
+            <span class="sx-card__top">
+              <span class="sx-card__mark" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="#sx-i-lentes"/></svg></span>
+              <span class="sx-card__badge">Antes en Costa Verde</span>
+              <span class="sx-card__num" aria-hidden="true">08</span>
+            </span>
+            <span class="sx-card__zona">Arraiján, Panamá Oeste</span>
+            <h3 class="sx-card__name">Westland Mall</h3>
+            <span class="sx-card__where"><svg class="sx-ico" aria-hidden="true"><use href="#sx-i-map-pin"/></svg><span>Entrada 1, pasillo amarillo, al lado de la panadería Mambo, frente a Caja de Ahorros.</span></span>
+            <span class="sx-card__estado is-cargando" data-sx-estado>&nbsp;</span>
+            <span class="sx-card__foot">
+              <span class="sx-card__dist" data-sx-dist hidden></span>
+              <span class="sx-card__cta">Ver sucursal <svg class="sx-ico" aria-hidden="true"><use href="#sx-i-arrow-right"/></svg></span>
+            </span>
+          </span>
+        </a>
+      </li>
+      <li class="sx-item" data-slug="david" data-region="chiriqui" data-num="09"
+          data-lat="8.4292" data-lng="-82.4254" data-semana="[[&quot;09:00&quot;,&quot;18:00&quot;],[&quot;09:00&quot;,&quot;18:00&quot;],[&quot;09:00&quot;,&quot;18:00&quot;],[&quot;09:00&quot;,&quot;18:00&quot;],[&quot;09:00&quot;,&quot;18:00&quot;],[&quot;09:00&quot;,&quot;15:00&quot;],null]"
+          data-nombre="David, Chiriquí" data-donde="Calle José Linton Navarro, al lado del Hotel Ciudad de David, frente a plaza Oteima.">
+        <a class="sx-card" href="sucursal/david">
+          <span class="sx-card__body">
+            <span class="sx-card__word" aria-hidden="true">DAVID</span>
+            <span class="sx-card__top">
+              <span class="sx-card__mark" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="#sx-i-lentes"/></svg></span>
+              <span class="sx-card__num" aria-hidden="true">09</span>
+            </span>
+            <span class="sx-card__zona">David, Chiriquí</span>
+            <h3 class="sx-card__name">David</h3>
+            <span class="sx-card__where"><svg class="sx-ico" aria-hidden="true"><use href="#sx-i-map-pin"/></svg><span>Calle José Linton Navarro, al lado del Hotel Ciudad de David, frente a plaza Oteima.</span></span>
+            <span class="sx-card__estado is-cargando" data-sx-estado>&nbsp;</span>
+            <span class="sx-card__foot">
+              <span class="sx-card__dist" data-sx-dist hidden></span>
+              <span class="sx-card__cta">Ver sucursal <svg class="sx-ico" aria-hidden="true"><use href="#sx-i-arrow-right"/></svg></span>
+            </span>
+          </span>
+        </a>
+      </li>
+        </ol>
+        <div class="sx-mapcol" data-sx-mapcol hidden>
+          <div class="sx-map" id="sx-mapa" role="region" aria-label="Mapa de las sucursales de Visual Point"><p class="sx-map__msg">Cargando mapa…</p></div>
+          <button type="button" class="sx-map__salto" data-sx-salto hidden></button>
         </div>
+      </div>
+      <p class="sx-vacio" data-sx-vacio hidden>No hay sucursales abiertas ahora con ese filtro.
+        <a href="https://wa.me/50760964657?text=Hola%2C%20%C2%BFqu%C3%A9%20sucursal%20de%20Visual%20Point%20est%C3%A1%20abierta%20ahora%3F" target="_blank" rel="noopener noreferrer">Escríbenos por WhatsApp</a> y te respondemos.</p>
 
-        <div id="sucursales-grid" class="grid-4" style="margin-top:2.5rem;gap:1.5rem;">
-          <!-- Las 9 tarjetas se generan dinámicamente desde js/sucursales.js -->
-        </div>
+      <button type="button" class="sx-flot" data-sx-flot hidden><svg class="sx-ico" aria-hidden="true"><use href="#sx-i-map"/></svg><svg class="sx-ico" aria-hidden="true"><use href="#sx-i-list"/></svg><span data-sx-flot-txt>Ver mapa</span></button>
+      <!-- /directorio de sucursales -->
       </div>
     </section>
 
@@ -475,7 +679,7 @@
 
   <!-- Scripts -->
   <script src="js/menu.js"></script>
-  <script src="js/sucursales.js"></script>
+  <script src="js/directorio.js"></script>
   <script src="js/main.js"></script>
   <!-- Tema navideño: se activa solo del 1 dic al 6 ene (ver js/navidad.js) -->
   <script src="js/navidad.js" defer></script>

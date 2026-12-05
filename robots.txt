@@ -6,5 +6,7 @@ Disallow: /presentacion-vpp.html
 Disallow: /presentacion-vpp
 Disallow: /programa-empresarial.html
 Disallow: /programa-empresarial$
+Disallow: /api/
+Disallow: /herramientas/
 
 Sitemap: https://visualpointopticas.com/sitemap.xml
