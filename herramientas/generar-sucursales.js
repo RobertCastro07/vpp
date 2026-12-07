@@ -159,14 +159,16 @@ function pagina(s, todas) {
   const waze = esCoord
     ? `https://waze.com/ul?ll=${s.destino}&navigate=yes`
     : `https://waze.com/ul?q=${encodeURIComponent(s.destino)}&navigate=yes`;
+  const fichaGoogle = placeId ? `https://www.google.com/maps/place/?q=place_id:${placeId}` : '';
+  // Ficha de la sucursal en Google Maps: la del placeId o el link de "Compartir" de Google
+  // (maps.app.goo.gl, g.co/kgs, share.google). Sin ficha, los botones abren la ruta hacia `destino`.
+  const fichaMaps = fichaGoogle || (FICHA.test(s.maps) ? s.maps : '');
   // Reseña: enlace del Perfil de Negocio → formulario armado con el placeId → ficha o búsqueda en Maps
   const resena = s.resena
     || (placeId ? `https://search.google.com/local/writereview?placeid=${placeId}` : '')
-    || (/goo\.gl|google\.[a-z.]+\/maps\/place/.test(s.maps)
-      ? s.maps
-      : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('Visual Point ' + nombreSeo + ' Panamá')}`);
+    || fichaMaps
+    || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('Visual Point ' + nombreSeo + ' Panamá')}`;
   const resenaDirecta = !!(s.resena || placeId);
-  const fichaGoogle = placeId ? `https://www.google.com/maps/place/?q=place_id:${placeId}` : '';
 
   // Albrook: enlace a la otra sucursal del mismo mall
   const gemela = sub ? todas.find((o) => o !== s && o.nombre.split(' — ')[0] === base) : null;
@@ -198,7 +200,7 @@ function pagina(s, todas) {
           addressCountry: 'PA',
         },
         ...(esCoord ? { geo: { '@type': 'GeoCoordinates', latitude: +s.destino.split(',')[0], longitude: +s.destino.split(',')[1] } } : {}),
-        hasMap: fichaGoogle || (/goo\.gl|maps/.test(s.maps) ? s.maps : gmaps),
+        hasMap: fichaMaps || gmaps,
         ...(sem ? {
           openingHoursSpecification: grupos(sem).filter((g) => g.v).map((g) => ({
             '@type': 'OpeningHoursSpecification',
@@ -419,7 +421,7 @@ function pagina(s, todas) {
         <div class="sp-sec__head"><span class="sp-sec__icon">${ico('route')}</span><h2 id="t-llegar">Cómo llegar</h2></div>
         <div class="sp-map">
           <div class="sp-map__ph" aria-hidden="true">${ico('map-pin')}Cargando mapa…</div>
-          <a class="sp-map__ver" href="${gmaps}" target="_blank" rel="noopener" data-sp-mapa="${esc(mapaEmbed)}" data-sp-mapa-titulo="Mapa de ${MARCA} — ${esc(nombreSeo)}">
+          <a class="sp-map__ver" href="${fichaMaps || gmaps}" target="_blank" rel="noopener" data-sp-mapa="${esc(mapaEmbed)}" data-sp-mapa-titulo="Mapa de ${MARCA} — ${esc(nombreSeo)}">
             <span class="sp-map__calles" aria-hidden="true"></span>
             <span class="sp-map__pin" aria-hidden="true">${ico('map-pin')}</span>
             <span class="sp-map__cta">${ico('map')}Ver el mapa aquí</span>
@@ -427,7 +429,7 @@ function pagina(s, todas) {
           </a>
         </div>${pasos}
         <div class="sp-btns">
-          <a class="sp-btn sp-btn--light" href="${gmaps}" target="_blank" rel="noopener">${ico('map-pin')} Google Maps</a>
+          <a class="sp-btn sp-btn--light" href="${fichaMaps || gmaps}" target="_blank" rel="noopener">${ico('map-pin')} Google Maps</a>
           <a class="sp-btn" href="${waze}" target="_blank" rel="noopener">${ico('waze')} Waze</a>
         </div>${gemelaHtml}
       </section>
@@ -702,6 +704,11 @@ function actualizarDirectorio(sucursales) {
   fs.writeFileSync(archivo, html.replace(re, (_, a, b) => `${a}\n      ${directorio(sucursales).trim()}\n      ${b}`));
 }
 
+// Ficha de la sucursal en Google Maps: el link de "Compartir" de Google, sin parámetros
+// (quitar el "?g_st=…" que agrega WhatsApp). Los "maps.google.com/?q=…" son solo búsquedas.
+const FICHA = /^https:\/\/(maps\.app\.goo\.gl|g\.co\/kgs|share\.google)\/[A-Za-z0-9_-]+$/;
+const BUSQUEDA = /^https:\/\/maps\.google\.com\/\?q=[^\s"'<>]+$/;
+
 // ID de lugar de Google: el campo placeId o, si no, el que trae el link de reseña
 // (los links "…/local/writereview?placeid=ChIJ…" lo llevan adentro; los g.page/r/… no).
 function idLugar(s) {
@@ -744,6 +751,19 @@ for (const s of sucursales) {
   if (!s.slug || !/^[a-z0-9-]+$/.test(s.slug)) throw new Error(`Sucursal ${s.id}: slug no válido`);
   if (slugs.has(s.slug)) throw new Error(`Slug repetido: ${s.slug}`);
   slugs.add(s.slug);
+  if (s.maps && !FICHA.test(s.maps) && !BUSQUEDA.test(s.maps)) {
+    throw new Error(`${s.slug}: el link de maps tiene que ser el de "Compartir" de Google (https://maps.app.goo.gl/…, https://g.co/kgs/… o https://share.google/…), sin "?g_st=…"`);
+  }
+}
+// Que un link de Google no quede en dos sucursales (p. ej. las dos de Albrook)
+for (const campo of ['resena', 'maps']) {
+  const vistos = new Map();
+  for (const s of sucursales) {
+    const v = s[campo];
+    if (!v || (campo === 'maps' && !FICHA.test(v))) continue;
+    if (vistos.has(v)) throw new Error(`El mismo link de ${campo} está en ${vistos.get(v)} y en ${s.slug}`);
+    vistos.set(v, s.slug);
+  }
 }
 const dir = path.join(RAIZ, 'sucursal');
 fs.mkdirSync(dir, { recursive: true });

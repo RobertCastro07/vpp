@@ -15,7 +15,11 @@
                 NO cambiarlo después de imprimir los QR.
      zona     → ciudad o distrito que se muestra bajo el nombre.
      lugar    → a dónde llegar ("Llega a …"); descripcion = cómo encontrarnos ahí.
-     destino  → lo que se busca en Google Maps / Waze / el mapa (texto o "lat,lng").
+     destino  → lo que se busca en Waze y en el mapa del perfil (texto o "lat,lng").
+     maps     → ficha de la sucursal en Google Maps: el link de "Compartir" de Google
+                (https://maps.app.goo.gl/…, https://g.co/kgs/… o https://share.google/…,
+                sin el "?g_st=…" que agrega WhatsApp). Con él, el botón "Google Maps"
+                del perfil abre la ficha exacta; sin él, la ruta hacia `destino`.
      coords   → [lat, lng] del pin en el mapa de sucursales.html y para
                 "Más cercana a mí" (ordena por distancia en línea recta).
      horas    → horario estructurado (24 h). Claves: lun, mar, mie, jue, vie, sab,
@@ -44,14 +48,14 @@ const SUCURSALES = [
     descripcion: 'Piso 1, frente a las escaleras mecánicas del cine. Sector nuevo.',
     horario: 'Lun–Sáb: 10:00 a.m – 7:00 p.m | Dom: 11:00 a.m – 6:00 p.m',
     whatsapp: '50768031895',
-    maps: 'https://maps.google.com/?q=Supercentro+El+Dorado+Panama',
+    maps: 'https://g.co/kgs/P4YQmc', // ficha de Google de la sucursal (link del usuario, 2026-12-07)
     slug: 'el-dorado',
     coords: [9.0095, -79.5345],
     zona: 'Ciudad de Panamá',
     lugar: 'Súpercentro El Dorado',
     destino: 'Supercentro El Dorado, Panamá',
     horas: { 'lun-sab': '10:00-19:00', dom: '11:00-18:00' },
-    resena: '', // PENDIENTE: enlace "Pedir reseñas" del Perfil de Negocio de Google
+    resena: 'https://g.page/r/CVAkI5jfKHz7EAE/review', // link oficial de Google para dejar reseña (2026-12-07)
     placeId: '', // PENDIENTE: ID de lugar de Google (ver CLAUDE.md, "Reseñas de Google")
   },
   {
@@ -60,7 +64,7 @@ const SUCURSALES = [
     descripcion: 'Planta baja, entre Swarovski y Félix.',
     horario: 'Lun–Sáb: 11:00 a.m – 8:00 p.m | Dom y Feriados: 11:00 a.m – 7:00 p.m',
     whatsapp: '50761078544',
-    maps: 'https://maps.google.com/?q=Altaplaza+Mall+Panama',
+    maps: 'https://maps.app.goo.gl/yJgf3S2Rnaz5tb9N6', // ficha de Google de la sucursal (link del usuario, 2026-12-07)
     slug: 'altaplaza',
     coords: [9.0288, -79.5343],
     zona: 'Ciudad de Panamá',
@@ -68,7 +72,7 @@ const SUCURSALES = [
     destino: 'Altaplaza Mall, Panamá',
     horas: { 'lun-sab': '11:00-20:00', dom: '11:00-19:00' },
     feriados: 'dom', // los feriados usan el horario del domingo
-    resena: '',
+    resena: 'https://g.page/r/CXEYKoD795U4EAE/review', // link oficial de Google para dejar reseña (2026-12-07)
     placeId: '',
   },
   {
@@ -95,14 +99,14 @@ const SUCURSALES = [
     descripcion: 'Entre el Súper 99 y Credichips.',
     horario: 'Lun–Sáb: 9:00 a.m – 6:00 p.m | Dom: Cerrado',
     whatsapp: '50761119098',
-    maps: 'https://maps.google.com/?q=Los+Pueblos+Panama',
+    maps: 'https://g.co/kgs/aR1qi6', // ficha de Google de la sucursal (link del usuario, 2026-12-07)
     slug: 'los-pueblos',
     coords: [9.0465, -79.4493],
     zona: 'Ciudad de Panamá',
     lugar: 'Los Pueblos',
     destino: 'Centro Comercial Los Pueblos, Panamá',
     horas: { 'lun-sab': '09:00-18:00', dom: null },
-    resena: '',
+    resena: 'https://g.page/r/Ca-hNK7dZmH8EAE/review', // link oficial de Google para dejar reseña (2026-12-07)
     placeId: '',
   },
   {
@@ -113,7 +117,7 @@ const SUCURSALES = [
     descripcion: 'Entrada 1, pasillo amarillo, al lado de la panadería Mambo, frente a Caja de Ahorros.',
     horario: 'Escríbenos por WhatsApp para confirmar el horario.',
     whatsapp: '50761495296',
-    maps: 'https://maps.google.com/?q=Westland+Mall+Arraijan+Panama',
+    maps: 'https://maps.app.goo.gl/ngB5vRpSEVhRf1GDA', // ficha de Google de la sucursal (link del usuario, 2026-12-07)
     badge: 'Antes en Costa Verde',
     slug: 'westland',
     coords: [8.9295, -79.6975], // pin aproximado: verificar
@@ -121,7 +125,7 @@ const SUCURSALES = [
     lugar: 'Westland Mall',
     destino: 'Westland Mall, Arraiján, Panamá',
     horas: null, // PENDIENTE: confirmar horario en Westland
-    resena: '',
+    resena: 'https://g.page/r/CQK73MRK1qHwEAE/review', // link oficial de Google para dejar reseña (2026-12-07)
     placeId: '',
     aviso: { titulo: '¡Nos mudamos!', texto: 'El equipo que te atendía en Costa Verde ahora te espera en Westland Mall.' },
   },
@@ -131,14 +135,14 @@ const SUCURSALES = [
     descripcion: 'Frente a la salida de la estación del metro.',
     horario: 'Lun–Sáb: 9:30 a.m – 6:00 p.m | Dom: Cerrado',
     whatsapp: '50761346538',
-    maps: 'https://maps.google.com/?q=Los+Andes+Panama',
+    maps: 'https://maps.app.goo.gl/LmX4joXtVM628hpY9', // ficha de Google de la sucursal (link del usuario, 2026-12-07)
     slug: 'los-andes',
     coords: [9.0494, -79.5086],
     zona: 'San Miguelito, Panamá',
     lugar: 'Estación Los Andes del Metro',
     destino: 'Estación Los Andes, Metro de Panamá',
     horas: { 'lun-sab': '09:30-18:00', dom: null },
-    resena: '',
+    resena: 'https://g.page/r/CXrml1-Rx4dOEAE/review', // link oficial de Google para dejar reseña (2026-12-07)
     placeId: '',
   },
   {
@@ -147,14 +151,14 @@ const SUCURSALES = [
     descripcion: 'Calle José Linton Navarro, al lado del Hotel Ciudad de David, frente a plaza Oteima.',
     horario: 'Lun–Vie: 9:00 a.m – 6:00 p.m | Sáb: 9:00 a.m – 3:00 p.m | Dom: Cerrado',
     whatsapp: '50760735877',
-    maps: 'https://maps.google.com/?q=David+Chiriqui+Panama',
+    maps: 'https://maps.app.goo.gl/a6z4Ydu9M4bCUwRY6', // ficha de Google de la sucursal (link del usuario, 2026-12-07)
     slug: 'david',
     coords: [8.4292, -82.4254],
     zona: 'David, Chiriquí',
     lugar: 'Hotel Ciudad de David',
     destino: 'Hotel Ciudad de David, David, Chiriquí',
     horas: { 'lun-vie': '09:00-18:00', sab: '09:00-15:00', dom: null },
-    resena: '',
+    resena: 'https://g.page/r/CYOsWsIr6OcZEAE/review', // link oficial de Google para dejar reseña (2026-12-07)
     placeId: '',
   },
   {
@@ -184,7 +188,7 @@ const SUCURSALES = [
     descripcion: 'Green Plaza, Av. Centenario, frente a Leonardo Pizza.',
     horario: 'Lun–Vie: 9:00 a.m – 7:00 p.m | Sáb: 9:00 a.m – 5:00 p.m | Dom: Cerrado',
     whatsapp: '50760964657',
-    maps: 'https://maps.app.goo.gl/pAk8LXnZUUqg3zVq5',
+    maps: 'https://share.google/4UaJ4JlNClGcEzZOh', // ficha de Google de la sucursal (link del usuario, 2026-12-07)
     badge: '¡Nueva!',
     slug: 'costa-del-este',
     coords: [9.015088, -79.476425],
@@ -192,7 +196,7 @@ const SUCURSALES = [
     lugar: 'Costa del Este',
     destino: '9.015088,-79.476425', // de la invitación de inauguración
     horas: { 'lun-vie': '09:00-19:00', sab: '09:00-17:00', dom: null },
-    resena: 'https://g.page/r/CZrh6Xh38FgUECE/review', // link oficial de Google para dejar reseña (2026-12-05)
+    resena: 'https://g.page/r/CZrh6Xh38FgUEAE/review', // link oficial de Google para dejar reseña (2026-12-07)
     placeId: '',
     whatsappCentral: true, // usa el WhatsApp central mientras no tenga uno propio
     especial: ['Kids Zone para los más pequeños', 'Probador virtual de aros', 'Simulador de tratamientos en cristales'],
