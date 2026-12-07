@@ -25,6 +25,11 @@
      horas    → horario estructurado (24 h). Claves: lun, mar, mie, jue, vie, sab,
                 dom o rangos como 'lun-sab'; null = cerrado. horas: null = por confirmar.
      feriados → 'dom' si los feriados usan el horario del domingo.
+     fechas   → opcional: horario especial de un día puntual, p. ej.
+                [{ dia: '2026-12-08', horas: '11:00-19:00', motivo: 'Día de la Madre' }]
+                (horas: null = cerrado ese día). Manda sobre `horas` ese día en el
+                estado en vivo (perfil, directorio y /ig), sale como aviso en el horario
+                del perfil hasta que pasa la fecha y va al JSON-LD (validFrom/validThrough).
      placeId  → ID de lugar de Google de la sucursal (empieza con "ChIJ…").
                 Con él: el botón de reseña abre directo el formulario de Google,
                 los mapas apuntan a la ficha exacta y la página muestra la
@@ -35,7 +40,8 @@
                 botón Reseña lo abre. Si trae "placeid=", ese ID se usa también como
                 placeId (no hace falta copiarlo aparte). Sin resena ni placeId, el
                 botón abre la búsqueda de la sucursal en Google Maps.
-     aviso, especial, whatsappCentral → opcionales (ver Westland y Costa del Este).
+     aviso, especial → opcionales (ver Westland y Costa del Este).
+     whatsappCentral → opcional: true si la sucursal usa el WhatsApp central (hoy ninguna).
      fotos    → [{src, alt}] fotos reales (galería del perfil y foto de su tarjeta).
      portada  → opcional: versión liviana de la primera foto para la portada del
                 perfil (<45 KB). Sin portada se usa fotos[0] o la foto de marca.
@@ -112,10 +118,10 @@ const SUCURSALES = [
   {
     id: 5,
     // Antes "Costa Verde" (La Chorrera). Se mudó a Westland Mall el 29 ago 2026 (mismo equipo).
-    // PENDIENTE: confirmar horario en Westland y que el WhatsApp siga siendo el mismo de Costa Verde.
+    // PENDIENTE: confirmar que el WhatsApp siga siendo el mismo de Costa Verde.
     nombre: 'Westland Mall',
     descripcion: 'Entrada 1, pasillo amarillo, al lado de la panadería Mambo, frente a Caja de Ahorros.',
-    horario: 'Escríbenos por WhatsApp para confirmar el horario.',
+    horario: 'Lun–Vie: 11:00 a.m – 7:30 p.m | Sáb: 10:00 a.m – 7:30 p.m | Dom: 11:00 a.m – 7:30 p.m',
     whatsapp: '50761495296',
     maps: 'https://maps.app.goo.gl/ngB5vRpSEVhRf1GDA', // ficha de Google de la sucursal (link del usuario, 2026-12-07)
     badge: 'Antes en Costa Verde',
@@ -124,7 +130,8 @@ const SUCURSALES = [
     zona: 'Arraiján, Panamá Oeste',
     lugar: 'Westland Mall',
     destino: 'Westland Mall, Arraiján, Panamá',
-    horas: null, // PENDIENTE: confirmar horario en Westland
+    horas: { 'lun-vie': '11:00-19:30', sab: '10:00-19:30', dom: '11:00-19:30' }, // de su ficha de Google (usuario, 2026-12-07)
+    fechas: [{ dia: '2026-12-08', horas: '11:00-19:00', motivo: 'Día de la Madre' }], // horario especial de su ficha de Google
     resena: 'https://g.page/r/CQK73MRK1qHwEAE/review', // link oficial de Google para dejar reseña (2026-12-07)
     placeId: '',
     aviso: { titulo: '¡Nos mudamos!', texto: 'El equipo que te atendía en Costa Verde ahora te espera en Westland Mall.' },
@@ -181,7 +188,7 @@ const SUCURSALES = [
   },
   {
     // Local a pie de calle (edificio con letrero propio), abierto desde oct 2026.
-    // PENDIENTE: WhatsApp propio de la sucursal (mientras tanto, WhatsApp central).
+    // WhatsApp propio: +507 6096-4657, el que antes era el central (usuario, 2026-12-07; el central pasó a ser +507 6040-2663).
     // Horario confirmado por el usuario el 2026-12-05 (no mencionó el domingo: se puso cerrado).
     id: 9,
     nombre: 'Costa del Este',
@@ -198,7 +205,6 @@ const SUCURSALES = [
     horas: { 'lun-vie': '09:00-19:00', sab: '09:00-17:00', dom: null },
     resena: 'https://g.page/r/CZrh6Xh38FgUEAE/review', // link oficial de Google para dejar reseña (2026-12-07)
     placeId: '',
-    whatsappCentral: true, // usa el WhatsApp central mientras no tenga uno propio
     especial: ['Kids Zone para los más pequeños', 'Probador virtual de aros', 'Simulador de tratamientos en cristales'],
     // Portada del perfil: la primera foto recomprimida (más liviana, es lo primero que carga).
     portada: 'images/sucursales/costa-del-este-portada.webp',

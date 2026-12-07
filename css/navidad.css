@@ -3,7 +3,8 @@
    Solo se carga desde js/navidad.js durante la temporada
    navideña (1 dic – 6 ene). Paleta negro, dorado y blanco
    cálido. Todo es decorativo: aria-hidden y sin clics,
-   salvo el saludo, la idea de regalo y el botón de pausa.
+   salvo el saludo, la idea de regalo, la tarjeta de temporada
+   (perfiles y /ig) y el botón de pausa.
 ================================================ */
 
 /* ---- Contenedores que reciben decoración ---- */
@@ -39,6 +40,10 @@
 }
 
 .xmas-cap { fill: #6b5600; }
+/* Colgantes en las uniones de la guirnalda: estrellitas doradas y perlas */
+.xmas-hilo { fill: none; stroke: rgba(245, 200, 0, 0.55); stroke-width: 1; }
+.xmas-pend { fill: #F5C800; }
+.xmas-perla { fill: #FFF4CC; }
 .xmas-core--calido { fill: #FFF4CC; }
 .xmas-core--oro { fill: #F5C800; }
 
@@ -178,6 +183,12 @@ html.navidad .corp-topbar { position: relative; }
 .xmas-ornament--3::before { height: 110px; }
 .xmas-ornament--2 { animation-duration: 6.5s; animation-delay: -2s; }
 .xmas-ornament--3 { animation-duration: 4.2s; animation-delay: -1s; }
+/* Piezas nuevas: gafas doradas (el adorno "de óptica") y gota alargada */
+.xmas-ornament--4::before { height: 64px; }
+.xmas-ornament--5::before { height: 150px; }
+.xmas-ornament--4 { animation-duration: 5.6s; animation-delay: -3s; }
+.xmas-ornament--5 { animation-duration: 4.8s; animation-delay: -1.6s; }
+.hero--compact .xmas-ornament--5::before { height: 104px; }
 
 @keyframes xmas-swing {
   from { transform: rotate(-3deg); }
@@ -189,7 +200,11 @@ html.navidad .corp-topbar { position: relative; }
 
 /* Inicio: la instalación va en el espacio oscuro entre el título y la foto */
 @media (min-width: 1280px) {
-  .hero:not(.hero--compact) .xmas-ornaments { --xmas-ancla: izquierda; right: auto; left: 50%; }
+  /* más compacta: las piezas nuevas no deben llegar al rostro de la foto */
+  .hero:not(.hero--compact) .xmas-ornaments { --xmas-ancla: izquierda; right: auto; left: 46%; gap: 0.8rem; }
+  .hero:not(.hero--compact) .xmas-ornament--5,
+  .hero:not(.hero--compact) .xmas-strand--c { display: none; }
+  .hero:not(.hero--compact) .xmas-ornament--4::before { height: 96px; }
 }
 @media (min-width: 1024px) and (max-width: 1279px) {
   .hero:not(.hero--compact) .xmas-ornaments { display: none; }
@@ -209,7 +224,10 @@ html.navidad .corp-topbar { position: relative; }
 @media (max-width: 1023px) {
   .xmas-ornaments { right: 1rem; gap: 0.6rem; }
   .xmas-strand,
-  .xmas-ornament--3 { display: none; }
+  .xmas-ornament--3,
+  .xmas-ornament--5 { display: none; }
+  .xmas-ornament--4::before { height: 34px; }
+  .xmas-ornament--4 svg { width: 50px; height: 31px; }
   .xmas-ornament--1::before,
   .hero--compact .xmas-ornament--1::before { height: 70px; }
   .xmas-ornament--2::before { height: 112px; }
@@ -224,6 +242,8 @@ html.navidad .corp-topbar { position: relative; }
   .xmas-ornament--2::before { height: 104px; }
   .xmas-ornament--1 svg { width: 44px; height: 51px; }
   .xmas-ornament--2 svg { width: 30px; height: 30px; }
+  .xmas-ornament--4::before { height: 28px; }
+  .xmas-ornament--4 svg { width: 44px; height: 27px; }
 }
 
 @media (max-width: 359px) {
@@ -417,6 +437,191 @@ html.navidad .footer__bottom span[style*="e74c3c"] { color: var(--color-gold, #F
 .xmas-pausa--salto:focus { transform: none; }
 
 /* ================================================
+   5. PERFILES DE SUCURSAL Y PÁGINA DE LINKS (/ig)
+================================================ */
+/* Portada: guirnalda en el borde de arriba (por detrás de los botones) y un
+   racimo de esfera, estrella y gafas en el espacio libre de la foto */
+html.navidad .sp-top,
+html.navidad .lk-share { z-index: 5; }
+.xmas-garland--cover { top: 0; z-index: 2; }
+
+.sp-cover > .xmas-ornaments,
+.lk-cover > .xmas-ornaments {
+  --xmas-ancla: izquierda;
+  display: flex;
+  top: 0;
+  right: auto;
+  left: 36%;
+  gap: 0.55rem;
+  z-index: 3;
+}
+.lk-cover > .xmas-ornaments { left: 6%; }
+.sp-cover .xmas-strand, .lk-cover .xmas-strand,
+.sp-cover .xmas-ornament--3, .lk-cover .xmas-ornament--3,
+.sp-cover .xmas-ornament--5, .lk-cover .xmas-ornament--5 { display: none; }
+.sp-cover .xmas-ornament--1::before { height: 72px; }
+.lk-cover .xmas-ornament--1::before { height: 44px; }
+.sp-cover .xmas-ornament--2::before { height: 30px; }
+.lk-cover .xmas-ornament--2::before { height: 18px; }
+.sp-cover .xmas-ornament--4::before { height: 108px; }
+.lk-cover .xmas-ornament--4::before { height: 62px; }
+.sp-cover .xmas-ornament--1 svg, .lk-cover .xmas-ornament--1 svg { width: 46px; height: 54px; }
+.sp-cover .xmas-ornament--2 svg, .lk-cover .xmas-ornament--2 svg { width: 30px; height: 30px; }
+.sp-cover .xmas-ornament--4 svg, .lk-cover .xmas-ornament--4 svg { width: 54px; height: 33px; }
+
+/* Estrella sobre el anillo dorado del avatar */
+.xmas-copete {
+  position: absolute;
+  top: -15px;
+  left: 50%;
+  z-index: 3;
+  line-height: 0;
+  pointer-events: none;
+  filter: drop-shadow(0 0 6px rgba(255, 215, 0, 0.75));
+  transform: translateX(-50%);
+  animation: xmas-copete 3.2s ease-in-out infinite alternate;
+}
+@keyframes xmas-copete {
+  from { transform: translateX(-50%) scale(0.9) rotate(-6deg); }
+  to   { transform: translateX(-50%) scale(1.06) rotate(6deg); }
+}
+
+/* Tarjeta de temporada: saludo del día + cuenta regresiva (abre WhatsApp) */
+.xmas-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 78px;
+  margin-top: 12px;
+  padding: 14px 14px 14px 12px;
+  overflow: hidden;
+  border: 1px solid rgba(245, 200, 0, 0.45);
+  border-radius: 20px;
+  background:
+    radial-gradient(120% 150% at 0% 0%, rgba(245, 200, 0, 0.18), transparent 60%),
+    linear-gradient(180deg, #1d1a15, #121110);
+  color: #f4f0e8;
+  font-family: 'Open Sans', sans-serif;
+  text-decoration: none;
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+.sp-main > .xmas-card { margin-top: 16px; }
+.xmas-card:hover { border-color: #F5C800; transform: translateY(-2px); }
+.xmas-card:active { transform: scale(0.985); }
+/* cinta de regalo vertical por detrás del lazo */
+.xmas-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 31px;
+  width: 9px;
+  background: linear-gradient(90deg, #8f7400, #F5C800 45%, #FFF1A8 55%, #C9A800);
+  opacity: 0.85;
+}
+.xmas-card__lazo { position: relative; z-index: 1; flex: none; width: 52px; display: grid; place-items: center; }
+.xmas-card__lazo svg { display: block; filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.45)); }
+.xmas-card__txt { flex: 1; min-width: 0; }
+.xmas-card__txt small {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #F5C800;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.xmas-card__txt small svg { flex: none; }
+.xmas-card__txt strong {
+  display: block;
+  margin-top: 3px;
+  color: #fff;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 15.5px;
+  font-weight: 800;
+  line-height: 1.25;
+}
+.xmas-card__txt > span { display: block; margin-top: 2px; color: rgba(244, 240, 232, 0.7); font-size: 12.5px; }
+.xmas-card__go {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #F5C800;
+  color: #111;
+  font-weight: 800;
+}
+
+/* ================================================
+   6. LAZOS DE REGALO (promoción y botón de WhatsApp)
+================================================ */
+/* Cinta en diagonal por la esquina de la tarjeta de la promoción, con su lazo */
+.xmas-cinta {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 1;
+  width: 132px;
+  height: 132px;
+  overflow: hidden;
+  pointer-events: none;
+}
+.xmas-cinta__banda {
+  position: absolute;
+  top: 27px;
+  left: -4px;
+  width: 200px;
+  height: 18px;
+  transform: rotate(45deg);
+}
+.xmas-cinta--negro .xmas-cinta__banda {
+  border-top: 1.5px solid #C9A800;
+  border-bottom: 1.5px solid #C9A800;
+  background: linear-gradient(180deg, #2e2920 0%, #0d0c0a 55%, #211d16 100%);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+}
+.xmas-cinta--oro .xmas-cinta__banda {
+  border-top: 1px solid rgba(255, 246, 207, 0.85);
+  background: linear-gradient(180deg, #FFF1A8 0%, #F5C800 45%, #C9A800 100%);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+.xmas-cinta__lazo {
+  position: absolute;
+  top: 15px;
+  left: 67px;
+  line-height: 0;
+  transform: rotate(45deg);
+  filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.35));
+}
+.promo-section > .xmas-cinta { z-index: 3; }
+@media (max-width: 359px) { /* celulares muy angostos: cinta más chica para no tapar el texto */
+  .xmas-cinta { transform: scale(0.72); transform-origin: top right; }
+}
+@media (min-width: 1024px) {
+  .promo-section > .xmas-cinta { transform: scale(1.45); transform-origin: top right; }
+}
+
+/* Lazo dorado sobre el botón flotante de WhatsApp */
+.xmas-lazo-flot {
+  position: absolute;
+  top: -15px;
+  left: 50%;
+  line-height: 0;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.4));
+  transform: translateX(-50%) rotate(-8deg);
+}
+
+/* Pie del sitio: guirnalda colgando del borde de arriba */
+html.navidad footer.footer,
+html.navidad .corp-footer { position: relative; }
+.xmas-garland--pie { top: 0; z-index: 1; }
+
+/* ================================================
    PAUSA, SECCIONES FUERA DE PANTALLA Y MOVIMIENTO REDUCIDO
 ================================================ */
 .xmas-fuera .xmas-halos,
@@ -425,7 +630,8 @@ html.navidad .footer__bottom span[style*="e74c3c"] { color: var(--color-gold, #F
 
 html.navidad-quieto .xmas-halos,
 html.navidad-quieto .xmas-sparkle,
-html.navidad-quieto .xmas-ornament { animation-play-state: paused; }
+html.navidad-quieto .xmas-ornament,
+html.navidad-quieto .xmas-copete { animation-play-state: paused; }
 
 html.navidad-quieto .xmas-foil { display: none; }
 
@@ -433,7 +639,9 @@ html.navidad-quieto .xmas-foil { display: none; }
   .xmas-halos,
   .xmas-sparkle,
   .xmas-ornament,
+  .xmas-copete,
   .xmas-foil::before { animation: none; }
+  .xmas-card { transition: none; }
   .xmas-foil { display: none; }
   .xmas-garland--nav,
   html.navidad .navbar::after { transition: none; }

@@ -11,6 +11,11 @@
    Volver al modo automático:        ?navidad=auto
    Ver los mensajes de otro día:     ?navidad-fecha=2026-12-24
    Apagarlo para siempre: poner ACTIVO = false.
+
+   Va en todas las páginas públicas, incluidos los perfiles de
+   sucursal (sucursal/<slug>) y la página de links (/ig): ahí
+   decora la portada, el avatar, la promoción y el pie.
+   Fuera de temporada solo se baja este archivo (no el CSS).
 ================================================ */
 (function () {
   'use strict';
@@ -22,7 +27,7 @@
   var INICIO = { mes: 12, dia: 1 };  // 1 de diciembre
   var FIN = { mes: 1, dia: 6 };      // 6 de enero (Reyes), inclusive
 
-  var WA_CENTRAL = '50760964657';
+  var WA_CENTRAL = '50760402663';
   var WA_CORP = '50760307492'; // Programa Empresarial (corporativo.html)
   var WA_FIESTAS = 'Hola, busco lentes nuevos o un regalo para estas fiestas. ¿Me pueden ayudar?';
   var WA_REGALO = 'Hola, busco unos lentes de sol para regalar. ¿Qué opciones tienen?';
@@ -130,6 +135,50 @@
       '<path d="M15 60Q30 69 45 60" fill="none" stroke="#FFE680" stroke-opacity=".28" stroke-width="1.4"/></svg>';
   }
 
+  // Gafas doradas colgantes (el adorno "de óptica"): aros con brillo de cristal
+  function gafas(size) {
+    var id = 'xmas-ga' + (uid++), vid = 'xmas-gv' + (uid++);
+    return '<svg xmlns="' + SVGNS + '" viewBox="0 0 72 44" width="' + size + '" height="' + Math.round(size * 44 / 72) + '">' +
+      '<defs><linearGradient id="' + id + '" x1="0" y1="0" x2="1" y2="1">' +
+      '<stop offset="0" stop-color="#FFF1A8"/><stop offset=".4" stop-color="#F5C800"/><stop offset="1" stop-color="#8f7400"/></linearGradient>' +
+      '<radialGradient id="' + vid + '" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#FFF6CF" stop-opacity=".75"/>' +
+      '<stop offset=".55" stop-color="#F5C800" stop-opacity=".32"/><stop offset="1" stop-color="#C9A800" stop-opacity=".5"/></radialGradient></defs>' +
+      '<circle cx="36" cy="3.2" r="2.4" fill="none" stroke="#C9A800" stroke-width="1.3"/>' +
+      '<path d="M29.5 23Q36 15.5 42.5 23" fill="none" stroke="url(#' + id + ')" stroke-width="2.6" stroke-linecap="round"/>' +
+      '<path d="M36 6V18" stroke="#C9A800" stroke-width="1"/>' +
+      '<circle cx="18" cy="26" r="13" fill="url(#' + vid + ')" stroke="url(#' + id + ')" stroke-width="3.2"/>' +
+      '<circle cx="54" cy="26" r="13" fill="url(#' + vid + ')" stroke="url(#' + id + ')" stroke-width="3.2"/>' +
+      '<path d="M5.4 22.5L1.5 19M66.6 22.5L70.5 19" stroke="url(#' + id + ')" stroke-width="2.6" stroke-linecap="round"/>' +
+      '<path d="M11 21.5Q14 17.5 19 17.6M47 21.5Q50 17.5 55 17.6" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="1.5" stroke-linecap="round"/></svg>';
+  }
+
+  // Gota (adorno alargado) con bandas finas
+  function gota(size) {
+    var id = 'xmas-go' + (uid++);
+    return '<svg xmlns="' + SVGNS + '" viewBox="0 0 30 84" width="' + size + '" height="' + Math.round(size * 84 / 30) + '">' +
+      '<defs><linearGradient id="' + id + '" x1="0" y1="0" x2="1" y2="0">' +
+      '<stop offset="0" stop-color="#8f7400"/><stop offset=".35" stop-color="#FFE680"/><stop offset=".55" stop-color="#F5C800"/><stop offset="1" stop-color="#5A4500"/></linearGradient></defs>' +
+      '<circle cx="15" cy="3" r="2.2" fill="none" stroke="#C9A800" stroke-width="1.2"/>' +
+      '<rect x="10.5" y="5" width="9" height="6" rx="1.6" fill="#9c8200"/>' +
+      '<path d="M15 11C26 18 27 40 15 82C3 40 4 18 15 11Z" fill="url(#' + id + ')"/>' +
+      '<path d="M7.6 27Q15 31 22.4 27M8.6 45Q15 49 21.4 45" fill="none" stroke="#FFF6CF" stroke-opacity=".65" stroke-width="1.1"/>' +
+      '<path d="M11 18Q8.5 30 11 46" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.6" stroke-linecap="round"/></svg>';
+  }
+
+  // Lazo de regalo: 'oro' (sobre fondos oscuros o rojos) o 'negro' (sobre dorado)
+  function lazo(size, tono) {
+    var id = 'xmas-lz' + (uid++);
+    var c = tono === 'negro' ? ['#3a3326', '#111', '#000'] : ['#FFF1A8', '#F5C800', '#8f7400'];
+    var filo = tono === 'negro' ? '#C9A800' : '#FFF6CF';
+    return '<svg xmlns="' + SVGNS + '" viewBox="0 0 64 46" width="' + size + '" height="' + Math.round(size * 46 / 64) + '">' +
+      '<defs><linearGradient id="' + id + '" x1="0" y1="0" x2="0" y2="1">' +
+      '<stop offset="0" stop-color="' + c[0] + '"/><stop offset=".5" stop-color="' + c[1] + '"/><stop offset="1" stop-color="' + c[2] + '"/></linearGradient></defs>' +
+      '<path d="M28 22L16 44 22 42 25 46 31 24ZM36 22L48 44 42 42 39 46 33 24Z" fill="url(#' + id + ')"/>' +
+      '<path d="M30 19C22 4 4 2 3 12C2 22 20 26 30 23ZM34 19C42 4 60 2 61 12C62 22 44 26 34 23Z" fill="url(#' + id + ')" stroke="' + filo + '" stroke-opacity=".55" stroke-width="1"/>' +
+      '<path d="M27 17C21 9 10 8 9 13M37 17C43 9 54 8 55 13" fill="none" stroke="' + filo + '" stroke-opacity=".45" stroke-width="1.2" stroke-linecap="round"/>' +
+      '<rect x="27" y="15" width="10" height="11" rx="3.2" fill="url(#' + id + ')" stroke="' + filo + '" stroke-opacity=".6" stroke-width="1"/></svg>';
+  }
+
   // Guirnalda: núcleos fijos (nunca se ven "fundidos") + halos en 3 grupos que titilan
   function svgGuirnalda(w, h) {
     var tramos = Math.max(3, Math.round(w / 170));
@@ -139,8 +188,15 @@
     var gid = 'xmas-halo' + (uid++);
     var d = 'M0 3', nucleos = '', halos = ['', '', ''], n = 0;
     function f(v) { return v.toFixed(1); }
+    var colgantes = '';
     for (var i = 0; i < tramos; i++) {
       var x0 = i * paso, x1 = x0 + paso, cx = x0 + paso / 2;
+      if (i > 0) { // colgante en cada unión: estrellita dorada o perla, alternadas
+        var largo = movil ? 6 : 8, s = movil ? 8 : 10;
+        colgantes += '<path class="xmas-hilo" d="M' + f(x0) + ' 3V' + f(3 + largo) + '"/>' + (i % 2
+          ? '<path class="xmas-pend" transform="translate(' + f(x0 - s / 2) + ' ' + f(3 + largo) + ') scale(' + (s / 24).toFixed(3) + ')" d="' + DESTELLO + '"/>'
+          : '<circle class="xmas-perla" cx="' + f(x0) + '" cy="' + f(3 + largo + 2.6) + '" r="2.6"/>');
+      }
       var cy = 3 + 2 * (base + (i % 3) * 3); // caídas irregulares
       d += ' Q' + f(cx) + ' ' + f(cy) + ' ' + f(x1) + ' 3';
       for (var k = 0; k < 3; k++) {
@@ -160,7 +216,7 @@
     return '<svg xmlns="' + SVGNS + '" width="' + w + '" height="' + h + '" viewBox="0 0 ' + w + ' ' + h + '">' +
       '<defs><radialGradient id="' + gid + '"><stop offset="0" stop-color="#FFD700" stop-opacity=".75"/>' +
       '<stop offset="1" stop-color="#FFD700" stop-opacity="0"/></radialGradient></defs>' +
-      '<path class="xmas-wire" fill="none" d="' + d + '"/>' + grupos + nucleos + '</svg>';
+      '<path class="xmas-wire" fill="none" d="' + d + '"/>' + colgantes + grupos + nucleos + '</svg>';
   }
 
   var alRedimensionar = []; // tareas que se repiten si cambia el ancho
@@ -182,7 +238,7 @@
   }
 
   // ---- Geometría: dónde hay texto (para no taparlo) ----
-  var SEL_CAJA = '.btn, .hero__badge, .hero__eyebrow, input, select, textarea, .map-badge';
+  var SEL_CAJA = '.btn, .hero__badge, .hero__eyebrow, input, select, textarea, .map-badge, .sp-glass, .lk-share, .xmas-greeting';
 
   // Rectángulos de las letras de verdad (nodo por nodo): los títulos usan <span>
   // en bloque, y medir el bloque daba anchos de 700px que escondían adornos de más.
@@ -206,6 +262,11 @@
       var r = el.getBoundingClientRect();
       if (r.width && r.height) cajas.push(r);
     });
+    // Perfiles de sucursal y /ig: el avatar está fuera de la portada pero monta encima
+    if (host.matches('.sp-cover, .lk-cover')) {
+      var av = document.querySelector('.sp-avatar, .lk-avatar');
+      if (av) cajas.push(av.getBoundingClientRect());
+    }
     return cajas;
   }
 
@@ -292,7 +353,9 @@
       '<span class="xmas-ornament xmas-ornament--1">' + esfera(72) + '</span>' +
       '<span class="xmas-strand xmas-strand--b"></span>' +
       '<span class="xmas-ornament xmas-ornament--2">' + destelloJoya(48) + '</span>' +
+      '<span class="xmas-ornament xmas-ornament--4">' + gafas(66) + '</span>' +
       '<span class="xmas-ornament xmas-ornament--3">' + esfera(40) + '</span>' +
+      '<span class="xmas-ornament xmas-ornament--5">' + gota(22) + '</span>' +
       '<span class="xmas-strand xmas-strand--c"></span>';
     var capa = host.querySelector(':scope > .xmas-sparkles');
     host.insertBefore(cont, capa ? capa.nextSibling : host.firstChild);
@@ -348,6 +411,89 @@
     contenido.insertBefore(el, contenido.firstChild);
   }
 
+  // ---- Cuenta regresiva ("Faltan 18 días para Navidad") ----
+  function cuentaRegresiva() {
+    if (mes !== 12) return '';
+    if (dia < 25) { var n = 25 - dia; return n === 1 ? '¡Mañana es Navidad!' : 'Faltan ' + n + ' días para Navidad'; }
+    if (dia === 25) return '¡Hoy es Navidad!';
+    var m = 32 - dia;
+    return m === 1 ? '¡Mañana empieza el ' + (anio + 1) + '!' : 'Faltan ' + m + ' días para el ' + (anio + 1);
+  }
+
+  // ---- Lazo de regalo en las tarjetas de la promoción (el texto no se toca) ----
+  function cintasPromo() {
+    [['.promo-section', 'oro'], ['.lk-promo', 'negro'], ['.sp-promo', 'negro']].forEach(function (par) {
+      document.querySelectorAll(par[0]).forEach(function (card) {
+        if (card.querySelector(':scope > .xmas-cinta')) return;
+        var c = document.createElement('span');
+        c.className = 'xmas-cinta xmas-cinta--' + par[1];
+        c.setAttribute('aria-hidden', 'true');
+        c.innerHTML = '<span class="xmas-cinta__banda"></span><span class="xmas-cinta__lazo">' + lazo(58, par[1]) + '</span>';
+        card.appendChild(c);
+        function revisar() { // si tapa texto (pantallas muy angostas), se quita
+          c.style.display = '';
+          var lz = c.querySelector('.xmas-cinta__lazo').getBoundingClientRect();
+          if (choca(lz, cajasDeTexto(card), 6)) c.style.display = 'none';
+        }
+        revisar();
+        alRedimensionar.push(revisar);
+      });
+    });
+  }
+
+  // ---- Lazo dorado en el botón flotante de WhatsApp ----
+  function lazosFlotantes() {
+    document.querySelectorAll('.whatsapp-float, .lk-float').forEach(function (a) {
+      if (a.querySelector('.xmas-lazo-flot')) return;
+      var s = document.createElement('span');
+      s.className = 'xmas-lazo-flot';
+      s.setAttribute('aria-hidden', 'true');
+      s.innerHTML = lazo(30, 'oro');
+      a.appendChild(s);
+    });
+  }
+
+  // ---- Perfiles de sucursal y /ig: portada, avatar y tarjeta de temporada ----
+  function portada() {
+    var cover = document.querySelector('.sp-cover, .lk-cover');
+    if (!cover) return;
+    montarGuirnalda(cover, 'xmas-garland--cover');
+    destellos(cover, movil ? 5 : 7);
+    instalacion(cover);
+    var av = document.querySelector('.sp-avatar, .lk-avatar');
+    if (av && !av.querySelector('.xmas-copete')) {
+      var cp = document.createElement('span');
+      cp.className = 'xmas-copete';
+      cp.setAttribute('aria-hidden', 'true');
+      cp.innerHTML = destelloJoya(26);
+      av.appendChild(cp);
+    }
+    observarVisibilidad(cover);
+  }
+
+  // Tarjeta con el saludo del día y la cuenta regresiva (abre el WhatsApp de la página).
+  // Va debajo de lo primero que se ve, así no mueve nada de la pantalla inicial.
+  function tarjetaTemporada() {
+    var despues = document.querySelector('.lk-nav') || document.getElementById('horario');
+    if (!despues || document.querySelector('.xmas-card')) return;
+    var propio = document.querySelector('.sp-actions a[href*="wa.me/"], .sp-bar a[href*="wa.me/"]');
+    var numero = (propio && (propio.href.match(/wa\.me\/(\d+)/) || [])[1]) || WA_CENTRAL;
+    var s = saludoDelDia();
+    var texto = s.texto.indexOf('mamá') !== -1 ? WA_MAMA : WA_FIESTAS;
+    var cuenta = cuentaRegresiva();
+    var a = document.createElement('a');
+    a.className = 'xmas-card';
+    a.href = 'https://wa.me/' + numero + '?text=' + encodeURIComponent(texto);
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    a.setAttribute('aria-label', s.texto + (cuenta ? '. ' + cuenta : '') + '. Escríbenos por WhatsApp (se abre en una pestaña nueva)');
+    a.innerHTML = '<span class="xmas-card__lazo" aria-hidden="true">' + lazo(46, 'oro') + '</span>' +
+      '<span class="xmas-card__txt" aria-hidden="true">' + (cuenta ? '<small>' + destelloSimple(10) + cuenta + '</small>' : '') +
+      '<strong>' + s.texto + '</strong><span>Te ayudamos a elegir el regalo por WhatsApp</span></span>' +
+      '<span class="xmas-card__go" aria-hidden="true">→</span>';
+    despues.insertAdjacentElement('afterend', a);
+  }
+
   // ---- Resto del sitio ----
   function guirnaldasSuperiores() {
     var navbar = document.getElementById('navbar');
@@ -374,6 +520,11 @@
       montarGuirnalda(cta, 'xmas-garland--cta');
       destellos(cta, movil ? 4 : 6);
     });
+    var pie = document.querySelector('footer.footer, .corp-footer');
+    if (pie && !pie.querySelector(':scope > .xmas-garland')) {
+      montarGuirnalda(pie, 'xmas-garland--pie');
+      observarVisibilidad(pie);
+    }
   }
 
   // Solo los enlaces genéricos (sin mensaje o con "…sus servicios"); los que tienen
@@ -429,8 +580,10 @@
     p.innerHTML = destelloSimple(10) + '<span>' + textoFooter() + '</span>' + destelloSimple(10);
     var bottom = document.querySelector('.footer__bottom .container');
     var copyCorp = document.querySelector('.corp-footer__copy');
+    var finPerfil = document.querySelector('.sp-end > p, .lk-end > p'); // perfiles de sucursal y /ig
     if (bottom) bottom.insertBefore(p, bottom.firstChild);
     else if (copyCorp) copyCorp.parentNode.insertBefore(p, copyCorp);
+    else if (finPerfil) finPerfil.parentNode.insertBefore(p, finPerfil);
     else return null;
     return p;
   }
@@ -477,9 +630,13 @@
       destellos(h, movil ? 5 : 8);
       instalacion(h);
     });
+    portada();
     seccionFinal();
+    cintasPromo();
+    lazosFlotantes();
     whatsappFestivo();
     ideaRegalo();
+    tarjetaTemporada();
     avisoSucursales();
     controlesPausa(footer());
 

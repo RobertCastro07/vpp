@@ -32,7 +32,7 @@ const vm = require('vm');
 
 const RAIZ = path.join(__dirname, '..');
 const DOMINIO = 'https://visualpointopticas.com';
-const WA_CENTRAL = '50760964657';
+const WA_CENTRAL = '50760402663';
 const EMAIL = 'visualpointpanama@gmail.com';
 const INSTAGRAM = 'https://www.instagram.com/visualpointpanama';
 const FACEBOOK = 'https://www.facebook.com/VisualPointGroup';
@@ -99,6 +99,25 @@ function semana(s) {
   const falta = sem.findIndex((d) => d === undefined);
   if (falta !== -1) throw new Error(`${s.slug}: falta el horario del ${DIAS[falta]} (usar null si cierra)`);
   return sem;
+}
+
+// Horario especial de días puntuales: [{ dia: '2026-12-08', horas: '11:00-19:00', motivo }]
+// → { '2026-12-08': ['11:00', '19:00'] | null } (null = cerrado ese día), o null si no tiene
+const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+function fechasEsp(s) {
+  if (!s.fechas || !s.fechas.length) return null;
+  const out = {};
+  for (const f of s.fechas) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(f.dia) || isNaN(Date.parse(f.dia + 'T12:00:00Z'))) throw new Error(`${s.slug}: fecha especial no válida "${f.dia}" (usar AAAA-MM-DD)`);
+    if (f.horas !== null && !/^\d{1,2}:\d{2}-\d{1,2}:\d{2}$/.test(f.horas || '')) throw new Error(`${s.slug}: horario especial no válido para ${f.dia} (usar "11:00-19:00" o null si cierra)`);
+    out[f.dia] = f.horas ? f.horas.split('-').map((h) => normHora(h, s.slug)) : null;
+  }
+  return out;
+}
+// "martes 8 de diciembre"
+function fechaLarga(iso) {
+  const d = new Date(iso + 'T12:00:00Z');
+  return `${DIAS[(d.getUTCDay() + 6) % 7]} ${d.getUTCDate()} de ${MESES[d.getUTCMonth()]}`;
 }
 
 // Días seguidos con el mismo horario → grupos para mostrar
@@ -213,7 +232,13 @@ function pagina(s, todas) {
             dayOfWeek: g.dias.map((d) => DAYS[d]),
             opens: g.v[0],
             closes: g.v[1],
-          })),
+          })).concat((s.fechas || []).map((f) => ({
+            '@type': 'OpeningHoursSpecification',
+            validFrom: f.dia,
+            validThrough: f.dia,
+            opens: f.horas ? normHora(f.horas.split('-')[0], s.slug) : '00:00',
+            closes: f.horas ? normHora(f.horas.split('-')[1], s.slug) : '00:00',
+          }))),
         } : {}),
         paymentAccepted: PAGOS.join(', '),
         parentOrganization: {
@@ -241,6 +266,7 @@ function pagina(s, todas) {
     url,
     pendiente: !sem,
     semana: sem,
+    fechas: fechasEsp(s),
     resenas: placeId ? `/api/resenas?s=${s.slug}` : null, // calificación real de Google (api/resenas.js)
     escribir: resena,
   };
@@ -266,10 +292,13 @@ function pagina(s, todas) {
             <span class="sp-hours__day">${etiquetaGrupo(g, s.feriados)}</span>
             <span class="sp-hours__time${g.v ? '' : ' sp-hours__closed'}">${g.v ? `${hora12(g.v[0])} – ${hora12(g.v[1])}` : 'Cerrado'}</span>
           </li>`).join('');
+    // Horario especial de días puntuales (js/sucursal.js oculta los que ya pasaron)
+    const especiales = (s.fechas || []).map((f) => `
+        <p class="sp-note sp-note--fecha" data-sp-fecha="${f.dia}">${ico('sparkle')}<span><strong>Horario especial${f.motivo ? ` · ${esc(f.motivo)}` : ''}:</strong> ${fechaLarga(f.dia)}, ${f.horas ? f.horas.split('-').map((h) => hora12(normHora(h, s.slug))).join(' – ') : 'cerrado.'}</span></p>`).join('');
     horario = `
         <p class="sp-hours-now is-loading" data-sp-estado="sp-hours-now">&nbsp;</p>
         <ul class="sp-hours">${filas}
-        </ul>
+        </ul>${especiales}
         <p class="sp-note sp-note--fest" id="sp-festivas" hidden>${ico('sparkle')}<span><strong>Fechas festivas:</strong> el horario puede cambiar. <a href="${waFiestas}" target="_blank" rel="noopener">Confírmalo por WhatsApp</a> antes de tu visita.</span></p>`;
   } else {
     horario = `
@@ -304,7 +333,7 @@ function pagina(s, todas) {
           <ul>${s.especial.map((e) => `<li>${ico('check')}${esc(e)}</li>`).join('')}</ul>
         </div>` : '';
 
-  const otras = todas.filter((o) => o !== s).map((o) => {
+  const otras = enOrden(todas).filter((o) => o !== s).map((o) => {
     const [ob, os] = o.nombre.split(' — ');
     const ot = ob.includes(', ') ? ob.split(', ')[0] : ob;
     return `
@@ -536,6 +565,7 @@ ${galeria}
 
   <script id="sp-datos" type="application/json">${JSON.stringify(datosCliente).replace(/<\//g, '<\\/')}</script>
   <script src="../js/sucursal.js" defer></script>
+  <script src="../js/navidad.js" defer></script>
   <script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/sucursal/*"},{"not":{"href_matches":"/sucursal/*.vcf"}}]},"eagerness":"moderate"}]}</script>
 </body>
 </html>
@@ -596,9 +626,15 @@ function actualizarSitemap(sucursales) {
 }
 
 /* ---------- Directorio de sucursales.html ---------- */
-// Orden en el directorio: la nueva (con fotos) primero, las dos de Albrook juntas,
-// luego Panamá Oeste y Chiriquí. Una sucursal que no esté en la lista va al final.
-const ORDEN_DIRECTORIO = ['costa-del-este', 'el-dorado', 'altaplaza', 'albrook-central', 'albrook-dinosaurio', 'los-pueblos', 'los-andes', 'westland', 'david'];
+// Orden en que se listan las sucursales (directorio y su mapa, /ig y "Otras sucursales" de
+// los perfiles): la nueva (con fotos) primero y, justo después, Albrook Pasillo del Dinosaurio
+// (pedido de los socios, 2026-12-07: más visibilidad que Pasillo Central); luego Panamá Oeste
+// y Chiriquí. Una sucursal que no esté en la lista va al final.
+const ORDEN_DIRECTORIO = ['costa-del-este', 'albrook-dinosaurio', 'el-dorado', 'altaplaza', 'albrook-central', 'los-pueblos', 'los-andes', 'westland', 'david'];
+const enOrden = (sucursales) => {
+  const pos = (s) => { const i = ORDEN_DIRECTORIO.indexOf(s.slug); return i < 0 ? 99 : i; };
+  return [...sucursales].sort((a, b) => pos(a) - pos(b));
+};
 const REGIONES = [
   { id: 'panama', nombre: 'Ciudad de Panamá' },
   { id: 'oeste', nombre: 'Panamá Oeste' },
@@ -613,8 +649,7 @@ function directorio(sucursales) {
     usadosDir.add(nombre);
     return `<svg class="sx-ico" aria-hidden="true"><use href="#sx-i-${nombre}"/></svg>`;
   };
-  const pos = (s) => { const i = ORDEN_DIRECTORIO.indexOf(s.slug); return i < 0 ? 99 : i; };
-  const lista = [...sucursales].sort((a, b) => pos(a) - pos(b));
+  const lista = enOrden(sucursales);
   for (const s of lista) {
     if (!Array.isArray(s.coords) || s.coords.length !== 2 || !s.coords.every(Number.isFinite)) throw new Error(`${s.slug}: falta coords [lat, lng]`);
   }
@@ -631,7 +666,7 @@ function directorio(sucursales) {
     // el botón de WhatsApp queda encima y abre el chat directo.
     return `
       <li class="sx-item${foto ? ' sx-item--foto' : ''}" data-slug="${s.slug}" data-region="${region(s)}" data-num="${num}"
-          data-lat="${s.coords[0]}" data-lng="${s.coords[1]}" data-semana="${sem ? esc(JSON.stringify(sem)) : ''}"
+          data-lat="${s.coords[0]}" data-lng="${s.coords[1]}" data-semana="${sem ? esc(JSON.stringify(sem)) : ''}"${fechasEsp(s) ? ` data-fechas="${esc(JSON.stringify(fechasEsp(s)))}"` : ''}
           data-nombre="${esc(sub ? `${base} — ${sub}` : base)}" data-donde="${esc(s.descripcion)}">
         <article class="sx-card">${foto ? `
           <div class="sx-card__foto"><img src="${foto.src}" alt="" width="960" height="720" loading="lazy" decoding="async"></div>` : ''}
@@ -775,8 +810,7 @@ function paginaLinks(sucursales) {
   const waMain = waCentral('Hola, me interesa información sobre sus servicios');
   const numeroCentral = `+507 ${WA_CENTRAL.slice(3, 7)}-${WA_CENTRAL.slice(7)}`;
   const url = `${DOMINIO}/${RUTA_LINKS}`;
-  const pos = (s) => { const i = ORDEN_DIRECTORIO.indexOf(s.slug); return i < 0 ? 99 : i; };
-  const lista = [...sucursales].sort((a, b) => pos(a) - pos(b));
+  const lista = enOrden(sucursales);
 
   // Mosaico de links: [ícono propio, título, detalle, href, externo]
   const TILES = [
@@ -811,7 +845,7 @@ function paginaLinks(sucursales) {
       const sem = semana(s);
       const wa = `https://wa.me/${s.whatsapp}?text=${encodeURIComponent(`Hola, les escribo a la sucursal de ${nombreCorto}. Quisiera hacer una consulta.`)}`;
       return `
-            <li data-lk-semana="${sem ? esc(JSON.stringify(sem)) : ''}">
+            <li data-lk-semana="${sem ? esc(JSON.stringify(sem)) : ''}"${fechasEsp(s) ? ` data-lk-fechas="${esc(JSON.stringify(fechasEsp(s)))}"` : ''}>
               <a class="lk-suc__link" href="sucursal/${s.slug}">
                 <span class="lk-suc__pin" aria-hidden="true"><span>${String(i + 1).padStart(2, '0')}</span></span>
                 <span class="lk-suc__txt">
@@ -959,6 +993,7 @@ function paginaLinks(sucursales) {
   <div class="lk-toast" role="status" aria-live="polite"></div>
 
   <script src="js/links.js" defer></script>
+  <script src="js/navidad.js" defer></script>
   <script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/sucursal/*"},{"not":{"href_matches":"/sucursal/*.vcf"}}]},"eagerness":"moderate"}]}</script>
 </body>
 </html>

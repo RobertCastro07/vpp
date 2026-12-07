@@ -40,6 +40,8 @@
     var sem = li.getAttribute('data-semana');
     var semana = null;
     try { semana = sem ? JSON.parse(sem) : null; } catch (e) { semana = null; }
+    var fechas = null;
+    try { fechas = li.getAttribute('data-fechas') ? JSON.parse(li.getAttribute('data-fechas')) : null; } catch (e) { fechas = null; }
     return {
       li: li,
       slug: li.getAttribute('data-slug'),
@@ -51,6 +53,7 @@
       donde: li.getAttribute('data-donde'),
       href: li.querySelector('.sx-card__link').getAttribute('href'),
       semana: semana,
+      fechas: fechas,
       estado: null,
       dist: null
     };
@@ -67,8 +70,16 @@
     var d = new Date(Date.now() - 5 * 3600 * 1000);
     var prueba = new URLSearchParams(location.search).get('hora');
     if (prueba && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(prueba)) d = new Date(prueba + ':00Z');
-    return { dia: (d.getUTCDay() + 6) % 7, min: d.getUTCHours() * 60 + d.getUTCMinutes(), mes: d.getUTCMonth() + 1, fecha: d.getUTCDate() };
+    return { dia: (d.getUTCDay() + 6) % 7, min: d.getUTCHours() * 60 + d.getUTCMinutes(), mes: d.getUTCMonth() + 1, fecha: d.getUTCDate(), iso: d.toISOString().slice(0, 10) };
   }
+  // Horario especial de un día puntual (campo `fechas` de js/sucursales.js): manda sobre el semanal
+  function isoMas(n, k) { return k ? new Date(Date.parse(n.iso + 'T12:00:00Z') + k * 864e5).toISOString().slice(0, 10) : n.iso; }
+  function horasDia(semana, fechas, n, k) {
+    var iso = isoMas(n, k);
+    if (fechas && Object.prototype.hasOwnProperty.call(fechas, iso)) return fechas[iso];
+    return semana[(n.dia + k) % 7];
+  }
+
   function aMin(hhmm) { var p = hhmm.split(':'); return +p[0] * 60 + +p[1]; }
   function hora12(hhmm) {
     var m = aMin(hhmm), h = Math.floor(m / 60), mm = m % 60;
@@ -82,7 +93,7 @@
   function estado(d, n) {
     if (!d.semana) return { clase: 'is-pending', titulo: 'Horario por confirmar', detalle: '' };
     if (esFiestaEspecial(n)) return { clase: 'is-special', titulo: 'Horario especial', detalle: 'por fiestas' };
-    var hoy = d.semana[n.dia];
+    var hoy = horasDia(d.semana, d.fechas, n, 0);
     if (hoy) {
       var abre = aMin(hoy[0]), cierra = aMin(hoy[1]);
       if (n.min >= abre && n.min < cierra) {
@@ -92,7 +103,7 @@
       if (n.min < abre) return { clase: 'is-closed', titulo: 'Cerrado', detalle: 'abre hoy a las ' + hora12(hoy[0]) };
     }
     for (var k = 1; k <= 7; k++) {
-      var dd = (n.dia + k) % 7, h = d.semana[dd];
+      var dd = (n.dia + k) % 7, h = horasDia(d.semana, d.fechas, n, k);
       if (h) return { clase: 'is-closed', titulo: 'Cerrado', detalle: 'abre ' + (k === 1 ? 'mañana' : 'el ' + DIAS[dd]) + ' a las ' + hora12(h[0]) };
     }
     return { clase: 'is-closed', titulo: 'Cerrado', detalle: '' };

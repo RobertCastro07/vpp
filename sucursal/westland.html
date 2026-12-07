@@ -53,6 +53,43 @@
           "addressCountry": "PA"
         },
         "hasMap": "https://maps.app.goo.gl/ngB5vRpSEVhRf1GDA",
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Friday"
+            ],
+            "opens": "11:00",
+            "closes": "19:30"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": [
+              "Saturday"
+            ],
+            "opens": "10:00",
+            "closes": "19:30"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": [
+              "Sunday"
+            ],
+            "opens": "11:00",
+            "closes": "19:30"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "validFrom": "2026-12-08",
+            "validThrough": "2026-12-08",
+            "opens": "11:00",
+            "closes": "19:00"
+          }
+        ],
         "paymentAccepted": "Visa, Mastercard, AmEx, Diners, Discover, UnionPay, JCB, PayPal",
         "parentOrganization": {
           "@type": "Organization",
@@ -113,6 +150,7 @@
     <symbol id="i-route" viewBox="0 0 24 24"><path d="M9 5h8.5a1 1 0 0 1 0 7h-11a1 1 0 0 0 0 7H15"/><circle cx="18" cy="19" r="3"/><circle cx="6" cy="5" r="3"/></symbol>
     <symbol id="i-scan-eye" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="1"/><path d="M18.944 12.33a1 1 0 0 0 0-.66 7.5 7.5 0 0 0-13.888 0 1 1 0 0 0 0 .66 7.5 7.5 0 0 0 13.888 0"/></symbol>
     <symbol id="i-share-2" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/></symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/></symbol>
     <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/><path d="M20 2v4"/><path d="M22 4h-4"/><circle cx="4" cy="20" r="2"/></symbol>
     <symbol id="i-star" viewBox="0 0 24 24"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z"/></symbol>
     <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></symbol>
@@ -144,7 +182,7 @@
           <span class="sp-h1__name">Westland Mall</span>
         </h1>
         <p class="sp-zona"><svg class="sp-ico" aria-hidden="true"><use href="#i-map-pin"/></svg>Arraiján, Panamá Oeste</p>
-        <p class="sp-status is-pending" data-sp-estado="sp-status"><span class="sp-dot" aria-hidden="true"></span><span><strong>Horario por confirmar</strong> · pregúntanos</span></p>
+        <p class="sp-status is-loading" data-sp-estado="sp-status">&nbsp;</p>
 
         <ul class="sp-actions" aria-label="Acciones rápidas">
           <li><a class="sp-act sp-act--wa" href="https://wa.me/50761495296?text=Hola%2C%20les%20escribo%20a%20la%20sucursal%20de%20Westland%20Mall.%20Quisiera%20hacer%20una%20consulta." target="_blank" rel="noopener"><span class="sp-act__ico"><svg class="sp-ico" aria-hidden="true"><use href="#i-whatsapp"/></svg></span>WhatsApp</a></li>
@@ -204,10 +242,23 @@
 
       <section class="sp-sec" id="horario" aria-labelledby="t-horario">
         <div class="sp-sec__head"><span class="sp-sec__icon"><svg class="sp-ico" aria-hidden="true"><use href="#i-clock"/></svg></span><h2 id="t-horario">Horario</h2></div>
-        <p class="sp-sec__lead">Estamos confirmando el horario de esta sucursal. Escríbenos y te lo decimos al instante.</p>
-        <div class="sp-btns">
-          <a class="sp-btn sp-btn--wa sp-btn--block" href="https://wa.me/50761495296?text=Hola%2C%20%C2%BFcu%C3%A1l%20es%20el%20horario%20de%20la%20sucursal%20de%20Westland%20Mall%3F" target="_blank" rel="noopener"><svg class="sp-ico" aria-hidden="true"><use href="#i-whatsapp"/></svg> Preguntar el horario</a>
-        </div>
+        <p class="sp-hours-now is-loading" data-sp-estado="sp-hours-now">&nbsp;</p>
+        <ul class="sp-hours">
+          <li data-dias="0,1,2,3,4">
+            <span class="sp-hours__day">Lunes a viernes</span>
+            <span class="sp-hours__time">11 a.m. – 7:30 p.m.</span>
+          </li>
+          <li data-dias="5">
+            <span class="sp-hours__day">Sábado</span>
+            <span class="sp-hours__time">10 a.m. – 7:30 p.m.</span>
+          </li>
+          <li data-dias="6">
+            <span class="sp-hours__day">Domingo</span>
+            <span class="sp-hours__time">11 a.m. – 7:30 p.m.</span>
+          </li>
+        </ul>
+        <p class="sp-note sp-note--fecha" data-sp-fecha="2026-12-08"><svg class="sp-ico" aria-hidden="true"><use href="#i-sparkle"/></svg><span><strong>Horario especial · Día de la Madre:</strong> martes 8 de diciembre, 11 a.m. – 7 p.m.</span></p>
+        <p class="sp-note sp-note--fest" id="sp-festivas" hidden><svg class="sp-ico" aria-hidden="true"><use href="#i-sparkle"/></svg><span><strong>Fechas festivas:</strong> el horario puede cambiar. <a href="https://wa.me/50761495296?text=Hola%2C%20%C2%BFqu%C3%A9%20horario%20tendr%C3%A1n%20en%20estas%20fiestas%20en%20la%20sucursal%20de%20Westland%20Mall%3F" target="_blank" rel="noopener">Confírmalo por WhatsApp</a> antes de tu visita.</span></p>
       </section>
 
       <section class="sp-sec" id="whatsapp" aria-labelledby="t-whatsapp">
@@ -225,7 +276,7 @@
           <li><a href="https://wa.me/50761495296?text=Hola%2C%20quisiera%20agendar%20un%20examen%20visual%20en%20la%20sucursal%20de%20Westland%20Mall.%20%C2%BFQu%C3%A9%20disponibilidad%20tienen%3F" target="_blank" rel="noopener"><svg class="sp-ico" aria-hidden="true"><use href="#i-whatsapp"/></svg>Agendar examen visual</a></li>
           <li><a href="https://wa.me/50761495296?text=Hola%2C%20quisiera%20cotizar%20unos%20lentes%20en%20la%20sucursal%20de%20Westland%20Mall." target="_blank" rel="noopener"><svg class="sp-ico" aria-hidden="true"><use href="#i-whatsapp"/></svg>Cotizar mis lentes</a></li>
           <li><a href="https://wa.me/50761495296?text=Hola%2C%20quisiera%20informaci%C3%B3n%20sobre%20lentes%20de%20contacto%20en%20la%20sucursal%20de%20Westland%20Mall." target="_blank" rel="noopener"><svg class="sp-ico" aria-hidden="true"><use href="#i-whatsapp"/></svg>Lentes de contacto</a></li>
-          <li><a href="https://wa.me/50761495296?text=Hola%2C%20%C2%BFcu%C3%A1l%20es%20el%20horario%20de%20la%20sucursal%20de%20Westland%20Mall%3F" target="_blank" rel="noopener"><svg class="sp-ico" aria-hidden="true"><use href="#i-whatsapp"/></svg>¿Cuál es el horario?</a></li>
+          <li><a href="https://wa.me/50761495296?text=Hola%2C%20%C2%BFhasta%20qu%C3%A9%20hora%20atienden%20hoy%20en%20la%20sucursal%20de%20Westland%20Mall%3F" target="_blank" rel="noopener"><svg class="sp-ico" aria-hidden="true"><use href="#i-whatsapp"/></svg>¿Hasta qué hora atienden hoy?</a></li>
         </ul>
         <div class="sp-btns sp-btns--stack">
           <a class="sp-btn sp-btn--wa" href="https://wa.me/50761495296?text=Hola%2C%20les%20escribo%20a%20la%20sucursal%20de%20Westland%20Mall.%20Quisiera%20hacer%20una%20consulta." target="_blank" rel="noopener"><svg class="sp-ico" aria-hidden="true"><use href="#i-whatsapp"/></svg> Abrir chat de WhatsApp</a>
@@ -285,14 +336,14 @@
         <div class="sp-sec__head"><span class="sp-sec__icon"><svg class="sp-ico" aria-hidden="true"><use href="#i-map"/></svg></span><h2 id="t-otras">Otras sucursales</h2></div>
         <nav class="sp-others" aria-label="Otras sucursales de Ópticas Visual Point Panamá">
           <ul>
+            <li><a href="costa-del-este"><svg class="sp-ico" aria-hidden="true"><use href="#i-map-pin"/></svg><span><strong>Costa del Este</strong><small>Ciudad de Panamá</small></span></a></li>
+            <li><a href="albrook-dinosaurio"><svg class="sp-ico" aria-hidden="true"><use href="#i-map-pin"/></svg><span><strong>Albrook Mall</strong><small>Pasillo del Dinosaurio</small></span></a></li>
             <li><a href="el-dorado"><svg class="sp-ico" aria-hidden="true"><use href="#i-map-pin"/></svg><span><strong>Súpercentro El Dorado</strong><small>Ciudad de Panamá</small></span></a></li>
             <li><a href="altaplaza"><svg class="sp-ico" aria-hidden="true"><use href="#i-map-pin"/></svg><span><strong>Altaplaza Mall</strong><small>Ciudad de Panamá</small></span></a></li>
             <li><a href="albrook-central"><svg class="sp-ico" aria-hidden="true"><use href="#i-map-pin"/></svg><span><strong>Albrook Mall</strong><small>Pasillo Central</small></span></a></li>
             <li><a href="los-pueblos"><svg class="sp-ico" aria-hidden="true"><use href="#i-map-pin"/></svg><span><strong>Los Pueblos</strong><small>Ciudad de Panamá</small></span></a></li>
             <li><a href="los-andes"><svg class="sp-ico" aria-hidden="true"><use href="#i-map-pin"/></svg><span><strong>Los Andes</strong><small>San Miguelito, Panamá</small></span></a></li>
             <li><a href="david"><svg class="sp-ico" aria-hidden="true"><use href="#i-map-pin"/></svg><span><strong>David</strong><small>David, Chiriquí</small></span></a></li>
-            <li><a href="albrook-dinosaurio"><svg class="sp-ico" aria-hidden="true"><use href="#i-map-pin"/></svg><span><strong>Albrook Mall</strong><small>Pasillo del Dinosaurio</small></span></a></li>
-            <li><a href="costa-del-este"><svg class="sp-ico" aria-hidden="true"><use href="#i-map-pin"/></svg><span><strong>Costa del Este</strong><small>Ciudad de Panamá</small></span></a></li>
           </ul>
         </nav>
         <a class="sp-link" href="../sucursales">Ver las 9 en el mapa <svg class="sp-ico" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
@@ -313,8 +364,9 @@
   </nav>
   <div class="sp-toast" role="status" aria-live="polite"></div>
 
-  <script id="sp-datos" type="application/json">{"titulo":"Ópticas Visual Point Panamá — Westland Mall","url":"https://visualpointopticas.com/sucursal/westland","pendiente":true,"semana":null,"resenas":null,"escribir":"https://g.page/r/CQK73MRK1qHwEAE/review"}</script>
+  <script id="sp-datos" type="application/json">{"titulo":"Ópticas Visual Point Panamá — Westland Mall","url":"https://visualpointopticas.com/sucursal/westland","pendiente":false,"semana":[["11:00","19:30"],["11:00","19:30"],["11:00","19:30"],["11:00","19:30"],["11:00","19:30"],["10:00","19:30"],["11:00","19:30"]],"fechas":{"2026-12-08":["11:00","19:00"]},"resenas":null,"escribir":"https://g.page/r/CQK73MRK1qHwEAE/review"}</script>
   <script src="../js/sucursal.js" defer></script>
+  <script src="../js/navidad.js" defer></script>
   <script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/sucursal/*"},{"not":{"href_matches":"/sucursal/*.vcf"}}]},"eagerness":"moderate"}]}</script>
 </body>
 </html>

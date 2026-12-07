@@ -26,9 +26,18 @@
       dia: (d.getUTCDay() + 6) % 7, // 0 = lunes … 6 = domingo
       min: d.getUTCHours() * 60 + d.getUTCMinutes(),
       mes: d.getUTCMonth() + 1,
-      fecha: d.getUTCDate()
+      fecha: d.getUTCDate(),
+      iso: d.toISOString().slice(0, 10)
     };
   }
+  // Horario especial de un día puntual (campo `fechas` de js/sucursales.js): manda sobre el semanal
+  function isoMas(n, k) { return k ? new Date(Date.parse(n.iso + 'T12:00:00Z') + k * 864e5).toISOString().slice(0, 10) : n.iso; }
+  function horasDia(semana, fechas, n, k) {
+    var iso = isoMas(n, k);
+    if (fechas && Object.prototype.hasOwnProperty.call(fechas, iso)) return fechas[iso];
+    return semana[(n.dia + k) % 7];
+  }
+
 
   function aMin(hhmm) { var p = hhmm.split(':'); return +p[0] * 60 + +p[1]; }
   function hora12(hhmm) {
@@ -51,17 +60,18 @@
     if (D.pendiente) return { clase: 'is-pending', titulo: 'Horario por confirmar', detalle: 'pregúntanos', n: n };
     if (esFiestaEspecial(n)) return { clase: 'is-special', titulo: 'Horario especial por fiestas', detalle: 'confírmalo por WhatsApp', n: n };
 
-    var hoy = D.semana[n.dia];
+    var hoy = horasDia(D.semana, D.fechas, n, 0);
+    var esp = D.fechas && Object.prototype.hasOwnProperty.call(D.fechas, n.iso) ? ' (horario especial)' : '';
     if (hoy) {
       var abre = aMin(hoy[0]), cierra = aMin(hoy[1]);
       if (n.min >= abre && n.min < cierra) {
-        if (cierra - n.min <= 60) return { clase: 'is-soon', titulo: 'Cierra pronto', detalle: 'a las ' + hora12(hoy[1]), n: n };
-        return { clase: 'is-open', titulo: 'Abierto ahora', detalle: 'cierra a las ' + hora12(hoy[1]), n: n };
+        if (cierra - n.min <= 60) return { clase: 'is-soon', titulo: 'Cierra pronto', detalle: 'a las ' + hora12(hoy[1]) + esp, n: n };
+        return { clase: 'is-open', titulo: 'Abierto ahora', detalle: 'cierra a las ' + hora12(hoy[1]) + esp, n: n };
       }
       if (n.min < abre) return { clase: 'is-closed', titulo: 'Cerrado ahora', detalle: 'abre hoy a las ' + hora12(hoy[0]), n: n };
     }
     for (var k = 1; k <= 7; k++) {
-      var d = (n.dia + k) % 7, h = D.semana[d];
+      var d = (n.dia + k) % 7, h = horasDia(D.semana, D.fechas, n, k);
       if (h) {
         var cuando = k === 1 ? 'mañana' : 'el ' + DIAS[d];
         return { clase: 'is-closed', titulo: 'Cerrado ahora', detalle: 'abre ' + cuando + ' a las ' + hora12(h[0]), n: n };
@@ -72,6 +82,9 @@
 
   function pintarEstado() {
     var e = estado();
+    document.querySelectorAll('[data-sp-fecha]').forEach(function (p) {
+      p.hidden = p.getAttribute('data-sp-fecha') < e.n.iso; // el aviso se va solo cuando pasa el día
+    });
     var html = '<span class="sp-dot" aria-hidden="true"></span><span><strong>' + e.titulo + '</strong>' +
       (e.detalle ? ' · ' + e.detalle : '') + '</span>';
     document.querySelectorAll('[data-sp-estado]').forEach(function (el) {

@@ -131,7 +131,7 @@
   }
 
   // ---- Formularios (contacto / cotización corporativa) → WhatsApp ----
-  const WHATSAPP_CENTRAL = '50760964657';
+  const WHATSAPP_CENTRAL = '50760402663';
 
   function initContactForm() {
     const forms = document.querySelectorAll('.contact-form');
@@ -193,15 +193,15 @@
   var loaded = false;
 
   var sucursales = [
+    { nombre: 'Costa del Este',                    sub: 'Green Plaza, Av. Centenario',               lat:  9.0151, lng: -79.4764 },
+    { nombre: 'Albrook Mall — Pasillo Dinosaurio', sub: 'Pasillo del Dinosaurio',                     lat:  8.9742, lng: -79.5519 },
     { nombre: 'Súpercentro El Dorado',            sub: 'Piso 1, frente a las escaleras del cine',   lat:  9.0095, lng: -79.5345 },
     { nombre: 'Altaplaza Mall',                    sub: 'Planta baja, entre Swarovski y Félix',       lat:  9.0288, lng: -79.5343 },
     { nombre: 'Albrook Mall — Pasillo Central',    sub: 'Segundo piso, frente a Zara',               lat:  8.9746, lng: -79.5523 },
-    { nombre: 'Albrook Mall — Pasillo Dinosaurio', sub: 'Pasillo del Dinosaurio',                     lat:  8.9742, lng: -79.5519 },
     { nombre: 'Los Pueblos',                       sub: 'Entre Súper 99 y Credichips',                lat:  9.0465, lng: -79.4493 },
-    { nombre: 'Westland Mall',                     sub: 'Entrada 1, al lado de la panadería Mambo',   lat:  8.9295, lng: -79.6975 }, // pin aproximado
     { nombre: 'Los Andes',                         sub: 'Frente a la estación del metro',             lat:  9.0494, lng: -79.5086 },
+    { nombre: 'Westland Mall',                     sub: 'Entrada 1, al lado de la panadería Mambo',   lat:  8.9295, lng: -79.6975 }, // pin aproximado
     { nombre: 'David, Chiriquí',                   sub: 'Al lado del Hotel Ciudad de David',          lat:  8.4292, lng: -82.4254 },
-    { nombre: 'Costa del Este',                    sub: 'Green Plaza, Av. Centenario',               lat:  9.0151, lng: -79.4764 },
   ];
 
   function initLeafletMap() {

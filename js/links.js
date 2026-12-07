@@ -18,8 +18,16 @@
     var d = new Date(Date.now() - 5 * 3600 * 1000);
     var prueba = new URLSearchParams(location.search).get('hora');
     if (prueba && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(prueba)) d = new Date(prueba + ':00Z');
-    return { dia: (d.getUTCDay() + 6) % 7, min: d.getUTCHours() * 60 + d.getUTCMinutes(), mes: d.getUTCMonth() + 1, fecha: d.getUTCDate() };
+    return { dia: (d.getUTCDay() + 6) % 7, min: d.getUTCHours() * 60 + d.getUTCMinutes(), mes: d.getUTCMonth() + 1, fecha: d.getUTCDate(), iso: d.toISOString().slice(0, 10) };
   }
+  // Horario especial de un día puntual (campo `fechas` de js/sucursales.js): manda sobre el semanal
+  function isoMas(n, k) { return k ? new Date(Date.parse(n.iso + 'T12:00:00Z') + k * 864e5).toISOString().slice(0, 10) : n.iso; }
+  function horasDia(semana, fechas, n, k) {
+    var iso = isoMas(n, k);
+    if (fechas && Object.prototype.hasOwnProperty.call(fechas, iso)) return fechas[iso];
+    return semana[(n.dia + k) % 7];
+  }
+
   function aMin(hhmm) { var p = hhmm.split(':'); return +p[0] * 60 + +p[1]; }
   function hora12(hhmm) {
     var m = aMin(hhmm), h = Math.floor(m / 60), mm = m % 60;
@@ -30,10 +38,10 @@
   function esFiestaEspecial(n) {
     return (n.mes === 12 && (n.fecha === 24 || n.fecha === 25 || n.fecha === 31)) || (n.mes === 1 && n.fecha === 1);
   }
-  function estado(semana, n) {
+  function estado(semana, fechas, n) {
     if (!semana) return { clase: 'is-pending', titulo: 'Horario por confirmar', detalle: '' };
     if (esFiestaEspecial(n)) return { clase: 'is-special', titulo: 'Horario especial', detalle: 'por fiestas' };
-    var hoy = semana[n.dia];
+    var hoy = horasDia(semana, fechas, n, 0);
     if (hoy) {
       var abre = aMin(hoy[0]), cierra = aMin(hoy[1]);
       if (n.min >= abre && n.min < cierra) {
@@ -43,7 +51,7 @@
       if (n.min < abre) return { clase: 'is-closed', titulo: 'Cerrado', detalle: 'abre hoy ' + hora12(hoy[0]) };
     }
     for (var k = 1; k <= 7; k++) {
-      var dd = (n.dia + k) % 7, h = semana[dd];
+      var dd = (n.dia + k) % 7, h = horasDia(semana, fechas, n, k);
       if (h) return { clase: 'is-closed', titulo: 'Cerrado', detalle: 'abre ' + (k === 1 ? 'mañana' : 'el ' + DIAS[dd]) + ' ' + hora12(h[0]) };
     }
     return { clase: 'is-closed', titulo: 'Cerrado', detalle: '' };
@@ -52,7 +60,9 @@
   var filas = [].slice.call(document.querySelectorAll('[data-lk-semana]')).map(function (li) {
     var sem = null;
     try { sem = li.getAttribute('data-lk-semana') ? JSON.parse(li.getAttribute('data-lk-semana')) : null; } catch (e) { sem = null; }
-    return { el: li.querySelector('[data-lk-estado]'), semana: sem };
+    var fe = null;
+    try { fe = li.getAttribute('data-lk-fechas') ? JSON.parse(li.getAttribute('data-lk-fechas')) : null; } catch (e) { fe = null; }
+    return { el: li.querySelector('[data-lk-estado]'), semana: sem, fechas: fe };
   });
   var live = document.querySelector('[data-lk-live]');
 
@@ -60,7 +70,7 @@
     var n = ahoraPanama();
     var abiertas = 0;
     filas.forEach(function (f) {
-      var e = estado(f.semana, n);
+      var e = estado(f.semana, f.fechas, n);
       if (e.clase === 'is-open' || e.clase === 'is-soon') abiertas++;
       if (!f.el) return;
       f.el.className = 'lk-suc__estado ' + e.clase;
