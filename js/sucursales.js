@@ -81,7 +81,7 @@ const SUCURSALES = [
     descripcion: 'Pasillo central, segundo piso, frente a Zara.',
     horario: 'Lun–Sáb: 10:00 a.m – 7:00 p.m | Dom y Feriados: 11:00 a.m – 6:00 p.m',
     whatsapp: '50760911977',
-    maps: 'https://maps.google.com/?q=Albrook+Mall+Panama',
+    maps: 'https://maps.app.goo.gl/mzfLa2EKUSWeunXJ6', // ficha de Google de la sucursal (link del usuario, 2026-12-07: es la del Pasillo Central)
     badge: 'Albrook #1',
     slug: 'albrook-central',
     coords: [8.9746, -79.5523],
@@ -90,7 +90,7 @@ const SUCURSALES = [
     destino: 'Albrook Mall, Panamá',
     horas: { 'lun-sab': '10:00-19:00', dom: '11:00-18:00' },
     feriados: 'dom',
-    resena: '',
+    resena: 'https://g.page/r/CSMGcz6ihrJfEAE/review', // link oficial de Google para dejar reseña (2026-12-07: es la del Pasillo Central)
     placeId: '',
   },
   {
