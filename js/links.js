@@ -1,6 +1,6 @@
 /* ================================================
    Visual Point Panamá — links.js
-   Página de links (links.html, prefijo lk-). El HTML ya trae todos los
+   Página de links (ig.html → /ig, prefijo lk-). El HTML ya trae todos los
    links (lo escribe herramientas/generar-sucursales.js); aquí se agrega:
      · estado en vivo de cada sucursal y "X de 9 sucursales abiertas ahora"
        (hora de Panamá, la misma lógica que el directorio y los perfiles)

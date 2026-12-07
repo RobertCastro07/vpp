@@ -12,8 +12,9 @@
                             perfil), filtros y contenedor del mapa
      s/<slug>.html          respaldo de la redirección del QR
      api/_lugares.json      slug → placeId para api/resenas.js
-     links.html             página de links para la bio de Instagram
-                            (/links): sus sucursales y links de reseña
+     ig.html                página de links para la bio de Instagram
+                            (/ig, corto a propósito; /links redirige ahí
+                            desde vercel.json): sus sucursales y links de reseña
                             salen de aquí; los demás links, de TILES en
                             paginaLinks(); íconos propios: VP de iconos.js
 
@@ -749,8 +750,12 @@ function respaldoQR(s) {
 `;
 }
 
-/* ---------- Página de links (links.html, estilo "link en la bio") ----------
-   Para poner en la bio de Instagram: visualpointopticas.com/links
+// Dirección de la página de links (va escrita en la bio de Instagram: que sea corta)
+const RUTA_LINKS = 'ig';
+
+/* ---------- Página de links (ig.html, estilo "link en la bio") ----------
+   Para poner en la bio de Instagram: visualpointopticas.com/ig (corto a propósito:
+   va escrito en el perfil; no lleva QR). /links redirige aquí desde vercel.json.
    Las sucursales, sus WhatsApp y los links de reseña salen de js/sucursales.js;
    los demás links están aquí abajo (TILES). Íconos propios: VP en herramientas/iconos.js.
    Estilos: css/links.css · lógica: js/links.js */
@@ -769,7 +774,7 @@ function paginaLinks(sucursales) {
   const waCentral = (texto) => `https://wa.me/${WA_CENTRAL}?text=${encodeURIComponent(texto)}`;
   const waMain = waCentral('Hola, me interesa información sobre sus servicios');
   const numeroCentral = `+507 ${WA_CENTRAL.slice(3, 7)}-${WA_CENTRAL.slice(7)}`;
-  const url = `${DOMINIO}/links`;
+  const url = `${DOMINIO}/${RUTA_LINKS}`;
   const pos = (s) => { const i = ORDEN_DIRECTORIO.indexOf(s.slug); return i < 0 ? 99 : i; };
   const lista = [...sucursales].sort((a, b) => pos(a) - pos(b));
 
@@ -996,8 +1001,8 @@ for (const s of sucursales) {
   console.log(`✓ sucursal/${s.slug}  ${s.horas ? '' : '(horario por confirmar) '}${s.resena ? '(link de reseña) ' : ''}${id ? '' : '(sin placeId: no muestra la calificación de Google)'}`);
 }
 console.log(`✓ s/<slug>.html (${sucursales.length} respaldos del QR)`);
-fs.writeFileSync(path.join(RAIZ, 'links.html'), paginaLinks(sucursales));
-console.log('✓ links.html (página de links para la bio de Instagram)');
+fs.writeFileSync(path.join(RAIZ, `${RUTA_LINKS}.html`), paginaLinks(sucursales));
+console.log(`✓ ${RUTA_LINKS}.html (página de links para la bio de Instagram: ${DOMINIO.replace(/^https:\/\//, '')}/${RUTA_LINKS})`);
 // Mapa slug → placeId para la función api/resenas.js (solo sucursales con placeId)
 const lugares = {};
 for (const s of sucursales) if (idLugar(s)) lugares[s.slug] = idLugar(s);

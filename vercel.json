@@ -11,6 +11,11 @@
       "source": "/sucursal",
       "destination": "/sucursales",
       "permanent": true
+    },
+    {
+      "source": "/links",
+      "destination": "/ig",
+      "permanent": false
     }
   ],
   "rewrites": [
