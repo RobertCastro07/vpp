@@ -61,14 +61,18 @@
     if (esFiestaEspecial(n)) return { clase: 'is-special', titulo: 'Horario especial por fiestas', detalle: 'confírmalo por WhatsApp', n: n };
 
     var hoy = horasDia(D.semana, D.fechas, n, 0);
-    var esp = D.fechas && Object.prototype.hasOwnProperty.call(D.fechas, n.iso) ? ' (horario especial)' : '';
+    var esp = '';
+    if (D.fechas && Object.prototype.hasOwnProperty.call(D.fechas, n.iso)) {
+      var motivo = D.motivos && D.motivos[n.iso];
+      esp = 'Horario especial' + (motivo ? ' · ' + motivo : '');
+    }
     if (hoy) {
       var abre = aMin(hoy[0]), cierra = aMin(hoy[1]);
       if (n.min >= abre && n.min < cierra) {
-        if (cierra - n.min <= 60) return { clase: 'is-soon', titulo: 'Cierra pronto', detalle: 'a las ' + hora12(hoy[1]) + esp, n: n };
-        return { clase: 'is-open', titulo: 'Abierto ahora', detalle: 'cierra a las ' + hora12(hoy[1]) + esp, n: n };
+        if (cierra - n.min <= 60) return { clase: 'is-soon', titulo: 'Cierra pronto', detalle: 'a las ' + hora12(hoy[1]), extra: esp, n: n };
+        return { clase: 'is-open', titulo: 'Abierto ahora', detalle: 'cierra a las ' + hora12(hoy[1]), extra: esp, n: n };
       }
-      if (n.min < abre) return { clase: 'is-closed', titulo: 'Cerrado ahora', detalle: 'abre hoy a las ' + hora12(hoy[0]), n: n };
+      if (n.min < abre) return { clase: 'is-closed', titulo: 'Cerrado ahora', detalle: 'abre hoy a las ' + hora12(hoy[0]), extra: esp, n: n };
     }
     for (var k = 1; k <= 7; k++) {
       var d = (n.dia + k) % 7, h = horasDia(D.semana, D.fechas, n, k);
@@ -85,8 +89,9 @@
     document.querySelectorAll('[data-sp-fecha]').forEach(function (p) {
       p.hidden = p.getAttribute('data-sp-fecha') < e.n.iso; // el aviso se va solo cuando pasa el día
     });
-    var html = '<span class="sp-dot" aria-hidden="true"></span><span><strong>' + e.titulo + '</strong>' +
-      (e.detalle ? ' · ' + e.detalle : '') + '</span>';
+    var html = '<span class="sp-dot" aria-hidden="true"></span><span class="sp-status__txt"><strong>' + e.titulo + '</strong>' +
+      (e.detalle ? ' · ' + e.detalle : '') +
+      (e.extra ? '<small class="sp-status__extra">' + e.extra + '</small>' : '') + '</span>';
     document.querySelectorAll('[data-sp-estado]').forEach(function (el) {
       el.className = el.getAttribute('data-sp-estado') + ' ' + e.clase;
       el.innerHTML = html;
@@ -213,7 +218,7 @@
 
   // ---- Secciones que aparecen al hacer scroll ----
   var reducido = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var secciones = document.querySelectorAll('.sp-main > .sp-sec');
+  var secciones = document.querySelectorAll('.sp-main > .sp-sec, .sp-doc');
   if (!reducido && 'IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (entradas) {
       entradas.forEach(function (en) {
@@ -221,7 +226,7 @@
       });
     }, { rootMargin: '0px 0px -8% 0px' });
     secciones.forEach(function (s) {
-      if (s.getBoundingClientRect().top < window.innerHeight) return; // ya visible: sin animación
+      if (s.getBoundingClientRect().top < window.innerHeight) { s.classList.add('is-in'); return; } // ya visible: sin animación de entrada
       s.classList.add('sp-reveal');
       io.observe(s);
     });

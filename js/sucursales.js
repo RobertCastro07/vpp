@@ -43,6 +43,12 @@
      aviso, especial → opcionales (ver Westland y Costa del Este).
      whatsappCentral → opcional: true si la sucursal usa el WhatsApp central (hoy ninguna).
      fotos    → [{src, alt}] fotos reales (galería del perfil y foto de su tarjeta).
+     doctor   → opcional: { nombre: 'Dra. …' o 'Dr. …', cargo, foto } la doctora o el doctor
+                en jefe de la sucursal. `foto` es la base del nombre: hacen falta
+                <foto>-480.webp y <foto>-720.webp (3:4, 480×640 y 720×960) y
+                <foto>-cara.webp (160×160, la cara). Sale en el perfil (tarjeta con
+                la foto; tercera columna en pantallas grandes), en su tarjeta del
+                directorio y en el JSON-LD (employee).
      portada  → opcional: versión liviana de la primera foto para la portada del
                 perfil (<45 KB). Sin portada se usa fotos[0] o la foto de marca.
 ================================================ */
@@ -118,7 +124,7 @@ const SUCURSALES = [
   {
     id: 5,
     // Antes "Costa Verde" (La Chorrera). Se mudó a Westland Mall el 29 ago 2026 (mismo equipo).
-    // PENDIENTE: confirmar que el WhatsApp siga siendo el mismo de Costa Verde.
+    // WhatsApp: el mismo de Costa Verde (confirmado por el usuario, 2026-12-07).
     nombre: 'Westland Mall',
     descripcion: 'Entrada 1, pasillo amarillo, al lado de la panadería Mambo, frente a Caja de Ahorros.',
     horario: 'Lun–Vie: 11:00 a.m – 7:30 p.m | Sáb: 10:00 a.m – 7:30 p.m | Dom: 11:00 a.m – 7:30 p.m',
@@ -167,6 +173,8 @@ const SUCURSALES = [
     horas: { 'lun-vie': '09:00-18:00', sab: '09:00-15:00', dom: null },
     resena: 'https://g.page/r/CYOsWsIr6OcZEAE/review', // link oficial de Google para dejar reseña (2026-12-07)
     placeId: '',
+    // Doctora en jefe de la sucursal (foto que pasó el usuario el 2026-12-07; el nombre, tal como está bordado en la bata).
+    doctor: { nombre: 'Dra. Silvia Suira G.', cargo: 'Optometrista', foto: 'images/equipo/david-dra-silvia-suira' },
   },
   {
     id: 8,

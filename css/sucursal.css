@@ -254,6 +254,14 @@ h1, h2, h3, p { margin: 0; }
 .sp-status[hidden] { display: none; }
 .is-loading { visibility: hidden; } /* reserva el espacio mientras carga el JS (sin saltos) */
 .sp-status strong { color: var(--sp-ivory); font-family: var(--sp-head); font-weight: 700; font-size: 0.84rem; }
+.sp-status__txt { text-align: left; } /* si el texto baja a 2 líneas, que no quede centrado y desarmado */
+.sp-status__extra {
+  display: flex; align-items: center; gap: 5px;
+  margin-top: 2px;
+  font-family: var(--sp-head); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.02em;
+  color: var(--sp-gold);
+}
+.sp-status__extra::before { content: '✦'; font-size: 0.7rem; }
 .sp-dot {
   position: relative;
   width: 9px; height: 9px;
@@ -1001,6 +1009,139 @@ h1, h2, h3, p { margin: 0; }
 }
 
 /* ================================================
+   DOCTORA / DOCTOR EN JEFE (campo `doctor` de js/sucursales.js)
+   Retrato en arco (la forma del arco del logo) con marco dorado,
+   sello giratorio y el nombre sobre la foto. En celular va después
+   de la promoción; en pantallas grandes, tercera columna fija.
+================================================ */
+.sp-doc {
+  position: relative;
+  display: grid;
+  grid-template-areas: "foto" "btn";
+  margin: 28px 16px 0;
+  padding: 18px 18px 20px;
+  border-radius: 28px;
+  background:
+    radial-gradient(110% 60% at 50% 0%, rgba(245, 200, 0, 0.1), transparent 62%),
+    var(--sp-surface);
+  border: 1px solid var(--sp-line);
+}
+.sp-doc__marco {
+  grid-area: foto;
+  position: relative;
+  aspect-ratio: 3 / 4;
+  border-radius: 50% 50% 24px 24px / 37.5% 37.5% 24px 24px;
+  background: linear-gradient(160deg, #FFF1A8 0%, #F5C800 32%, #C9A800 68%, #FFE45C 100%);
+  box-shadow: 0 26px 60px rgba(0, 0, 0, 0.5);
+}
+.sp-doc__marco::before { /* halo fino alrededor del arco */
+  content: '';
+  position: absolute; inset: -9px;
+  border-radius: 50% 50% 32px 32px / 37.5% 37.5% 32px 32px;
+  border: 1px solid rgba(245, 200, 0, 0.26);
+  pointer-events: none;
+}
+.sp-doc__ventana {
+  position: absolute; inset: 3px;
+  overflow: hidden;
+  border-radius: 50% 50% 21px 21px / 37.5% 37.5% 21px 21px;
+  background: #efe5cf; /* el marfil de la foto, mientras carga */
+  isolation: isolate;
+}
+.sp-doc__img {
+  display: block;
+  width: 100%; height: 100%;
+  object-fit: cover; object-position: 50% 0;
+  transition: transform 1s var(--sp-ease);
+}
+.sp-doc__ventana::after { /* velo para leer el nombre sobre la foto */
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, transparent 50%, rgba(13, 12, 11, 0.5) 68%, rgba(13, 12, 11, 0.94) 100%);
+}
+.sp-doc__ventana::before { /* destello que cruza el retrato al aparecer */
+  content: '';
+  position: absolute; inset: 0; z-index: 1;
+  background: linear-gradient(105deg, transparent 38%, rgba(255, 246, 207, 0.5) 50%, transparent 62%);
+  transform: translateX(-130%);
+  pointer-events: none;
+}
+.sp-doc.is-in .sp-doc__ventana::before { animation: sp-doc-brillo 1.7s 0.35s var(--sp-ease) both; }
+@media (hover: hover) {
+  .sp-doc:hover .sp-doc__ventana::before { animation: sp-doc-brillo 1.4s var(--sp-ease) both; }
+  .sp-doc:hover .sp-doc__img { transform: scale(1.035); }
+}
+@keyframes sp-doc-brillo { from { transform: translateX(-130%); } to { transform: translateX(130%); } }
+
+.sp-doc__sello {
+  position: absolute; top: 6px; right: 6px; z-index: 3;
+  width: 84px; height: 84px;
+  font-family: var(--sp-head);
+  filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.55));
+}
+.sp-doc__giro { transform-origin: 60px 60px; animation: sp-spin 26s linear infinite; }
+
+.sp-doc__placa {
+  grid-area: foto;
+  align-self: end;
+  z-index: 2;
+  padding: 0 20px 24px;
+  text-align: center;
+}
+.sp-doc__kicker {
+  display: inline-flex; align-items: center; gap: 8px;
+  margin: 0 0 6px;
+  font-family: var(--sp-head); font-size: 0.68rem; font-weight: 700;
+  letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--sp-gold);
+}
+.sp-doc__kicker::before, .sp-doc__kicker::after { content: ''; width: 18px; height: 1px; background: currentColor; opacity: 0.7; }
+.sp-doc__name {
+  margin: 0;
+  font-family: var(--sp-head); font-size: 1.6rem; font-weight: 800;
+  line-height: 1.1; letter-spacing: -0.01em;
+  color: #fff;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.55);
+}
+.sp-doc__cargo { margin: 6px 0 0; font-size: 0.86rem; color: rgba(244, 240, 232, 0.82); }
+.sp-doc__btn {
+  grid-area: btn;
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 50px;
+  margin-top: 18px;
+  padding: 12px 20px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #FFE45C 0%, #F5C800 100%);
+  color: #111;
+  font-family: var(--sp-head); font-size: 0.86rem; font-weight: 700;
+  text-decoration: none; text-align: center;
+  box-shadow: 0 12px 30px rgba(245, 200, 0, 0.22);
+  transition: transform 0.25s var(--sp-ease), box-shadow 0.25s;
+}
+.sp-doc__btn .sp-ico { width: 20px; height: 20px; flex: none; }
+@media (hover: hover) { .sp-doc__btn:hover { transform: translateY(-2px); box-shadow: 0 16px 36px rgba(245, 200, 0, 0.3); } }
+
+/* Tablet: retrato a la izquierda y el nombre al lado */
+@media (min-width: 600px) {
+  .sp-doc {
+    max-width: 560px;
+    margin: 28px auto 0;
+    padding: 22px;
+    grid-template-columns: 210px minmax(0, 1fr);
+    grid-template-areas: "foto placa" "foto btn";
+    column-gap: 28px;
+  }
+  .sp-doc__placa { grid-area: placa; align-self: end; padding: 0; text-align: left; }
+  .sp-doc__kicker::before { display: none; }
+  .sp-doc__ventana::after { display: none; }
+  .sp-doc__name { font-size: 1.75rem; text-shadow: none; }
+  .sp-doc__cargo { color: var(--sp-mute); }
+  .sp-doc__btn { align-self: start; justify-self: start; }
+  .sp-doc__btn-mas { display: none; } /* "Agenda tu examen": al lado del nombre ya se entiende con quién */
+  .sp-doc__sello { top: 12px; right: auto; left: 176px; width: 74px; height: 74px; }
+}
+
+/* ================================================
    TABLET Y ESCRITORIO
 ================================================ */
 @media (max-width: 359px) {
@@ -1063,6 +1204,35 @@ h1, h2, h3, p { margin: 0; }
   .sp-bar { display: none; }
   .sp-toast { bottom: 32px; }
   .sp-end { grid-column: 1 / -1; padding-bottom: 32px; }
+  /* Con doctora/doctor en jefe: su tarjeta arriba de las secciones */
+  .sp-layout--doc .sp-head { grid-column: 1; grid-row: 1 / span 2; }
+  .sp-layout--doc .sp-doc { grid-column: 2; grid-row: 1; margin: 0; max-width: none; }
+  .sp-layout--doc .sp-main { grid-column: 2; grid-row: 2; }
+}
+
+/* Pantallas grandes con doctora/doctor en jefe: tercera columna fija */
+@media (min-width: 1280px) {
+  .sp-layout--doc {
+    grid-template-columns: 390px minmax(0, 1fr) 300px;
+    max-width: 1440px;
+    gap: 28px;
+  }
+  .sp-layout--doc .sp-head { grid-row: 1; }
+  .sp-layout--doc .sp-main { grid-row: 1; }
+  .sp-layout--doc .sp-doc {
+    grid-column: 3; grid-row: 1;
+    position: sticky; top: 32px;
+    padding: 16px 16px 18px;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "foto" "btn";
+  }
+  .sp-layout--doc .sp-doc__placa { grid-area: foto; padding: 0 14px 20px; text-align: center; }
+  .sp-layout--doc .sp-doc__kicker::before { display: block; }
+  .sp-layout--doc .sp-doc__ventana::after { display: block; }
+  .sp-layout--doc .sp-doc__name { font-size: 1.32rem; text-shadow: 0 2px 14px rgba(0, 0, 0, 0.55); }
+  .sp-layout--doc .sp-doc__cargo { font-size: 0.8rem; color: rgba(244, 240, 232, 0.82); }
+  .sp-layout--doc .sp-doc__btn { justify-self: stretch; margin-top: 14px; padding: 12px 14px; font-size: 0.84rem; }
+  .sp-layout--doc .sp-doc__sello { top: 2px; right: 2px; left: auto; width: 76px; height: 76px; }
 }
 
 /* ================================================

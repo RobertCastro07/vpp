@@ -221,6 +221,27 @@
 }
 .sx-card__where .sx-ico { width: 16px; height: 16px; margin-top: 3px; color: var(--sx-gold); }
 
+/* Doctora/doctor en jefe (campo `doctor`): foto en círculo dorado y su nombre */
+.sx-card__doc {
+  display: flex; align-items: center; gap: 10px;
+  margin: 12px 0 0;
+  font-family: var(--font-heading); font-size: 0.86rem; font-weight: 700; line-height: 1.25;
+  color: #fff;
+}
+.sx-card__doc img {
+  flex: none;
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  border: 2px solid var(--sx-gold);
+  background: #efe5cf;
+  object-fit: cover;
+}
+.sx-card__doc span { display: flex; flex-direction: column; }
+.sx-card__doc small {
+  font-size: 0.62rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--sx-gold);
+}
+
 .sx-card__estado {
   display: inline-flex; align-items: center; gap: 8px; align-self: flex-start;
   min-height: 30px; padding: 4px 12px 4px 10px;

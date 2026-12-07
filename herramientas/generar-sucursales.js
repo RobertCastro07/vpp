@@ -114,6 +114,28 @@ function fechasEsp(s) {
   }
   return out;
 }
+// Doctora o doctor en jefe de la sucursal (campo `doctor` de js/sucursales.js)
+function infoDoctor(s) {
+  const d = s.doctor;
+  if (!d) return null;
+  if (!d.nombre || !d.foto) throw new Error(`${s.slug}: a "doctor" le falta nombre o foto`);
+  for (const suf of ['-480.webp', '-720.webp', '-cara.webp']) {
+    if (!fs.existsSync(path.join(RAIZ, d.foto + suf))) throw new Error(`${s.slug}: falta la foto ${d.foto}${suf}`);
+  }
+  const dra = /^dra\.?\s/i.test(d.nombre);
+  const dr = !dra && /^dr\.?\s/i.test(d.nombre);
+  return {
+    nombre: d.nombre,
+    cargo: d.cargo || 'Optometrista',
+    foto: d.foto,
+    titulo: dra ? 'Doctora en jefe' : dr ? 'Doctor en jefe' : 'Optometrista en jefe',
+    trato: dra ? 'la doctora' : dr ? 'el doctor' : d.nombre,
+    persona: d.nombre.replace(/^dra?\.?\s+/i, ''), // sin "Dra."/"Dr." (para el JSON-LD)
+    prefijo: dra ? 'Dra.' : dr ? 'Dr.' : '',
+    articulo: dra ? 'la ' : dr ? 'el ' : '', // "con la Dra. …"
+  };
+}
+
 // "martes 8 de diciembre"
 function fechaLarga(iso) {
   const d = new Date(iso + 'T12:00:00Z');
@@ -157,6 +179,7 @@ function pagina(s, todas) {
   const sem = semana(s);
   const fotos = Array.isArray(s.fotos) ? s.fotos : [];
   const portada = s.portada || (fotos.length ? fotos[0].src : PORTADA); // s.portada: versión liviana de la foto
+  const doc = infoDoctor(s);
   const imagenLd = fotos.length ? fotos[0].src : PORTADA_LD;
   const ogImg = fotos.length ? fotos[0].src : OG_GENERICA;
   const esCoord = /^-?\d+(\.\d+)?,-?\d+(\.\d+)?$/.test(s.destino);
@@ -240,6 +263,15 @@ function pagina(s, todas) {
             closes: f.horas ? normHora(f.horas.split('-')[1], s.slug) : '00:00',
           }))),
         } : {}),
+        ...(doc ? {
+          employee: {
+            '@type': 'Person',
+            name: doc.persona,
+            ...(doc.prefijo ? { honorificPrefix: doc.prefijo } : {}),
+            jobTitle: `${doc.cargo} (${doc.titulo.toLowerCase()})`,
+            image: `${DOMINIO}/${doc.foto}-720.webp`,
+          },
+        } : {}),
         paymentAccepted: PAGOS.join(', '),
         parentOrganization: {
           '@type': 'Organization',
@@ -267,6 +299,7 @@ function pagina(s, todas) {
     pendiente: !sem,
     semana: sem,
     fechas: fechasEsp(s),
+    motivos: s.fechas && s.fechas.length ? Object.fromEntries(s.fechas.map((f) => [f.dia, f.motivo || ''])) : null,
     resenas: placeId ? `/api/resenas?s=${s.slug}` : null, // calificación real de Google (api/resenas.js)
     escribir: resena,
   };
@@ -279,6 +312,35 @@ function pagina(s, todas) {
     ? '<p class="sp-status is-loading" data-sp-estado="sp-status">&nbsp;</p>'
     : `<p class="sp-status is-pending" data-sp-estado="sp-status"><span class="sp-dot" aria-hidden="true"></span><span><strong>Horario por confirmar</strong> · pregúntanos</span></p>`;
 
+  // Doctora/doctor en jefe: retrato en arco con el sello giratorio. En celular va después de la promoción;
+  // en pantallas grandes, en una tercera columna fija (ver .sp-layout--doc en css/sucursal.css).
+  const sello = doc ? (() => {
+    const texto = `${doc.titulo} · ${MARCA.replace('Ópticas ', '')} · `.toUpperCase();
+    return `<svg class="sp-doc__sello" viewBox="0 0 120 120" aria-hidden="true">
+          <defs><path id="sp-doc-circ" d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1-88 0"/></defs>
+          <circle cx="60" cy="60" r="57" fill="#0d0c0b" stroke="#C9A800" stroke-width="1.2"/>
+          <circle cx="60" cy="60" r="31" fill="none" stroke="rgba(245,200,0,.35)" stroke-width="1"/>
+          <g class="sp-doc__giro"><text font-size="10.2" font-weight="700" letter-spacing="1.4" fill="#F5C800"><textPath href="#sp-doc-circ" textLength="272" lengthAdjust="spacing">${esc(texto)}</textPath></text></g>
+          <g fill="none" stroke="#F5C800" stroke-width="3.2" stroke-linecap="round" transform="translate(60 61)"><circle cx="-11" cy="0" r="8.5"/><circle cx="11" cy="0" r="8.5"/><path d="M-2.5-1.5q2.5-3 5 0M-19.5-2l-4-3.5M19.5-2l4-3.5"/></g>
+        </svg>`;
+  })() : '';
+  const waDoc = doc ? wa(`Hola, quisiera agendar un examen visual con ${doc.articulo}${doc.nombre} en la sucursal de ${nombreCorto}.`) : '';
+  const docHtml = doc ? `
+
+    <aside class="sp-doc" id="doctora" aria-labelledby="t-doc">
+      <div class="sp-doc__marco">
+        <div class="sp-doc__ventana">
+          <img class="sp-doc__img" src="../${doc.foto}-720.webp" srcset="../${doc.foto}-480.webp 480w, ../${doc.foto}-720.webp 720w" sizes="(min-width: 1280px) 300px, (min-width: 600px) 220px, 92vw" width="720" height="960" alt="${esc(doc.nombre)}, ${esc(doc.cargo.toLowerCase())}, ${esc(doc.titulo.toLowerCase())} de la sucursal de ${esc(nombreCorto)}" loading="lazy" decoding="async">
+        </div>
+      </div>
+      ${sello}
+      <div class="sp-doc__placa">
+        <p class="sp-doc__kicker">${esc(doc.titulo)}</p>
+        <h2 class="sp-doc__name" id="t-doc">${esc(doc.nombre)}</h2>
+        <p class="sp-doc__cargo">${esc(doc.cargo)} · ${esc(nombreCorto)}</p>
+      </div>
+      <a class="sp-doc__btn" href="${waDoc}" target="_blank" rel="noopener">${ico('whatsapp')}<span>Agenda tu examen<span class="sp-doc__btn-mas"> con ${esc(doc.trato)}</span></span></a>
+    </aside>` : '';
   const aviso = s.aviso ? `
       <div class="sp-aviso">
         ${ico('sparkles')}
@@ -401,7 +463,7 @@ function pagina(s, todas) {
 <!-- Generado por herramientas/generar-sucursales.js a partir de js/sucursales.js. No editar a mano. -->
   %%SPRITE%%
 
-  <div class="sp-layout">
+  <div class="sp-layout${doc ? ' sp-layout--doc' : ''}">
 
     <header class="sp-head">
       <div class="sp-cover">
@@ -448,7 +510,7 @@ function pagina(s, todas) {
         <p class="sp-promo__text">${PROMO}</p>
         <a class="sp-promo__btn" href="${waPromo}" target="_blank" rel="noopener">${ico('whatsapp')} Quiero mis aros gratis</a>
       </div>${aviso}
-    </header>
+    </header>${docHtml}
 
     <main class="sp-main" id="contenido">
 
@@ -680,7 +742,8 @@ function directorio(sucursales) {
               </div>
               <span class="sx-card__dist" data-sx-dist hidden></span>
             </div>
-            <p class="sx-card__where">${ic('map-pin')}<span>${esc(s.descripcion)}</span></p>
+            <p class="sx-card__where">${ic('map-pin')}<span>${esc(s.descripcion)}</span></p>${infoDoctor(s) ? `
+            <p class="sx-card__doc"><img src="${infoDoctor(s).foto}-cara.webp" alt="" width="40" height="40" loading="lazy" decoding="async"><span><small>${esc(infoDoctor(s).titulo)}</small>${esc(infoDoctor(s).nombre)}</span></p>` : ''}
             <span class="sx-card__estado is-cargando" data-sx-estado>&nbsp;</span>
             <div class="sx-card__acc">
               <a class="sx-card__wa" href="${wa}" target="_blank" rel="noopener noreferrer" aria-label="Escribir por WhatsApp a ${esc(nombreCorto)}">${ic('whatsapp')}WhatsApp</a>
