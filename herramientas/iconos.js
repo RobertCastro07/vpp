@@ -3,6 +3,7 @@
    (perfiles de sucursal, página de links y habladores de mostrador).
    UI: Lucide (licencia ISC), trazos de 24×24.
    MARCAS: Simple Icons (CC0), rellenos de 24×24.
+   VP: íconos propios de Visual Point (página de links), 48×48.
 ================================================ */
 'use strict';
 
@@ -52,4 +53,25 @@ const MARCAS = {
   waze: "M13.218 0C9.915 0 6.835 1.49 4.723 4.148c-1.515 1.913-2.31 4.272-2.31 6.706v1.739c0 .894-.62 1.738-1.862 1.813-.298.025-.547.224-.547.522-.05.82.82 2.31 2.012 3.502.82.844 1.788 1.515 2.832 2.036a3 3 0 0 0 2.955 3.528 2.966 2.966 0 0 0 2.931-2.385h2.509c.323 1.689 2.086 2.856 3.974 2.21 1.64-.546 2.36-2.409 1.763-3.924a12.84 12.84 0 0 0 1.838-1.465 10.73 10.73 0 0 0 3.18-7.65c0-2.882-1.118-5.589-3.155-7.625A10.899 10.899 0 0 0 13.218 0zm0 1.217c2.558 0 4.967.994 6.78 2.807a9.525 9.525 0 0 1 2.807 6.78A9.526 9.526 0 0 1 20 17.585a9.647 9.647 0 0 1-6.78 2.807h-2.46a3.008 3.008 0 0 0-2.93-2.41 3.03 3.03 0 0 0-2.534 1.367v.024a8.945 8.945 0 0 1-2.41-1.788c-.844-.844-1.316-1.614-1.515-2.11a2.858 2.858 0 0 0 1.441-.846 2.959 2.959 0 0 0 .795-2.036v-1.789c0-2.11.696-4.197 2.012-5.861 1.863-2.385 4.62-3.726 7.6-3.726zm-2.41 5.986a1.192 1.192 0 0 0-1.191 1.192 1.192 1.192 0 0 0 1.192 1.193A1.192 1.192 0 0 0 12 8.395a1.192 1.192 0 0 0-1.192-1.192zm7.204 0a1.192 1.192 0 0 0-1.192 1.192 1.192 1.192 0 0 0 1.192 1.193 1.192 1.192 0 0 0 1.192-1.193 1.192 1.192 0 0 0-1.192-1.192zm-7.377 4.769a.596.596 0 0 0-.546.845 4.813 4.813 0 0 0 4.346 2.757 4.77 4.77 0 0 0 4.347-2.757.596.596 0 0 0-.547-.845h-.025a.561.561 0 0 0-.521.348 3.59 3.59 0 0 1-3.254 2.061 3.591 3.591 0 0 1-3.254-2.061.64.64 0 0 0-.546-.348z",
 };
 
-module.exports = { UI, MARCAS };
+// VP: íconos propios de Visual Point (dibujados para el sitio, 48×48), con temas de óptica.
+// Van en línea (no en el sprite) para poder animarlos. Clases que pinta el CSS de la página:
+// .i-b trazo marfil · .i-g trazo dorado · .i-f relleno dorado · .i-k relleno del fondo (tapa lo de atrás)
+// .i-pt puntos · .i-suave/.i-ven medio tono · .i-sombra sombra dorada · .i-tinte tinte del cristal · .i-brillo reflejo
+const VP = {
+  // Agenda tu examen visual: calendario con un ojo
+  agenda: '<rect class="i-b" x="7" y="10" width="34" height="31" rx="6"/><path class="i-b" d="M16 6v7M32 6v7M7 18.5h34"/><g class="i-ojo"><path class="i-g" d="M12.5 30.5c3-4.6 6.9-6.9 11.5-6.9s8.5 2.3 11.5 6.9c-3 4.6-6.9 6.9-11.5 6.9s-8.5-2.3-11.5-6.9z"/><circle class="i-f" cx="24" cy="30.5" r="3.9"/><circle class="i-k" cx="25.3" cy="29.2" r="1.15"/></g>',
+  // Encuentra tu sucursal: pin con lentes adentro
+  sucursal: '<ellipse class="i-sombra" cx="24" cy="44.2" rx="6.5" ry="1.6"/><g class="i-pin"><path class="i-b" d="M24 41.5S9.5 28.9 9.5 19.6a14.5 14.5 0 0 1 29 0c0 9.3-14.5 21.9-14.5 21.9z"/><circle class="i-g" cx="18.4" cy="20" r="4.3"/><circle class="i-g" cx="29.6" cy="20" r="4.3"/><path class="i-g" d="M22.7 19.3c.9-1.1 1.7-1.1 2.6 0"/></g>',
+  // Tecnología en cristales: lente con tinte (fotocromático), reflejo y rayos de luz
+  cristal: '<defs><clipPath id="vp-cl-lente"><path d="M9 23.5c0-7.6 5.3-11.5 14.6-11.5 9.6 0 16.4 2.3 16.4 11 0 8.3-6.2 13.5-15.4 13.5S9 31.6 9 23.5z"/></clipPath><linearGradient id="vp-tinte" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F5C800" stop-opacity=".6"/><stop offset=".55" stop-color="#F5C800" stop-opacity=".12"/><stop offset="1" stop-color="#F5C800" stop-opacity="0"/></linearGradient></defs><g clip-path="url(#vp-cl-lente)"><rect class="i-tinte" width="48" height="48"/><path class="i-brillo" d="M14 31 31 14M19 35l17-17"/></g><path class="i-b" d="M9 23.5c0-7.6 5.3-11.5 14.6-11.5 9.6 0 16.4 2.3 16.4 11 0 8.3-6.2 13.5-15.4 13.5S9 31.6 9 23.5z"/><g class="i-rayos"><path class="i-g" d="M5 9.5l3.6 3.4M12.5 4.5l1.6 4.6M3.5 17.5l4.6.6"/></g><path class="i-b" d="M40 21.5l4.5-1.8"/>',
+  // Programa Empresarial: edificio con lentes en la fachada
+  empresa: '<rect class="i-b" x="11" y="7" width="26" height="35" rx="2.5"/><path class="i-b i-ven" d="M17 12.5h3M28 12.5h3M17 17.5h3M28 17.5h3M17 33.5h3M28 33.5h3"/><path class="i-b" d="M21 42v-6h6v6"/><g class="i-lentes"><circle class="i-k i-g" cx="18.3" cy="25.5" r="4.8"/><circle class="i-k i-g" cx="29.7" cy="25.5" r="4.8"/><path class="i-g" d="M23 24.8c.6-.8 1.4-.8 2 0M13.6 24.6 7 22.8M34.4 24.6 41 22.8"/></g>',
+  // Visita nuestra web: ventana con el arco del logo
+  web: '<rect class="i-b" x="5" y="8.5" width="38" height="31" rx="5"/><path class="i-b" d="M5 16h38"/><circle class="i-pt" cx="10" cy="12.3" r="1.2"/><circle class="i-pt" cx="14" cy="12.3" r="1.2"/><circle class="i-pt" cx="18" cy="12.3" r="1.2"/><path class="i-g i-arco" d="M12 32c6.8-7.6 17.2-7.6 24 0"/><path class="i-b i-suave" d="M18 35.2h12"/>',
+  // Correo: sobre con sello dorado
+  correo: '<rect class="i-b" x="5" y="11" width="38" height="27" rx="4"/><path class="i-b" d="M6.5 13 24 26.5 41.5 13"/><circle class="i-f" cx="24" cy="27" r="3.6"/>',
+  // Destello de 4 puntas (promoción)
+  destello: '<path class="i-f" d="M24 4c1.6 9.4 5.6 13.4 15 15-9.4 1.6-13.4 5.6-15 15-1.6-9.4-5.6-13.4-15-15 9.4-1.6 13.4-5.6 15-15z"/><path class="i-f" d="M38 31c.7 3.8 2.2 5.3 6 6-3.8.7-5.3 2.2-6 6-.7-3.8-2.2-5.3-6-6 3.8-.7 5.3-2.2 6-6z"/>',
+};
+
+module.exports = { UI, MARCAS, VP };

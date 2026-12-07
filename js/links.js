@@ -6,6 +6,7 @@
        (hora de Panamá, la misma lógica que el directorio y los perfiles)
      · botón Compartir (menú del teléfono o copiar el link)
      · botón flotante de WhatsApp que aparece cuando el link principal ya no se ve
+     · los íconos propios del mosaico se animan una vez al aparecer
    Probar otra hora: ?hora=2026-12-24T18:30
 ================================================ */
 (function () {
@@ -123,5 +124,17 @@
     }).observe(principal);
   } else if (flot) {
     flot.classList.add('is-visible');
+  }
+
+  /* ---------- Íconos del mosaico: se animan una vez al aparecer (en el celular no hay "pasar el mouse") ---------- */
+  var bento = document.querySelector('.lk-bento');
+  if (bento && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entradas) {
+      if (entradas.some(function (e) { return e.isIntersecting; })) {
+        bento.classList.add('is-visto');
+        io.disconnect();
+      }
+    }, { threshold: 0.5 });
+    io.observe(bento);
   }
 })();

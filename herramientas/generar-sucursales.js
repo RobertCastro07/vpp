@@ -14,7 +14,8 @@
      api/_lugares.json      slug → placeId para api/resenas.js
      links.html             página de links para la bio de Instagram
                             (/links): sus sucursales y links de reseña
-                            salen de aquí; los demás links, de paginaLinks()
+                            salen de aquí; los demás links, de TILES en
+                            paginaLinks(); íconos propios: VP de iconos.js
 
    Uso:   node herramientas/generar-sucursales.js
    Sin dependencias: solo Node.
@@ -43,7 +44,7 @@ const PORTADA_LD = 'images/hero/index-hero.webp';
 const OG_GENERICA = 'images/og/og-image.webp?v=2';
 
 /* ---------- Íconos (Lucide, ISC · Simple Icons, CC0) ---------- */
-const { UI, MARCAS } = require('./iconos');
+const { UI, MARCAS, VP } = require('./iconos');
 
 // Cada página lleva un sprite con solo los íconos que usa (<symbol> + <use>)
 let usados = new Set();
@@ -750,14 +751,20 @@ function respaldoQR(s) {
 
 /* ---------- Página de links (links.html, estilo "link en la bio") ----------
    Para poner en la bio de Instagram: visualpointopticas.com/links
-   La lista de sucursales y los links de reseña salen de js/sucursales.js;
-   los demás links están aquí abajo (LINKS). Estilos: css/links.css · lógica: js/links.js */
+   Las sucursales, sus WhatsApp y los links de reseña salen de js/sucursales.js;
+   los demás links están aquí abajo (TILES). Íconos propios: VP en herramientas/iconos.js.
+   Estilos: css/links.css · lógica: js/links.js */
 function paginaLinks(sucursales) {
   const usadosLk = new Set();
   const ic = (nombre) => {
     if (!UI[nombre] && !MARCAS[nombre]) throw new Error('Ícono desconocido: ' + nombre);
     usadosLk.add(nombre);
     return `<svg class="lk-ico" aria-hidden="true"><use href="#lk-i-${nombre}"/></svg>`;
+  };
+  // Ícono propio, en línea para poder animarlo
+  const vp = (nombre, extra) => {
+    if (!VP[nombre]) throw new Error('Ícono propio desconocido: ' + nombre);
+    return `<svg class="lk-vp${extra ? ' ' + extra : ''}" viewBox="0 0 48 48" aria-hidden="true">${VP[nombre]}</svg>`;
   };
   const waCentral = (texto) => `https://wa.me/${WA_CENTRAL}?text=${encodeURIComponent(texto)}`;
   const waMain = waCentral('Hola, me interesa información sobre sus servicios');
@@ -766,49 +773,58 @@ function paginaLinks(sucursales) {
   const pos = (s) => { const i = ORDEN_DIRECTORIO.indexOf(s.slug); return i < 0 ? 99 : i; };
   const lista = [...sucursales].sort((a, b) => pos(a) - pos(b));
 
-  // [ícono, título, detalle, href, externo, clase extra]
-  const LINKS = [
-    ['whatsapp', 'Escríbenos por WhatsApp', `Atención general · ${numeroCentral}`, waMain, true, 'lk-link--wa'],
-    ['calendar-check', 'Agenda tu examen visual', 'Por WhatsApp, en la sucursal que prefieras',
-      waCentral('Hola, quisiera agendar un examen visual. ¿Qué disponibilidad tienen?'), true, ''],
-    ['map-pin', 'Encuentra tu sucursal', `${sucursales.length} sucursales · horario y cómo llegar`, 'sucursales', false, ''],
-    ['sparkles', 'Servicios y tecnología en cristales', 'Transitions, antirreflejo, Blue Cut y progresivos', 'servicios', false, ''],
-    ['building-2', 'Programa Empresarial de Salud Visual', 'Para empresas · sin costo para la empresa', 'corporativo', false, ''],
-    ['globe', 'Visita nuestra web', 'visualpointopticas.com', './', false, ''],
+  // Mosaico de links: [ícono propio, título, detalle, href, externo]
+  const TILES = [
+    ['agenda', 'Agenda tu examen visual', 'Reserva por WhatsApp',
+      waCentral('Hola, quisiera agendar un examen visual. ¿Qué disponibilidad tienen?'), true],
+    ['sucursal', 'Encuentra tu sucursal', `${sucursales.length} en Panamá · horarios`, 'sucursales', false],
+    ['cristal', 'Tecnología en cristales', 'Transitions, Blue Cut y más', 'servicios', false],
+    ['empresa', 'Programa Empresarial', 'Sin costo para la empresa', 'corporativo', false],
   ];
-
-  const links = LINKS.map(([i, t, d, href, ext, cls], n) => `
-        <li style="--i:${n}"><a class="lk-link${cls ? ' ' + cls : ''}" href="${esc(href)}"${ext ? ' target="_blank" rel="noopener"' : ''}${n === 0 ? ' data-lk-wa-principal' : ''}>
-          <span class="lk-link__ico">${ic(i)}</span>
-          <span class="lk-link__txt"><strong>${t}</strong><small>${esc(d)}</small></span>
-          <span class="lk-link__go">${ic(ext ? 'arrow-up-right' : 'chevron-right')}</span>
+  const tiles = TILES.map(([i, t, d, href, ext], n) => `
+        <li style="--i:${n}"><a class="lk-tile lk-tile--${i}" href="${esc(href)}"${ext ? ' target="_blank" rel="noopener"' : ''}>
+          <span class="lk-tile__ico">${vp(i)}</span>
+          <span class="lk-tile__go">${ic(ext ? 'arrow-up-right' : 'arrow-right')}</span>
+          <span class="lk-tile__txt"><strong>${t}</strong><small>${esc(d)}</small></span>
         </a></li>`).join('');
 
+  // Nombre corto para los botones de reseña; las dos de Albrook llevan su pasillo debajo para no confundirlas
   const corto = (s) => {
     const [base, sub] = s.nombre.split(' — ');
-    const b = base.split(', ')[0].replace(/^Súpercentro /, '').replace(/ Mall$/, '');
-    return sub ? `${b} · ${sub.replace(/^Pasillo (del )?/, '')}` : b;
+    return [base.split(', ')[0].replace(/^Súpercentro /, '').replace(/ Mall$/, ''), sub || ''];
   };
 
-  const filas = lista.map((s, i) => {
-    const [base, sub] = s.nombre.split(' — ');
-    const titulo = base.includes(', ') ? base.split(', ')[0] : base;
-    const nombreCorto = sub ? `${base} (${sub})` : base;
-    const sem = semana(s);
-    const wa = `https://wa.me/${s.whatsapp}?text=${encodeURIComponent(`Hola, les escribo a la sucursal de ${nombreCorto}. Quisiera hacer una consulta.`)}`;
+  // Sucursales agrupadas por zona (mismo número que el directorio y su mapa)
+  const grupos = REGIONES.map((r) => {
+    const deZona = lista.filter((s) => region(s) === r.id);
+    if (!deZona.length) return '';
+    const filas = deZona.map((s) => {
+      const i = lista.indexOf(s);
+      const [base, sub] = s.nombre.split(' — ');
+      const titulo = base.includes(', ') ? base.split(', ')[0] : base;
+      const nombreCorto = sub ? `${base} (${sub})` : base;
+      const sem = semana(s);
+      const wa = `https://wa.me/${s.whatsapp}?text=${encodeURIComponent(`Hola, les escribo a la sucursal de ${nombreCorto}. Quisiera hacer una consulta.`)}`;
+      return `
+            <li data-lk-semana="${sem ? esc(JSON.stringify(sem)) : ''}">
+              <a class="lk-suc__link" href="sucursal/${s.slug}">
+                <span class="lk-suc__pin" aria-hidden="true"><span>${String(i + 1).padStart(2, '0')}</span></span>
+                <span class="lk-suc__txt">
+                  <strong>${esc(titulo)}${sub ? ` <span>${esc(sub)}</span>` : ''}</strong>
+                  <small>${esc(s.zona)}</small>
+                  <span class="lk-suc__estado" data-lk-estado hidden></span>
+                </span>
+                ${ic('chevron-right')}
+              </a>
+              <a class="lk-suc__wa" href="${wa}" target="_blank" rel="noopener" aria-label="WhatsApp de la sucursal de ${esc(nombreCorto)}">${ic('whatsapp')}</a>
+            </li>`;
+    }).join('');
     return `
-          <li data-lk-semana="${sem ? esc(JSON.stringify(sem)) : ''}">
-            <a class="lk-suc__link" href="sucursal/${s.slug}">
-              <span class="lk-suc__num" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>
-              <span class="lk-suc__txt">
-                <strong>${esc(titulo)}${sub ? ` <span>${esc(sub)}</span>` : ''}</strong>
-                <small>${esc(s.zona)}</small>
-                <span class="lk-suc__estado" data-lk-estado hidden></span>
-              </span>
-              ${ic('chevron-right')}
-            </a>
-            <a class="lk-suc__wa" href="${wa}" target="_blank" rel="noopener" aria-label="WhatsApp de la sucursal de ${esc(nombreCorto)}">${ic('whatsapp')}</a>
-          </li>`;
+        <div class="lk-suc__grupo">
+          <p class="lk-suc__zona">${esc(r.nombre)}<span>${deZona.length}</span></p>
+          <ul>${filas}
+          </ul>
+        </div>`;
   }).join('');
 
   // Reseña: el link de Google de la sucursal o, si aún no lo tiene, la tarjeta de reseña de su perfil
@@ -816,10 +832,12 @@ function paginaLinks(sucursales) {
     const placeId = idLugar(s);
     const href = s.resena || (placeId ? `https://search.google.com/local/writereview?placeid=${placeId}` : `sucursal/${s.slug}#resena`);
     const ext = /^https:/.test(href);
+    const [nom, sub] = corto(s);
     return `
-          <li><a href="${esc(href)}"${ext ? ' target="_blank" rel="noopener"' : ''}>${esc(corto(s))}</a></li>`;
+          <li><a href="${esc(href)}"${ext ? ' target="_blank" rel="noopener"' : ''}>${ic('star')}<span>${esc(nom)}${sub ? `<small>${esc(sub)}</small>` : ''}</span></a></li>`;
   }).join('');
 
+  const arco = (cls) => `<svg class="${cls}" viewBox="0 0 44 12" aria-hidden="true"><path d="M2 10.5C12.5 1.5 31.5 1.5 42 10.5"/></svg>`;
   const desc = `WhatsApp, nuestras ${sucursales.length} sucursales, la promoción vigente, reseñas en Google y redes de ${MARCA}, todo en un solo lugar.`;
 
   const cuerpo = `
@@ -851,6 +869,7 @@ function paginaLinks(sucursales) {
   <meta name="twitter:description" content="${esc(desc)}">
   <meta name="twitter:image" content="${DOMINIO}/${OG_GENERICA}">
 
+  <link rel="preload" as="image" href="${PORTADA}" fetchpriority="high">
   <link rel="preload" as="font" type="font/woff2" href="fonts/montserrat-latin-variable.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="fonts/opensans-latin-variable.woff2" crossorigin>
   <link rel="stylesheet" href="css/links.css">
@@ -860,43 +879,58 @@ function paginaLinks(sucursales) {
 <!-- Generado por herramientas/generar-sucursales.js (paginaLinks). No editar a mano. -->
   %%SPRITE%%
   <div class="lk-bg" aria-hidden="true"></div>
-  <button class="lk-share" type="button" data-lk-compartir aria-label="Compartir esta página">${ic('share-2')}</button>
 
-  <main class="lk-wrap">
-
-    <header class="lk-head">
+  <header class="lk-head">
+    <div class="lk-cover">
+      <img class="lk-cover__img" src="${PORTADA}" alt="" width="1200" height="670" fetchpriority="high" decoding="async">
+      <button class="lk-share" type="button" data-lk-compartir aria-label="Compartir esta página">${ic('share-2')}</button>
+    </div>
+    <div class="lk-perfil">
       <svg class="lk-arco" viewBox="0 0 320 70" aria-hidden="true"><path d="M8 64C70 18 250 18 312 64" fill="none" stroke="url(#lk-arco-g)" stroke-width="3" stroke-linecap="round"/><defs><linearGradient id="lk-arco-g" x1="0" x2="1"><stop offset="0" stop-color="#F5C800" stop-opacity="0"/><stop offset=".5" stop-color="#FFD700"/><stop offset="1" stop-color="#F5C800" stop-opacity="0"/></linearGradient></defs></svg>
       <div class="lk-avatar" aria-hidden="true"><div class="lk-avatar__inner"><img src="images/logo/logo-lb-trp.svg" alt="" width="90" height="42"></div></div>
       <h1 class="lk-h1"><span class="lk-h1__pre">Ópticas</span> <span class="lk-h1__main">Visual Point Panamá</span></h1>
-      <p class="lk-bio">Exámenes visuales, aros para todos los estilos y cristales con tecnología. ${sucursales.length} sucursales en Panamá.</p>
+      <p class="lk-bio">Exámenes visuales, aros para todos los estilos y cristales con tecnología.</p>
       <p class="lk-live is-loading" data-lk-live>&nbsp;</p>
       <ul class="lk-social" aria-label="Redes y contacto">
         <li><a href="${INSTAGRAM}" target="_blank" rel="noopener" aria-label="Instagram: @visualpointpanama">${ic('instagram')}</a></li>
         <li><a href="${FACEBOOK}" target="_blank" rel="noopener" aria-label="Facebook: VisualPointGroup">${ic('facebook')}</a></li>
         <li><a href="${waMain}" target="_blank" rel="noopener" aria-label="WhatsApp: ${numeroCentral}">${ic('whatsapp')}</a></li>
-        <li><a href="mailto:${EMAIL}" aria-label="Correo: ${EMAIL}">${ic('mail')}</a></li>
+        <li><a href="mailto:${EMAIL}" aria-label="Correo: ${EMAIL}">${vp('correo')}</a></li>
       </ul>
-    </header>
+    </div>
+  </header>
+
+  <main class="lk-wrap">
 
     <section class="lk-promo" aria-labelledby="lk-t-promo">
-      <svg class="lk-promo__glasses" viewBox="0 0 100 60" aria-hidden="true"><g fill="none" stroke="#111" stroke-width="5" stroke-linecap="round"><circle cx="28" cy="34" r="18"/><circle cx="72" cy="34" r="18"/><path d="M46 31q4-6 8 0M10 30 3 24M90 30l7-6"/></g></svg>
-      <span class="lk-promo__kicker">${ic('gift')} Promoción vigente</span>
+      <svg class="lk-promo__glasses" viewBox="0 0 100 60" aria-hidden="true"><g fill="none" stroke="#111" stroke-width="4" stroke-linecap="round"><circle cx="28" cy="34" r="18"/><circle cx="72" cy="34" r="18"/><path d="M46 31q4-6 8 0M10 30 3 24M90 30l7-6"/></g></svg>
+      <span class="lk-promo__kicker">${vp('destello')} Promoción vigente</span>
       <p class="lk-promo__text" id="lk-t-promo">${PROMO}</p>
       <a class="lk-promo__btn" href="${waCentral('Hola, quiero información sobre la promoción de aros gratis')}" target="_blank" rel="noopener">${ic('whatsapp')} Quiero mis aros gratis</a>
     </section>
 
-    <nav aria-label="Links principales">
-      <ul class="lk-links">${links}
+    <nav class="lk-nav" aria-label="Links principales">
+      <a class="lk-wa" href="${waMain}" target="_blank" rel="noopener" data-lk-wa-principal>
+        <span class="lk-wa__ico">${ic('whatsapp')}</span>
+        <span class="lk-wa__txt"><strong>Escríbenos por WhatsApp</strong><small>Atención general · <span>${numeroCentral}</span></small></span>
+        <span class="lk-wa__go">${ic('arrow-up-right')}</span>
+      </a>
+      <ul class="lk-bento">${tiles}
       </ul>
+      <a class="lk-fila" href="./">
+        <span class="lk-fila__ico">${vp('web')}</span>
+        <span class="lk-fila__txt"><strong>Visita nuestra web</strong><small>visualpointopticas.com</small></span>
+        <span class="lk-fila__go">${ic('arrow-right')}</span>
+      </a>
     </nav>
 
     <section class="lk-sec" aria-labelledby="lk-t-suc">
       <div class="lk-sec__head">
-        <h2 id="lk-t-suc">Nuestras sucursales</h2>
+        <h2 class="lk-titulo" id="lk-t-suc">${arco('lk-titulo__arco')}Nuestras sucursales</h2>
         <a class="lk-sec__more" href="sucursales">Ver mapa ${ic('arrow-right')}</a>
       </div>
-      <ul class="lk-suc">${filas}
-      </ul>
+      <div class="lk-suc">${grupos}
+      </div>
     </section>
 
     <section class="lk-sec lk-resena" aria-labelledby="lk-t-resena">
