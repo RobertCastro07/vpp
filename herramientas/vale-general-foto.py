@@ -8,7 +8,10 @@ de la escena generada con IA (con una tarjeta verde de croma en la billetera):
      sobre la billetera como recién sacada: tapa el verde de croma (lo que
      asome de él se rellena con cuero), lleva sombra sobre el cuero hacia abajo
      a la derecha (la luz viene de arriba a la izquierda) y un giro leve. No se
-     agranda (escala <= 1) ni se retoca: un factor parejo de 0,97. Se ven los
+     agranda (escala <= 1) ni se retoca su contenido: solo recibe la luz de la
+     escena (factor de 0,89 a 0,77 en diagonal, igual en los tres canales), un
+     filo de luz de 1 px en los bordes que miran a la luz y una oclusión
+     pegada a los de abajo y la derecha, para que tenga cuerpo. Se ven los
      datos de muestra de la imagen oficial (4946 1234 5678 9012, "Juan A. Pérez
      González", "Empresa S.A."), tal como la publica Vale General;
   2. retoques: quita la tapa del marcador y lo pasa a negro mate con los
@@ -37,7 +40,15 @@ import numpy as np
 
 DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'vale-general')
 
-FACTOR_TARJETA = 0.97  # parejo; entre 0,95 y 1,0
+# Luz de la escena sobre la tarjeta (no retoca su contenido: los tres canales
+# por igual). La luz viene de arriba a la izquierda y la billetera está en la
+# zona oscura: factor 0,89 en la esquina de arriba a la izquierda y 0,77 en la
+# de abajo a la derecha, para que no parezca iluminada por su cuenta.
+LUZ_TARJETA = (0.89, 0.77)
+# grosor de la tarjeta: filo de luz de 1 px en los bordes que miran a la luz
+# (BGR, opacidad) y oclusión corta y densa en los de abajo y la derecha (px, opacidad)
+FILO_TARJETA = ((0xEC, 0xE3, 0xBF), 0.38)
+OCLUSION_TARJETA = (4, 0.5)
 # la tarjeta sobre la billetera: un poco más ancha que el verde (margen a cada
 # lado), subida unos px y con un giro leve, como dejada a mano
 TARJETA_MARGEN = 9
@@ -137,6 +148,17 @@ def tarjeta_completa(img, zona, q):
         raise SystemExit('la tarjeta quedaría agrandada (escala %.3f)' % escala)
     tw2, th2 = int(round(tw * escala)), int(round(th * escala))
     chica = cv2.resize(t, (tw2, th2), interpolation=cv2.INTER_AREA).astype(np.float32)
+    # luz: degradado diagonal parejo en los tres canales
+    yy, xx = np.mgrid[0:th2, 0:tw2].astype(np.float32)
+    d = (xx / max(1, tw2 - 1) + yy / max(1, th2 - 1)) / 2
+    chica[..., :3] *= (LUZ_TARJETA[0] + (LUZ_TARJETA[1] - LUZ_TARJETA[0]) * d)[..., None]
+    # filo: el borde de 1 px de la tarjeta cuya normal mira hacia la luz
+    al0 = chica[..., 3] / 255.0
+    borde = al0 - cv2.erode(al0, np.ones((3, 3), np.uint8))
+    gx = cv2.Sobel(al0, cv2.CV_32F, 1, 0, ksize=3)
+    gy = cv2.Sobel(al0, cv2.CV_32F, 0, 1, ksize=3)
+    hacia_luz = np.clip((gx + gy) / (np.hypot(gx, gy) + 1e-6), 0, 1)
+    filo_local = (borde * hacia_luz).astype(np.float32)
     ang = float(np.degrees(np.arctan2(q[1][1] - q[0][1], q[1][0] - q[0][0]))) + TARJETA_GIRO
     a = np.radians(ang)
     cx = float(q[:, 0].mean())
@@ -146,6 +168,7 @@ def tarjeta_completa(img, zona, q):
     M[:, 2] += centro - np.array([tw2 / 2, th2 / 2])
     capa = cv2.warpAffine(chica, M, (W, H), flags=cv2.INTER_LINEAR,
                           borderMode=cv2.BORDER_CONSTANT, borderValue=(0, 0, 0, 0))
+    filo_capa = cv2.warpAffine(filo_local, M, (W, H), flags=cv2.INTER_LINEAR)
     al = capa[..., 3] / 255.0
     sin_tapar = float(((zona > 0) & (al < 0.5)).sum() / max(1, zona.sum()))
     if sin_tapar > 0.03:
@@ -155,7 +178,16 @@ def tarjeta_completa(img, zona, q):
     for dx, dy, sig, op in SOMBRA_TARJETA:
         sm = cv2.warpAffine(al.astype(np.float32), np.float32([[1, 0, dx], [0, 1, dy]]), (W, H))
         out = out * (1 - op * cv2.GaussianBlur(sm, (0, 0), sig))[..., None]
-    out = out * (1 - al[..., None]) + capa[..., :3] * FACTOR_TARJETA * al[..., None]
+    # oclusión pegada a los bordes de abajo y de la derecha
+    px, op = OCLUSION_TARJETA
+    oc = np.zeros_like(al, np.float32)
+    for k in range(1, px + 1):
+        oc = np.maximum(oc, cv2.warpAffine(al.astype(np.float32), np.float32([[1, 0, k], [0, 1, k]]), (W, H)))
+    out = out * (1 - op * cv2.GaussianBlur(oc, (0, 0), 0.8))[..., None]
+    out = out * (1 - al[..., None]) + capa[..., :3] * al[..., None]
+    color, op = FILO_TARJETA
+    filo = np.clip(filo_capa, 0, 1)[..., None] * op
+    out = out * (1 - filo) + np.array(color, np.float32) * filo
     esq = cv2.transform(np.float32([[[0, 0]], [[tw2, 0]], [[tw2, th2]], [[0, th2]]]), M).reshape(4, 2)
     info = {'escala': round(escala, 3), 'giro': round(ang, 2), 'sin_tapar': round(sin_tapar, 4),
             'esquinas': [[round(float(x), 1), round(float(y), 1)] for x, y in esq]}
