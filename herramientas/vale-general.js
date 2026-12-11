@@ -28,18 +28,22 @@
    llevaba la mirada y en la sombra se veía verde oliva.
 
    Después (pedido del usuario: "quiero que se vea la tarjeta completa"), la
-   tarjeta ya no asoma del bolsillo: va entera, apoyada sobre la billetera.
+   tarjeta ya no asoma del bolsillo: va entera, apoyada sobre la billetera. Y
+   como la primera imagen oficial traía datos de muestra (número, "Juan A.
+   Pérez González") y al usuario no le gustó, se cambió por la otra imagen
+   oficial de valegeneral.com, la que no trae datos.
 
    La foto la arma herramientas/vale-general-foto.py (Python + OpenCV) a partir
    de estos archivos de herramientas/vale-general/:
      escena-post.jpg / escena-historia.jpg  escenas generadas con IA (ElevenLabs,
                                 Nano Banana 3), con una tarjeta verde de croma
                                 en la billetera y sin marcas.
-     tarjeta-vale-general.png   imagen oficial de la tarjeta, tal cual la
-                                publica valegeneral.com (no se retoca, no se
-                                agranda ni se le pasa a una IA). Se ve entera,
-                                con sus datos de muestra (los de la imagen
-                                oficial).
+     tarjeta-vale-general.jpg   imagen oficial de la tarjeta sin datos, tal
+                                cual la publica valegeneral.com
+                                (wp-content/uploads/2018/05/tarjeta-1.jpg,
+                                1148×764, sobre fondo blanco). No se retoca,
+                                no se agranda ni se le pasa a una IA: solo se
+                                le quita el fondo blanco. Se ve entera.
 
    Sobre la foto, este script pone el titular, la línea de apoyo y el logo de
    Visual Point. No va la promoción de los aros (junto al vale haría pensar que

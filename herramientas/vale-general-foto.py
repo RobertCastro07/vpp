@@ -11,9 +11,9 @@ de la escena generada con IA (con una tarjeta verde de croma en la billetera):
      agranda (escala <= 1) ni se retoca su contenido: solo recibe la luz de la
      escena (factor de 0,89 a 0,77 en diagonal, igual en los tres canales), un
      filo de luz de 1 px en los bordes que miran a la luz y una oclusión
-     pegada a los de abajo y la derecha, para que tenga cuerpo. Se ven los
-     datos de muestra de la imagen oficial (4946 1234 5678 9012, "Juan A. Pérez
-     González", "Empresa S.A."), tal como la publica Vale General;
+     pegada a los de abajo y la derecha, para que tenga cuerpo. Es la versión
+     oficial sin datos (sin número ni nombre), tal como la publica Vale
+     General: estrella, "Vale General", chip, VISA y las ondas;
   2. retoques: quita la tapa del marcador y lo pasa a negro mate con los
      detalles en el amarillo del arco del logo (#F4E01F): la punta, un anillo
      junto a la punta y la banda del extremo; levanta las sombras de la
@@ -136,12 +136,28 @@ def rellenar_verde(img, zona):
     return cv2.inpaint(np.clip(img, 0, 255).astype(np.uint8), m, 7, cv2.INPAINT_TELEA).astype(np.float32)
 
 
+def recortar_tarjeta(jpg):
+    """La imagen oficial viene sobre fondo blanco: se separa solo el fondo (el
+    blanco unido al borde de la imagen; el blanco del logo y de VISA no se
+    toca) y se recorta al tamaño de la tarjeta. El contenido queda tal cual."""
+    mn, mx = jpg.min(-1).astype(int), jpg.max(-1).astype(int)
+    blanco = ((mn > 225) & (mx - mn < 20)).astype(np.uint8)
+    n, lab = cv2.connectedComponents(blanco, connectivity=4)
+    del_borde = set(np.unique(np.concatenate([lab[0], lab[-1], lab[:, 0], lab[:, -1]]))) - {0}
+    fondo = np.isin(lab, list(del_borde)) & (blanco > 0)
+    if fondo.mean() < 0.01:
+        raise SystemExit('la imagen de la tarjeta no trae el fondo blanco esperado')
+    m = cv2.erode((~fondo).astype(np.uint8), np.ones((3, 3), np.uint8))  # sin el filo blanco
+    ys, xs = np.nonzero(m)
+    y0, y1, x0, x1 = ys.min(), ys.max() + 1, xs.min(), xs.max() + 1
+    al = cv2.GaussianBlur(m.astype(np.float32), (0, 0), 0.6)[y0:y1, x0:x1]
+    return np.dstack([jpg[y0:y1, x0:x1], np.clip(al * 255, 0, 255).astype(np.uint8)])
+
+
 def tarjeta_completa(img, zona, q):
     H, W = img.shape[:2]
-    t = cv2.imread(os.path.join(DIR, 'tarjeta-vale-general.png'), cv2.IMREAD_UNCHANGED)
+    t = recortar_tarjeta(cv2.imread(os.path.join(DIR, 'tarjeta-vale-general.jpg')))
     th, tw = t.shape[:2]
-    if t.shape[2] == 3:
-        t = np.dstack([t, np.full((th, tw), 255, np.uint8)])
     ancho = max(np.linalg.norm(q[1] - q[0]), np.linalg.norm(q[2] - q[3])) + 2 * TARJETA_MARGEN
     escala = float(ancho / tw)
     if escala > 1.0:
