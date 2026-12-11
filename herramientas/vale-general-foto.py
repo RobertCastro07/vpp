@@ -8,13 +8,14 @@ de la escena generada con IA (con una tarjeta verde de croma en la billetera):
      arriba (estrella, logo y VISA); el bolsillo tapa el chip y los datos de
      muestra. No se agranda (escala <= 1) y sus colores no se tocan: un factor
      parejo de 0,97 y una sombra de contacto aparte;
-  2. retoques: quita la tapa del marcador, pasa el marcador a dorado champaña y
-     levanta las sombras de la billetera (grano del cuero + filo de luz cálida),
-     sin tocar la tarjeta;
-  3. el truco del lente: la lista se ve borrosa (como sin lentes) y nítida solo a
-     través de los cristales, con un reflejo suave en el vidrio;
-  4. estampa el logo real de B&A Eyewear en el cristal izquierdo, como la
-     impresión de fábrica de un aro nuevo.
+  2. retoques: quita la tapa del marcador y lo pasa al amarillo del arco del
+     logo (#F4E01F), levanta las sombras de la billetera (grano del cuero + filo
+     de luz cálida), sin tocar la tarjeta;
+  3. el círculo de marcador alrededor de "lentes nuevos" pasa al mismo amarillo:
+     se separa la tinta del papel por su color (la letra azul y los renglones no
+     entran) y solo se cambia esa tinta, con su textura;
+  4. el truco del lente: la lista se ve borrosa (como sin lentes) y nítida solo a
+     través de los cristales, con un reflejo suave en el vidrio.
 
 uso: python3 herramientas/vale-general-foto.py post|historia SALIDA.png
 Necesita opencv y numpy (pip install opencv-python-headless numpy).
@@ -35,6 +36,7 @@ DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'vale-general')
 CHIP_ABAJO = 0.496
 DATOS_ARRIBA = 0.555
 FACTOR_TARJETA = 0.97  # parejo; entre 0,95 y 1,0
+AMARILLO = np.array([0x1F, 0xE0, 0xF4], np.float32)  # BGR del arco del logo, #F4E01F
 
 # Medidas en px de la escena ya llevada a su tamaño final. La escena de la
 # historia es la misma foto extendida hacia arriba y abajo (todo baja 289 px).
@@ -47,7 +49,7 @@ FORMATOS = {
         'cartera': (636, 840, 1056, 1168),
         'libreta': (0, 380, 650, 1270),
         'lentes': [(184, 818, 95, 83, -3), (468, 852, 111, 86, 6)],
-        'logo_ba': (197, 874, 82, -5),  # centro x, centro y, ancho, giro
+        'circulo': (462, 867, 95, 65, 0),  # centro x, centro y, radio x, radio y, giro
     },
     'historia': {
         'escena': 'escena-historia.jpg', 'tam': (1080, 1920),
@@ -57,7 +59,7 @@ FORMATOS = {
         'cartera': (636, 1128, 1056, 1462),
         'libreta': (0, 668, 650, 1560),
         'lentes': [(182, 1108, 95, 84, -3), (468, 1141, 111, 86, 6)],
-        'logo_ba': (195, 1163, 82, -5),
+        'circulo': (462, 1156, 95, 65, 0),
     },
 }
 
@@ -160,7 +162,7 @@ def quitar_tapa(img, poligono, donante):
     return img * (1 - a) + rell * a
 
 
-def marcador_dorado(img, caja):
+def marcador_amarillo(img, caja):
     H, W = img.shape[:2]
     x0, y0, x1, y1 = caja
     L = lab_de(img)[..., 0]
@@ -172,8 +174,8 @@ def marcador_dorado(img, caja):
     mk = (et == 1 + int(np.argmax(st[1:, cv2.CC_STAT_AREA]))).astype(np.uint8)
     mk = cv2.morphologyEx(mk, cv2.MORPH_CLOSE, np.ones((5, 5), np.uint8))
     y = L / 255.0
-    paradas = [(0.10, (14, 26, 44)), (0.30, (46, 84, 130)), (0.50, (92, 149, 184)),
-               (0.68, (128, 184, 212)), (0.88, (190, 224, 242))]  # BGR, dorado champaña
+    paradas = [(0.10, (6, 30, 38)), (0.30, (8, 96, 116)), (0.50, (18, 172, 192)),
+               (0.68, (31, 224, 244)), (0.88, (150, 246, 252))]  # BGR; en 0,68, el #F4E01F
     xs = np.array([p[0] for p in paradas])
     obj = np.stack([np.interp(y, xs, [p[1][c] for p in paradas]) for c in range(3)], -1)
     a = cv2.GaussianBlur(mk.astype(np.float32), (0, 0), 1.0)[..., None]
@@ -207,7 +209,57 @@ def cuero(img, caja, q):
     return img + filo[..., None] * np.array([38, 50, 58], np.float32) * FILO_CUERO  # BGR #3A3226
 
 
-# ---------------------------------------------------------------- 3. lente
+# ---------------------------------------------------------------- 3. círculo
+PESO_TINTA = np.array([0.35, 1.0, 1.6], np.float32)  # L, a, b: manda el color, no la luz
+
+
+def elipse_norm(H, W, cx, cy, rx, ry, ang):
+    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+    t = np.radians(ang)
+    c, s = np.cos(t), np.sin(t)
+    X = ((xx - cx) * c + (yy - cy) * s) / rx
+    Y = (-(xx - cx) * s + (yy - cy) * c) / ry
+    return np.sqrt(X * X + Y * Y)
+
+
+def circulo_amarillo(img, circulo, lente, lo=0.14, hi=0.45, umbral=7.0, sombra=0.5):
+    """Pasa el círculo de marcador dorado de la escena al amarillo del logo.
+
+    Cada píxel se ve como papel + una parte de tinta: se proyecta su diferencia
+    con el papel (mediana local) sobre la dirección de color de la tinta. La letra
+    azul y los renglones grises apuntan a otro lado y quedan fuera."""
+    H, W = img.shape[:2]
+    u8 = np.clip(img, 0, 255).astype(np.uint8)
+    lab8 = cv2.cvtColor(u8, cv2.COLOR_BGR2LAB)
+    lab = lab8.astype(np.float32)
+    fondo = np.stack([cv2.medianBlur(lab8[..., i], 25) for i in range(3)], -1).astype(np.float32)
+    r = elipse_norm(H, W, *circulo)
+    dentro = (elipse_norm(H, W, *lente) < 0.97) & (r > 0.6) & (r < 1.35)
+    crudo = lab - fondo
+    d = crudo * PESO_TINTA
+    yy = np.mgrid[0:H, 0:W][0]
+    fuerte = dentro & (yy > circulo[1] + 20) & (crudo[..., 2] > 12) & (lab[..., 0] > 105)
+    if fuerte.sum() < 200:
+        raise SystemExit('no encontré el círculo de marcador: revisar "circulo" en FORMATOS')
+    v = np.median(d[fuerte], 0)
+    alfa = (d @ v) / float(v @ v)
+    resto = np.linalg.norm(d - alfa[..., None] * v, axis=-1)
+    a = np.clip((alfa - lo) / (hi - lo), 0, 1)
+    a = a * np.clip((umbral * 1.6 - resto) / (umbral * 0.6), 0, 1) * dentro * (lab[..., 0] > 95)
+    a = cv2.GaussianBlur(a.astype(np.float32), (0, 0), 0.6)
+    if (a > 0.5).sum() < 900:  # el trazo completo da unos 1450-1600
+        raise SystemExit('el círculo de marcador salió incompleto: revisar "circulo" en FORMATOS')
+    fondo_bgr = cv2.cvtColor(np.clip(fondo, 0, 255).astype(np.uint8), cv2.COLOR_LAB2BGR).astype(np.float32)
+    gris = cv2.GaussianBlur(fondo_bgr.mean(-1), (0, 0), 4)
+    ref = np.percentile(gris[dentro & (lab[..., 0] > 140)], 92)
+    luz = np.clip(1 - sombra * (1 - gris / ref), 0.6, 1.02)[..., None]
+    # en la sombra el amarillo se va a ámbar, no a verde oliva
+    nueva = AMARILLO * luz ** np.array([1.9, 1.25, 0.85], np.float32)
+    textura = (lab[..., 0] - cv2.GaussianBlur(lab[..., 0], (0, 0), 1.5))[..., None] * 0.45
+    return img * (1 - a[..., None]) + (nueva + textura) * a[..., None]
+
+
+# ---------------------------------------------------------------- 4. lente
 def truco_del_lente(img, libreta, lentes):
     H, W = img.shape[:2]
     x0, y0, x1, y1 = libreta
@@ -258,41 +310,6 @@ def truco_del_lente(img, libreta, lentes):
     return out + (255 - out) * (REFLEJO * banda)[..., None]
 
 
-# ---------------------------------------------------------------- 4. B&A
-def logo_ba(img, cx, cy, ancho, giro):
-    H, W = img.shape[:2]
-    im = np.clip(img, 0, 255) / 255.0
-    lg = cv2.imread(os.path.join(DIR, 'logo-ba.png'), cv2.IMREAD_UNCHANGED)[..., 3].astype(np.float32) / 255
-    h, w = lg.shape
-    alto = ancho * h / w
-    t = np.radians(giro)
-    c, s = np.cos(t), np.sin(t)
-    dst = np.float32([[cx + x * c - y * s, cy + x * s + y * c]
-                      for x, y in [(-ancho / 2, -alto / 2), (ancho / 2, -alto / 2), (ancho / 2, alto / 2), (-ancho / 2, alto / 2)]])
-    SS = 4
-    M = cv2.getPerspectiveTransform(np.float32([[0, 0], [w, 0], [w, h], [0, h]]), dst * SS)
-    big = cv2.warpPerspective(lg, M, (W * SS, H * SS), flags=cv2.INTER_AREA)
-    a = cv2.resize(big, (W, H), interpolation=cv2.INTER_AREA)
-    er = cv2.erode(big, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (SS + 1, SS + 1)))
-    borde = cv2.resize(np.clip(big - er, 0, 1), (W, H), interpolation=cv2.INTER_AREA)
-    y0, y1 = dst[:, 1].min(), dst[:, 1].max()
-    x0, x1 = dst[:, 0].min(), dst[:, 0].max()
-    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
-    tt = np.clip((yy - y0) / max(1, y1 - y0), 0, 1)[..., None]
-    uu = np.clip((xx - x0) / max(1, x1 - x0), 0, 1)[..., None]
-    claro = np.array([126, 196, 222], np.float32) / 255   # BGR #DEC47E
-    medio = np.array([82, 156, 194], np.float32) / 255    # #C29C52 (el dorado del logo B&A)
-    oscuro = np.array([52, 116, 150], np.float32) / 255   # #967434
-    oro = np.where(tt < 0.45, claro + (medio - claro) * (tt / 0.45), medio + (oscuro - medio) * ((tt - 0.45) / 0.55))
-    oro = oro * (0.9 + 0.14 * uu)
-    L = cv2.cvtColor((im * 255).astype(np.uint8), cv2.COLOR_BGR2GRAY).astype(np.float32) / 255
-    brillo = np.clip((cv2.GaussianBlur(L, (0, 0), 1.2) - 0.04) * 2.2, 0, 1)[..., None]
-    oro = 1 - (1 - oro) * (1 - 0.1 * brillo)
-    oro = oro * (1 - 0.28 * borde[..., None]) * 0.9   # un poco apagado: impreso en el vidrio
-    a = a * 0.9
-    return (im * (1 - a[..., None]) + oro * a[..., None]) * 255
-
-
 def main():
     if len(sys.argv) != 3 or sys.argv[1] not in FORMATOS:
         raise SystemExit('uso: vale-general-foto.py post|historia SALIDA.png')
@@ -305,10 +322,10 @@ def main():
         escena = cv2.resize(escena, (W, H), interpolation=cv2.INTER_AREA)
     img, q, info = poner_tarjeta(escena, W, H)
     img = quitar_tapa(img, f['tapa'], f['donante'])
-    img = marcador_dorado(img, f['marcador'])
+    img = marcador_amarillo(img, f['marcador'])
     img = cuero(img, f['cartera'], q)
+    img = circulo_amarillo(img, f['circulo'], f['lentes'][1])
     img = truco_del_lente(img, f['libreta'], f['lentes'])
-    img = logo_ba(img, *f['logo_ba'])
     cv2.imwrite(sys.argv[2], np.clip(img, 0, 255).astype(np.uint8))
     print(json.dumps(info))
 

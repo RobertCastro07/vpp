@@ -14,9 +14,15 @@
    viral 8.7, dirección de arte 8.6, la mirada del cliente 8.6, claridad y
    cumplimiento 8.8): foto cenital sobre piedra negra. Una libreta con la
    lista del súper tachada (arroz, café, porotos, plátanos, leche) se ve
-   borrosa, como sin lentes; a través de un aro B&A se ve nítido "lentes nuevos"
-   con un círculo de marcador dorado. Al lado, el marcador dorado destapado y una
-   billetera con la tarjeta real de Vale General asomando del bolsillo.
+   borrosa, como sin lentes; a través de un aro se ve nítido "lentes nuevos"
+   con un círculo de marcador amarillo. Al lado, el marcador amarillo destapado y
+   una billetera con la tarjeta real de Vale General asomando del bolsillo.
+
+   Ronda 5 (pedido del usuario: "los detalles del marcador con el color amarillo
+   de la marca, como para que se sienta que es de Visual Point", el logo con el
+   arco en amarillo y sin la marca en el aro): marcador, círculo y subrayado en
+   el amarillo del arco del logo (#F4E01F, el del logo oficial) y el logo con su
+   arco amarillo. El aro va sin marca.
 
    La foto la arma herramientas/vale-general-foto.py (Python + OpenCV) a partir
    de estos archivos de herramientas/vale-general/:
@@ -28,9 +34,6 @@
                                 agranda ni se le pasa a una IA). Solo se ve su
                                 franja de arriba: el bolsillo tapa el chip y los
                                 datos de muestra.
-     logo-ba.png                logo real de B&A Eyewear (marca propia), que se
-                                estampa en el cristal izquierdo como la impresión
-                                de fábrica de un aro nuevo.
 
    Sobre la foto, este script pone el titular, la línea de apoyo y el logo de
    Visual Point. No va la promoción de los aros (junto al vale haría pensar que
@@ -57,7 +60,7 @@ const { chromium } = require('playwright');
 const RAIZ = path.join(__dirname, '..');
 const DIR = path.join(__dirname, 'vale-general');
 const PYTHON = process.env.PYTHON || 'python3';
-const ORO = '#C8A66E'; // el dorado del círculo de marcador de la foto
+const AMARILLO = '#F4E01F'; // el del arco del logo: marcador, círculo y subrayado
 
 const FORMATOS = {
   post: {
@@ -91,7 +94,7 @@ html,body{width:${f.W}px;height:${f.H}px;overflow:hidden;background:#000}
 .sub{left:66px;top:${262 + f.dy}px;font:500 34px/1.3 Open;color:rgba(244,240,232,.9);letter-spacing:-.3px;text-shadow:0 2px 14px rgba(0,0,0,.35)}
 .sub b{font-weight:800;color:#fff}
 .firma{right:60px;bottom:${f.firmaAbajo}px;width:250px}
-.firma img{width:100%;display:block;filter:brightness(0) invert(1);opacity:.96}
+.firma img{width:100%;display:block}
 </style></head><body><div class="p">
   <img class="abs foto" src="data:image/png;base64,${b64(foto)}" alt="">
   <div class="abs velo"></div>
@@ -102,7 +105,7 @@ html,body{width:${f.W}px;height:${f.H}px;overflow:hidden;background:#000}
       <feColorMatrix in="t" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -0.25 1.06" result="ta"/>
       <feComposite in="SourceGraphic" in2="ta" operator="in"/>
     </filter></defs>
-    <path id="trazo" d="" fill="${ORO}" filter="url(#grano)"/>
+    <path id="trazo" d="" fill="${AMARILLO}" filter="url(#grano)"/>
   </svg>
   <p class="abs sub"><b>Úsalo en tus lentes</b> en las 9 sucursales de<br>Ópticas Visual Point Panamá.</p>
   <div class="abs firma"><img src="data:image/svg+xml;base64,${logo}" alt="Ópticas Visual Point Panamá"></div>
@@ -133,7 +136,7 @@ async function main() {
   const browser = await chromium.launch();
   try {
     for (const [nombre, f] of Object.entries(FORMATOS)) {
-      // 1. la foto (tarjeta real, retoques, truco del lente, B&A)
+      // 1. la foto (tarjeta real, retoques, círculo amarillo, truco del lente)
       const foto = path.join(tmp, nombre + '.png');
       const out = execFileSync(PYTHON, [path.join(__dirname, 'vale-general-foto.py'), nombre, foto], { encoding: 'utf8' });
       const tarjeta = JSON.parse(out.trim().split('\n').pop());
