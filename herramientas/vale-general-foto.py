@@ -75,6 +75,7 @@ FORMATOS = {
 DESENFOQUE = 3.2   # sigma del papel fuera de los cristales
 REFLEJO = 0.07     # reflejo del vidrio
 GAMMA_CUERO = 0.8
+FILO_MARCADOR = 1.8  # luz de borde del cuerpo negro del marcador
 FILO_CUERO = 0.6
 
 
@@ -218,8 +219,22 @@ def marcador_negro(img, caja):
     amar = cv2.GaussianBlur(amar, (0, 0), 0.9)[..., None]
     y = np.clip(L / 255.0 / np.median(L[mk > 0] / 255.0) * 0.5, 0, 1)
     obj = rampa(y, NEGRO_MATE) * (1 - amar) + rampa(y, AMARILLO_MARCADOR) * amar
+    # filo de luz en el borde de arriba del cuerpo negro (el lado de la luz), para
+    # que no se pierda sobre la piedra
+    normal = np.array([eje[1], -eje[0]], np.float32)
+    if normal[1] > 0:
+        normal = -normal
+    M = np.float32([[1, 0, -normal[0] * 3], [0, 1, -normal[1] * 3]])
+    hacia_luz = cv2.warpAffine(mk, M, (W, H), flags=cv2.INTER_NEAREST)
+    filo = cv2.GaussianBlur((mk & (1 - hacia_luz)).astype(np.float32), (0, 0), 1.2)
+    obj = obj + (filo[..., None] * (1 - amar) * np.array([34, 34, 36], np.float32) * FILO_MARCADOR)
     a = cv2.GaussianBlur(mk.astype(np.float32), (0, 0), 1.0)[..., None]
-    return img * (1 - a) + obj * a
+    out = img * (1 - a) + obj * a
+    # el borde mezclado con el dorado viejo daba un filo café: se deja neutro
+    borde = cv2.dilate(mk, np.ones((5, 5), np.uint8)) & (1 - cv2.erode(mk, np.ones((3, 3), np.uint8)))
+    borde = cv2.GaussianBlur(borde.astype(np.float32), (0, 0), 1.0)[..., None] * (1 - amar)
+    gris = out.mean(-1, keepdims=True) * np.array([1.0, 0.99, 0.97], np.float32)
+    return out * (1 - borde) + gris * borde
 
 
 def cuero(img, caja, q):
@@ -308,7 +323,7 @@ def trazo(H, W, xs, ys, ancho, entrada=14):
     return cv2.resize(capa.astype(np.float32) / 255, (W, H), interpolation=cv2.INTER_AREA)
 
 
-def circulo_amarillo(img, circulo, lente, guia, lo=0.14, hi=0.45, umbral=7.0, sombra=0.3,
+def circulo_amarillo(img, circulo, lente, guia, lo=0.10, hi=0.45, umbral=7.0, sombra=0.3,
                      grosor=0.7, piso=0.7):
     """Pasa el círculo de marcador dorado de la escena al amarillo del logo.
 
@@ -333,7 +348,7 @@ def circulo_amarillo(img, circulo, lente, guia, lo=0.14, hi=0.45, umbral=7.0, so
     v = np.median(d[fuerte], 0)
     alfa = (d @ v) / float(v @ v)
     resto = np.linalg.norm(d - alfa[..., None] * v, axis=-1)
-    ok = np.clip((umbral * 1.6 - resto) / (umbral * 0.6), 0, 1) * dentro * (lab[..., 0] > 95)
+    ok = np.clip((umbral * 1.6 - resto) / (umbral * 0.6), 0, 1) * dentro * (lab[..., 0] > 70)
     a = np.clip((alfa - lo) / (hi - lo), 0, 1) * ok * np.clip((crudo[..., 2] - 2.5) / 4.0, 0, 1)
     # islas chicas fuera (renglones de tono cálido): el círculo es un trazo grande
     n, et, st, _ = cv2.connectedComponentsWithStats((a > 0.25).astype(np.uint8))
