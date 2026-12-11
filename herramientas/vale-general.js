@@ -15,14 +15,17 @@
    cumplimiento 8.8): foto cenital sobre piedra negra. Una libreta con la
    lista del súper tachada (arroz, café, porotos, plátanos, leche) se ve
    borrosa, como sin lentes; a través de un aro se ve nítido "lentes nuevos"
-   con un círculo de marcador amarillo. Al lado, el marcador amarillo destapado y
-   una billetera con la tarjeta real de Vale General asomando del bolsillo.
+   con un círculo de marcador amarillo. Al lado, el marcador destapado (negro con
+   detalles amarillos) y una billetera con la tarjeta real de Vale General
+   asomando del bolsillo.
 
    Ronda 5 (pedido del usuario: "los detalles del marcador con el color amarillo
    de la marca, como para que se sienta que es de Visual Point", el logo con el
-   arco en amarillo y sin la marca en el aro): marcador, círculo y subrayado en
-   el amarillo del arco del logo (#F4E01F, el del logo oficial) y el logo con su
-   arco amarillo. El aro va sin marca.
+   arco en amarillo y sin la marca en el aro): círculo, subrayado y detalles del
+   marcador (punta, anillo y extremo; el cuerpo, negro mate) en el amarillo del
+   arco del logo (#F4E01F, el del logo oficial) y el logo con su arco amarillo.
+   El aro va sin marca. Los jueces pidieron el cuerpo negro: todo amarillo se
+   llevaba la mirada y en la sombra se veía verde oliva.
 
    La foto la arma herramientas/vale-general-foto.py (Python + OpenCV) a partir
    de estos archivos de herramientas/vale-general/:
@@ -101,8 +104,9 @@ html,body{width:${f.W}px;height:${f.H}px;overflow:hidden;background:#000}
   <h1 class="abs titular" id="tit">Tu Vale General<br><span id="neg">no es solo</span> para el súper.</h1>
   <svg class="abs" width="${f.W}" height="${f.H}" style="left:0;top:0;overflow:visible" aria-hidden="true">
     <defs><filter id="grano" x="-5%" y="-60%" width="110%" height="220%">
-      <feTurbulence type="fractalNoise" baseFrequency="0.9 0.35" numOctaves="2" seed="3" result="t"/>
-      <feColorMatrix in="t" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -0.25 1.06" result="ta"/>
+      <!-- vetas a lo largo del trazo, como tinta de marcador seca -->
+      <feTurbulence type="fractalNoise" baseFrequency="0.05 0.9" numOctaves="2" seed="3" result="t"/>
+      <feColorMatrix in="t" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -0.45 1.2" result="ta"/>
       <feComposite in="SourceGraphic" in2="ta" operator="in"/>
     </filter></defs>
     <path id="trazo" d="" fill="${AMARILLO}" filter="url(#grano)"/>
