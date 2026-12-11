@@ -2,27 +2,33 @@
 /* ================================================
    Visual Point Panamá — vale-general.js
 
-   Arma las piezas de redes "Tu Vale General también es para tus lentes"
-   (publicación orgánica) y las deja en herramientas/vale-general/:
+   Arma las piezas de redes "¿Aceptan Vale General? Sí." (publicación
+   orgánica) y las deja en herramientas/vale-general/:
 
      vale-general-post.jpg       1080×1350 (feed de Instagram/Facebook, 4:5)
      vale-general-historia.jpg   1080×1920 (historias y estados de WhatsApp, 9:16)
 
-   Diseño (elegido y afinado con tres jueces: estrategia orgánica, dirección
-   de arte, claridad/cumplimiento): fondo dorado de marca, titular grande,
-   la tarjeta real de Vale General entrando en una banda negra inclinada y
-   unos lentes dorados encima de la banda.
+   Diseño (rehecho el 2026-12-11 a pedido del usuario: "no tanto amarillo",
+   "que no se vea tan saturado", "nos encanta el buen diseño", y el aro de la
+   marca propia B&A; elegido y afinado con tres jueces: estrategia orgánica,
+   dirección de arte, claridad/cumplimiento): papel marfil, la pregunta
+   "¿Aceptan Vale General?", un "Sí." gigante en negro con el punto dorado,
+   la tarjeta real metida en una ranura del papel sobre la línea base del
+   "Sí." (se lee "Sí. [tarjeta]") y un aro B&A debajo. El dorado es
+   solo un acento (el punto y el filete del crédito).
 
    Archivos de la carpeta herramientas/vale-general/:
      tarjeta-vale-general.png   imagen oficial de la tarjeta, tal cual la
                                 publica valegeneral.com (no se retoca ni se
                                 le pasa a una IA). Sus datos son de muestra
-                                (número, "Juan A. Pérez González", fechas):
-                                la banda negra se corta justo debajo del chip
-                                y en paralelo a las filas, así que no se ven.
-     logo-vale-general.png      logo oficial (blanco), de valegeneral.com.
-     lentes.png                 lentes dorados con fondo transparente,
-                                generados con IA (ElevenLabs, Nano Banana 3).
+                                (número, "Juan A. Pérez González", fechas,
+                                RUC): la ranura la corta 6 px debajo del chip,
+                                así que nunca se ven.
+     aro-ba.jpg                 foto de producto de un aro de acetato negro
+                                (generada con IA, ElevenLabs Nano Banana 3,
+                                sin marcas) con el logo real de B&A Eyewear
+                                estampado en dorado en la varilla. Fondo
+                                blanco: se mezcla con multiply sobre el marfil.
 
    No va la promoción de los aros en esta pieza (junto al vale haría pensar
    que se combinan, y eso no está confirmado) ni "compártelo" en el arte
@@ -30,211 +36,219 @@
 
    Uso (desde la raíz del repo):
      node herramientas/vale-general.js
-   Necesita Playwright (Chromium).
+   Necesita Playwright (Chromium). Se niega a escribir si algo se sale del área
+   segura, si dos bloques se tocan o si asoman los datos de muestra de la tarjeta.
 ================================================ */
 'use strict';
 
 const fs = require('fs');
 const path = require('path');
 const { chromium } = require('playwright');
-const { UI } = require('./iconos');
 
 const RAIZ = path.join(__dirname, '..');
 const DIR = path.join(__dirname, 'vale-general');
-const TARJETA = { archivo: 'tarjeta-vale-general.png', proporcion: 708 / 468 };
-// La banda corta la tarjeta a este alto (fracción desde arriba): el chip
-// termina en 0,50 y la fila del número empieza en 0,55.
-const CORTE = 0.525;
+const MARCA = 'Ópticas Visual Point Panamá';
 
-/* Medidas de cada formato (px). card: tarjeta (izquierda, arriba, ancho, giro).
-   lentes: posición y ancho. sello: posición, diámetro y tamaño de "¡SÍ!" y de
-   "ACEPTAMOS". pie: distancia al borde de abajo y tamaños. La banda se calcula
-   sola a partir de la tarjeta. */
+const TARJETA = { archivo: 'tarjeta-vale-general.png', proporcion: 708 / 468 };
+// Zonas de la tarjeta (fracción del alto): el chip termina en 0,496 y la fila
+// del número (el primer dato de muestra) empieza en 0,56.
+const CHIP = { abajo: 0.496 };
+const DATOS = { arriba: 0.555 };
+const BAJO_CHIP = 6; // la ranura corta la tarjeta 6 px debajo del chip
+
+// El aro dentro de aro-ba.jpg (1344×756): contorno del aro y fin de su sombra.
+const ARO = { archivo: 'aro-ba.jpg', ancho: 1344, x0: 105, x1: 1237, y0: 156, y1: 631, sombra: 652 };
+
+const TINTA = '#141210';
+const MARFIL = '#f3eee5';
+const ORO = '#C29C52'; // dorado champaña, el mismo del logo B&A estampado en la varilla
+
+/* Medidas de cada formato (px). seguro: área donde todo debe caber (la cuadrícula
+   del perfil recorta el post a 3:4, ~34 px por lado; en historias la barra del
+   perfil tapa ~250 px arriba y la de respuesta ~280 abajo, y el sticker de enlace
+   va entre 1630 y 1740). base: línea base del texto. aro: de dónde a dónde va el
+   aro (sin su sombra) y su borde de arriba. */
 const FORMATOS = [
   {
-    id: 'post', ancho: 1080, alto: 1350,
-    // La cuadrícula del perfil recorta la pieza a 3:4 (~34 px por lado):
-    // nada importante a menos de 56 px de los lados, y el sello hasta x = 1000.
-    seguro: { x: 56, y: 0, derecha: 1000 },
-    logo: { x: 80, y: 50, w: 330 },
-    eti: { x: 80, y: 214, t: 34 },
-    h1: { x: 80, y: 284, t: 104 },
-    card: { L: 76, T: 794, W: 608, rot: -6 },
-    lentes: { x: 380, y: 910, w: 620 },
-    sello: { x: 710, y: 636, d: 290, si: 78, acepto: 32 },
-    pie: { abajo: 42, t2: 31, logo: 58, ok: 58 },
+    id: 'post', ancho: 1080, alto: 1350, margen: 80,
+    seguro: { x0: 56, x1: 1024, y0: 30, y1: 1320 },
+    logo: { y: 64, w: 240 },
+    preg: { t: 64, base: 236 },
+    si: { t: 430, base: 640 },
+    aro: { x0: 140, x1: 1000, y: 714 },
+    credito: { t: 19, y: 1108 },
+    texto: { t: 36, y: 1150 },
+    tarjeta: { max: 400, min: 320 },
   },
   {
-    id: 'historia', ancho: 1080, alto: 1920,
-    // Historias: la barra del perfil tapa ~250 px arriba y la de respuesta ~280 abajo.
-    seguro: { x: 56, y: 240, derecha: 1000 },
-    logo: { x: 80, y: 250, w: 350 },
-    eti: { x: 80, y: 424, t: 36 },
-    h1: { x: 80, y: 500, t: 112 },
-    card: { L: 76, T: 1056, W: 608, rot: -6 },
-    lentes: { x: 380, y: 1180, w: 620 },
-    sello: { x: 710, y: 898, d: 290, si: 78, acepto: 32 },
-    pie: { abajo: 320, t2: 32, logo: 62, ok: 62 },
+    id: 'historia', ancho: 1080, alto: 1920, margen: 80,
+    seguro: { x0: 56, x1: 1024, y0: 250, y1: 1610 },
+    logo: { y: 262, w: 250 },
+    preg: { t: 70, base: 462 },
+    si: { t: 440, base: 872 },
+    aro: { x0: 100, x1: 1000, y: 944 },
+    credito: { t: 20, y: 1356 },
+    texto: { t: 38, y: 1402 },
+    tarjeta: { max: 430, min: 320 },
   },
 ];
 
 const b64 = (f) => fs.readFileSync(f).toString('base64');
-const uri = (f) => {
+function archivo(nombre) {
+  const f = path.join(DIR, nombre);
   if (!fs.existsSync(f)) throw new Error(`Falta ${path.relative(RAIZ, f)}`);
-  return `data:image/${path.extname(f) === '.png' ? 'png' : 'jpeg'};base64,${b64(f)}`;
-};
+  return f;
+}
+const dataUri = (f) => `data:image/${path.extname(f).slice(1).replace('jpg', 'jpeg')};base64,${b64(f)}`;
 
-// Logo negro de Visual Point, recortado a lo que ocupa el dibujo
-const logoVP = () => fs.readFileSync(path.join(RAIZ, 'images/logo/logo-negro.svg'), 'utf8')
+const logoVP = fs.readFileSync(path.join(RAIZ, 'images/logo/logo-negro.svg'), 'utf8')
   .replace(/<\?xml[^>]*>\s*/, '')
-  .replace(/<svg[^>]*>/, '<svg class="p__vp" xmlns="http://www.w3.org/2000/svg" viewBox="5 76 1188 410" role="img" aria-label="Ópticas Visual Point Panamá">');
+  .replace(/<svg[^>]*>/, `<svg class="vp" xmlns="http://www.w3.org/2000/svg" viewBox="5 76 1188 410" role="img" aria-label="${MARCA}">`);
 
-// Recta del corte de la banda: pasa por el punto CORTE de la tarjeta y va
-// paralela a sus filas (mismo giro). Devuelve su altura en x = 0 y x = ancho.
-function banda(f) {
-  const { L, T, W, rot } = f.card;
-  const H = W / TARJETA.proporcion;
-  const r = rot * Math.PI / 180;
-  const d = (CORTE - 0.5) * H;
-  const px = L + W / 2 - d * Math.sin(r);
-  const py = T + H / 2 + d * Math.cos(r);
-  const y = (x) => py + (x - px) * Math.tan(r);
-  return { y0: y(0), y1: y(f.ancho) };
-}
+// Grano de papel (ruido SVG muy suave, multiplicado sobre el marfil)
+const GRANO = "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.3 0 0 0 0 0.25 0 0 0 0 0.18 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E\")";
 
-// Esquinas en pantalla de un rectángulo de la tarjeta (fracciones 0-1)
-function zonaTarjeta(f, x0, y0, x1, y1) {
-  const { L, T, W, rot } = f.card;
-  const H = W / TARJETA.proporcion;
-  const r = rot * Math.PI / 180, c = Math.cos(r), s = Math.sin(r);
-  const cx = L + W / 2, cy = T + H / 2;
-  const pts = [[x0, y0], [x1, y0], [x1, y1], [x0, y1]].map(([u, v]) => {
-    const dx = (u - 0.5) * W, dy = (v - 0.5) * H;
-    return [cx + dx * c - dy * s, cy + dx * s + dy * c];
-  });
-  const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]);
-  return { left: Math.min(...xs), right: Math.max(...xs), top: Math.min(...ys), bottom: Math.max(...ys) };
-}
-
-function css(f, b) {
-  const { logo, eti, h1, card, lentes, sello, pie } = f;
+function css(f) {
+  const s = (f.aro.x1 - f.aro.x0) / (ARO.x1 - ARO.x0);
   return `
 @font-face{font-family:'Montserrat';src:url(data:font/woff2;base64,${b64(path.join(RAIZ, 'fonts/montserrat-latin-variable.woff2'))}) format('woff2');font-weight:100 900}
 @font-face{font-family:'Open Sans';src:url(data:font/woff2;base64,${b64(path.join(RAIZ, 'fonts/opensans-latin-variable.woff2'))}) format('woff2');font-weight:300 800}
 *{box-sizing:border-box;margin:0;padding:0}
-body{-webkit-font-smoothing:antialiased;background:#111}
-.p{position:relative;overflow:hidden;width:${f.ancho}px;height:${f.alto}px;color:#111;font-family:'Open Sans',sans-serif;
-  background:radial-gradient(620px 420px at 40% ${Math.round(((card.T + 160) / f.alto) * 100)}%,#FFE14D,rgba(255,225,77,0) 72%),
-    radial-gradient(120% 90% at 50% 40%,#F5C800 55%,#EDBF00 100%)}
-.p__vp{position:absolute;left:${logo.x}px;top:${logo.y}px;width:${logo.w}px;height:auto}
-.p__eti{position:absolute;left:${eti.x}px;top:${eti.y}px;display:inline-flex;align-items:center;padding:.43em .8em .4em;border-radius:99px;
-  background:#111;color:#F5C800;font:800 ${eti.t}px/1 'Montserrat',sans-serif;letter-spacing:.12em}
-.p__h1{position:absolute;left:${h1.x}px;right:44px;top:${h1.y}px;font:800 ${h1.t}px/.95 'Montserrat',sans-serif;letter-spacing:-.035em}
-.p__h1 mark{display:inline-block;margin:.13em 0 0 -.17em;padding:.04em .21em .12em .17em;background:#111;color:#F5C800;border-radius:14px;
-  transform:rotate(-1.5deg);transform-origin:left center}
-.p__card{position:absolute;left:${card.L}px;top:${card.T}px;width:${card.W}px;height:auto;transform:rotate(${card.rot}deg);
-  filter:drop-shadow(0 5px 6px rgba(70,45,0,.32)) drop-shadow(0 26px 34px rgba(80,55,0,.34))}
-.p__bolsillo{position:absolute;inset:0;filter:drop-shadow(0 -10px 14px rgba(40,25,0,.38))}
-.p__banda{position:absolute;inset:0;background:linear-gradient(180deg,#1a1917,#0b0a09 40%);
-  clip-path:polygon(0 ${b.y0}px,${f.ancho}px ${b.y1}px,${f.ancho}px ${f.alto}px,0 ${f.alto}px)}
-.p__filo{position:absolute;inset:0;background:#F5C800;clip-path:polygon(0 ${b.y0}px,${f.ancho}px ${b.y1}px,${f.ancho}px ${b.y1 + 6}px,0 ${b.y0 + 6}px)}
-.p__lentes{position:absolute;left:${lentes.x}px;top:${lentes.y}px;width:${lentes.w}px;height:auto;transform:rotate(${card.rot}deg);
-  filter:drop-shadow(0 3px 4px rgba(0,0,0,.45)) drop-shadow(0 16px 22px rgba(0,0,0,.35))}
-.p__sello{position:absolute;left:${sello.x}px;top:${sello.y}px;width:${sello.d}px;height:${sello.d}px;border-radius:50%;background:#111;color:#fff;
-  display:grid;place-items:center;text-align:center;transform:rotate(-10deg);box-shadow:0 6px 8px rgba(0,0,0,.25),0 22px 40px rgba(60,40,0,.35)}
-.p__sello::before{content:"";position:absolute;inset:7px;border-radius:50%;border:3px dashed rgba(245,200,0,.85)}
-.p__sello b{display:block;font:900 ${sello.si}px/.9 'Montserrat',sans-serif;color:#F5C800;letter-spacing:-.02em}
-.p__sello span{display:block;margin-top:8px;font:800 ${sello.acepto}px/1 'Montserrat',sans-serif;letter-spacing:0}
-.p__pie{position:absolute;left:0;right:0;bottom:${pie.abajo}px;display:flex;flex-direction:column;align-items:center;text-align:center;color:#fff}
-.p__l1{display:flex;align-items:center;gap:18px}
-.p__ok{display:grid;place-items:center;flex:none;width:${pie.ok}px;height:${pie.ok}px;border-radius:50%;background:#F5C800;color:#111}
-.p__ok svg{width:58%;height:58%;fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
-.p__l1 img{height:${pie.logo}px;width:auto}
-.p__l2{display:block;margin-top:14px;font:600 ${pie.t2}px/1.15 'Open Sans',sans-serif;color:rgba(255,255,255,.92);white-space:nowrap}
-.p__l2 b{font-weight:800;color:#fff}
-/* brillo dorado bajo los lentes, para que no floten sobre el negro */
-.p__brillo{position:absolute;left:${lentes.x + lentes.w * 0.05}px;top:${lentes.y + lentes.w * 0.3}px;width:${lentes.w * 0.95}px;height:${lentes.w * 0.18}px;border-radius:50%;
-  background:radial-gradient(closest-side,rgba(245,200,0,.24),rgba(245,200,0,0));filter:blur(6px);transform:rotate(${card.rot}deg)}
+body{-webkit-font-smoothing:antialiased;background:#222}
+.p{position:relative;overflow:hidden;width:${f.ancho}px;height:${f.alto}px;background:${MARFIL};color:${TINTA};font-family:'Open Sans',sans-serif}
+.p::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.07;mix-blend-mode:multiply;background-image:${GRANO}}
+.vp{position:absolute;left:${f.margen}px;top:${f.logo.y}px;width:${f.logo.w}px;height:auto;display:block}
+.preg{position:absolute;left:${f.margen}px;top:0;font:700 ${f.preg.t}px/1 'Montserrat',sans-serif;letter-spacing:-.025em;white-space:nowrap}
+.si{position:absolute;left:0;top:0;overflow:visible}
+.si text{font-family:'Montserrat',sans-serif;font-weight:800;font-size:${f.si.t}px;letter-spacing:-.07em;fill:${TINTA}}
+.si tspan{fill:${ORO}}
+.aro{position:absolute;left:${(f.aro.x0 - ARO.x0 * s).toFixed(1)}px;top:${(f.aro.y - ARO.y0 * s).toFixed(1)}px;width:${(ARO.ancho * s).toFixed(1)}px;display:block;mix-blend-mode:multiply}
+.credito{position:absolute;left:${f.margen}px;top:${f.credito.y}px;display:flex;align-items:center;gap:16px;font:600 ${f.credito.t}px/1.2 'Montserrat',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#6b6459;white-space:nowrap}
+.credito::before{content:"";width:36px;height:2px;background:${ORO}}
+.texto{position:absolute;left:${f.margen}px;top:${f.texto.y}px;font:400 ${f.texto.t}px/1.32 'Open Sans',sans-serif;color:#2d2a26;white-space:nowrap}
+.texto b{font-weight:700;color:${TINTA}}
+.bolsillo{position:absolute;left:0;top:0;width:${f.ancho}px;overflow:hidden}
+.tarjeta{position:absolute;display:block;height:auto;filter:drop-shadow(0 10px 16px rgba(40,30,10,.26)) drop-shadow(0 2px 3px rgba(40,30,10,.18))}
+.ranura{position:absolute;height:6px;border-radius:3px;background:#1a1a1a;box-shadow:0 -2px 3px rgba(0,0,0,.35),0 1px 0 rgba(255,255,255,.6)}
 `;
 }
 
 function pieza(f, img) {
-  return `
-<section class="p" data-formato="${f.id}">
-  ${logoVP()}
-  <span class="p__eti">¿SABÍAS QUE…?</span>
-  <h1 class="p__h1">Tu Vale General también es <mark>para tus lentes.</mark></h1>
-  <img class="p__card" src="${img.tarjeta}" alt="Tarjeta Vale General">
-  <div class="p__bolsillo"><div class="p__banda"></div></div>
-  <div class="p__filo"></div>
-  <div class="p__brillo"></div>
-  <img class="p__lentes" src="${img.lentes}" alt="">
-  <div class="p__sello"><div><b>¡SÍ!</b><span>ACEPTAMOS</span></div></div>
-  <div class="p__pie">
-    <div class="p__l1"><span class="p__ok"><svg viewBox="0 0 24 24" aria-hidden="true">${UI.check}</svg></span><img src="${img.logoVale}" alt="Vale General"></div>
-    <span class="p__l2">en las 9 sucursales de <b>Ópticas Visual Point Panamá</b></span>
-  </div>
-</section>`;
+  return `<div class="p">
+  ${logoVP}
+  <div class="preg">¿Aceptan Vale General?</div>
+  <svg class="si" width="${f.ancho}" height="${f.alto}" viewBox="0 0 ${f.ancho} ${f.alto}" aria-label="Sí."><text x="0" y="${f.si.base}">Sí<tspan>.</tspan></text></svg>
+  <img class="aro" src="${img.aro}" alt="Aro B&amp;A Eyewear de acetato negro">
+  <div class="credito">B&amp;A Eyewear · nuestra marca propia</div>
+  <p class="texto"><span class="l"><b>Úsalo en tus lentes</b></span><br><span class="l">en las 9 sucursales de</span><br><span class="l"><b>${MARCA}.</b></span></p>
+  <div class="bolsillo"><img class="tarjeta" src="${img.tarjeta}" alt="Tarjeta Vale General"></div>
+  <div class="ranura"></div>
+</div>`;
 }
 
 (async () => {
-  if (!UI.check) throw new Error('Falta el ícono check en herramientas/iconos.js');
-  const img = {
-    tarjeta: uri(path.join(DIR, TARJETA.archivo)),
-    logoVale: uri(path.join(DIR, 'logo-vale-general.png')),
-    lentes: uri(path.join(DIR, 'lentes.png')),
-  };
+  const img = { tarjeta: dataUri(archivo(TARJETA.archivo)), aro: dataUri(archivo(ARO.archivo)) };
   const browser = await chromium.launch();
   try {
     for (const f of FORMATOS) {
-      const b = banda(f);
       const page = await browser.newPage({ viewport: { width: f.ancho, height: f.alto }, deviceScaleFactor: 1 });
-      await page.setContent(`<!doctype html><html lang="es"><head><meta charset="utf-8"><style>${css(f, b)}</style></head><body>${pieza(f, img)}</body></html>`);
+      await page.setContent(`<!doctype html><html lang="es"><head><meta charset="utf-8"><style>${css(f)}</style></head><body>${pieza(f, img)}</body></html>`);
       await page.evaluate(() => document.fonts.ready);
       await page.waitForFunction(() => [...document.images].every((i) => i.complete && i.naturalWidth));
 
-      // Revisiones: si algo falla, no se escribe la pieza.
-      const r = await page.evaluate(() => {
-        const q = (s) => { const b = document.querySelector(s).getBoundingClientRect(); return { left: b.left, right: b.right, top: b.top, bottom: b.bottom }; };
-        // "ACEPTAMOS" en coordenadas del sello sin girar (offset* no cuenta el giro)
-        const sp = document.querySelector('.p__sello span'); // su offsetParent es el sello
-        const y = sp.offsetTop, h = sp.offsetHeight;
-        sp.style.display = 'inline-block'; const w = sp.offsetWidth; sp.style.display = '';
-        const acepto = { y, h, w };
-        return { vp: q('.p__vp'), eti: q('.p__eti'), h1: q('.p__h1 mark'), l1: q('.p__l1'), l2: q('.p__l2'), lentes: q('.p__lentes'), sello: q('.p__sello'), acepto };
-      });
+      // Acomoda lo que depende de las letras reales y mide todo
+      const r = await page.evaluate(({ f, TARJETA, CHIP, DATOS, BAJO_CHIP, ARO }) => {
+        const caja = (el) => { const b = el.getBoundingClientRect(); return { x0: b.left, x1: b.right, y0: b.top, y1: b.bottom }; };
+        const ctx = document.createElement('canvas').getContext('2d');
+        const tinta = (texto, fuente) => { ctx.font = fuente; return ctx.measureText(texto); };
+
+        // Pregunta: su línea base en f.preg.base
+        const preg = document.querySelector('.preg');
+        const mp = tinta(preg.textContent, `700 ${f.preg.t}px Montserrat`);
+        // con line-height 1, la línea base queda a asc - (asc + desc - t) / 2 del borde de arriba
+        const lb = mp.fontBoundingBoxAscent - (mp.fontBoundingBoxAscent + mp.fontBoundingBoxDescent - f.preg.t) / 2;
+        preg.style.top = `${f.preg.base - lb}px`;
+        const pb = preg.getBoundingClientRect();
+        const pregTinta = { x0: pb.left, x1: pb.right, y0: f.preg.base - mp.actualBoundingBoxAscent, y1: f.preg.base + mp.actualBoundingBoxDescent };
+
+        // "Sí.": la S sobresale 10 px del margen (ajuste óptico)
+        const t = document.querySelector('.si text');
+        const ms = tinta('S', `800 ${f.si.t}px Montserrat`);
+        t.setAttribute('x', (f.margen - 10 + ms.actualBoundingBoxLeft).toFixed(1));
+        const si = t.getBBox();
+        const msi = tinta('Sí.', `800 ${f.si.t}px Montserrat`);
+        const siTinta = { x0: f.margen - 10, x1: si.x + si.width, y0: f.si.base - msi.actualBoundingBoxAscent, y1: f.si.base + msi.actualBoundingBoxDescent };
+
+        siTinta.x1 = f.margen - 10 + msi.actualBoundingBoxLeft + msi.actualBoundingBoxRight - ms.actualBoundingBoxLeft;
+
+        // Texto: líneas
+        const lineas = [...document.querySelectorAll('.texto .l')].map(caja);
+
+        // Tarjeta en una ranura sobre la línea base del "Sí.", a su derecha ("Sí. [tarjeta]");
+        // la ranura termina en x = 1000
+        const finRanura = 1000;
+        const W = Math.min(f.tarjeta.max, finRanura - 14 - (siTinta.x1 + 56));
+        const H = W / TARJETA.proporcion;
+        const corte = f.si.base;
+        const top = corte - (CHIP.abajo * H + BAJO_CHIP);
+        const left = finRanura - 14 - W;
+        const tj = document.querySelector('.tarjeta');
+        Object.assign(tj.style, { left: `${left}px`, top: `${top}px`, width: `${W}px` });
+        document.querySelector('.bolsillo').style.height = `${corte}px`;
+        Object.assign(document.querySelector('.ranura').style, { left: `${left - 14}px`, top: `${corte - 3}px`, width: `${W + 28}px` });
+
+        const s = (f.aro.x1 - f.aro.x0) / (ARO.x1 - ARO.x0);
+        return {
+          ranuraY: corte,
+          logo: caja(document.querySelector('.vp')),
+          preg: pregTinta,
+          si: siTinta,
+          aro: { x0: f.aro.x0, x1: f.aro.x1, y0: f.aro.y, y1: f.aro.y + (ARO.y1 - ARO.y0) * s, sombra: f.aro.y + (ARO.sombra - ARO.y0) * s },
+          credito: caja(document.querySelector('.credito')),
+          lineas,
+          tarjeta: { x0: left, x1: left + W, y0: top, y1: corte, W, H },
+          ranura: caja(document.querySelector('.ranura')),
+          datosBajoCorte: top + DATOS.arriba * H - corte,
+          chipSobreCorte: corte - (top + CHIP.abajo * H),
+        };
+      }, { f, TARJETA, CHIP, DATOS, BAJO_CHIP, ARO });
+
+      // Revisiones: si algo falla, no se escribe nada
       const errores = [];
-      for (const k of ['vp', 'eti', 'h1', 'l1', 'l2']) {
-        const e = r[k];
-        if (e.left < f.seguro.x || e.right > f.ancho - f.seguro.x) errores.push(`${k} se sale del área segura a los lados`);
-        if (e.top < f.seguro.y || e.bottom > f.alto - f.seguro.y) errores.push(`${k} se sale del área segura arriba/abajo`);
-      }
-      // El sello es un círculo: centro y radio sin contar el giro
-      const R = f.sello.d / 2, cx = f.sello.x + R, cy = f.sello.y + R;
-      const visible = zonaTarjeta(f, 0, 0, 1, CORTE);           // parte de la tarjeta que se ve
-      const visa = zonaTarjeta(f, 0.76, 0.06, 0.98, 0.3);       // logo VISA de la tarjeta
-      const alRect = (z) => Math.hypot(Math.max(z.left - cx, 0, cx - z.right), Math.max(z.top - cy, 0, cy - z.bottom));
-      const bandaEn = (x) => b.y0 + (b.y1 - b.y0) * (x / f.ancho);
-      const aire = {
-        derecha: f.seguro.derecha - (cx + R),
-        titular: (cy - R) - r.h1.bottom,
-        tarjeta: (cx - R) - visible.right,
-        visa: alRect(visa) - R,
-        banda: bandaEn(cx) - (cy + R),
-        pie: r.l1.top - r.lentes.bottom,
+      const g = f.seguro;
+      const dentro = (n, b) => {
+        if (b.x0 < g.x0 - 0.5 || b.x1 > g.x1 + 0.5 || b.y0 < g.y0 - 0.5 || b.y1 > g.y1 + 0.5) {
+          errores.push(`${n} se sale del área segura (${b.x0.toFixed(0)},${b.y0.toFixed(0)})-(${b.x1.toFixed(0)},${b.y1.toFixed(0)})`);
+        }
       };
-      for (const [k, v] of Object.entries(aire)) if (v < ({ pie: -30, derecha: 0 }[k] ?? 24)) errores.push(`poco aire entre el sello/lentes y ${k} (${Math.round(v)} px)`);
-      // "ACEPTAMOS" tiene que quedar dentro del anillo punteado (borde interior a R - 10), con ≥ 14 px de aire
-      const a = r.acepto, mx = a.w / 2, y0 = a.y - R, y1 = a.y + a.h - R; // texto centrado
-      const lejos = Math.max(Math.hypot(mx, y0), Math.hypot(mx, y1));
-      if (R - 10 - lejos < 14) errores.push(`"ACEPTAMOS" queda pegado al anillo del sello (${Math.round(R - 10 - lejos)} px de aire)`);
-      if (r.l1.top < Math.max(b.y0, b.y1) + 20) errores.push('el pie no queda dentro de la banda');
-      if (process.env.VALE_DEBUG) console.log(f.id, JSON.stringify({ aire, anillo: Math.round(R - 10 - lejos), l2: [Math.round(r.l2.left), Math.round(r.l2.right)] }));
+      dentro('el logo', r.logo);
+      dentro('la pregunta', r.preg);
+      dentro('el "Sí."', r.si);
+      dentro('el aro', r.aro);
+      dentro('el crédito', r.credito);
+      r.lineas.forEach((l, i) => dentro(`la línea ${i + 1} del texto`, l));
+      dentro('la tarjeta', r.tarjeta);
+      dentro('la ranura', r.ranura);
+      const aire = (n, a, b, min) => { const d = b - a; if (d < min) errores.push(`${n}: ${d.toFixed(1)} px (mínimo ${min})`); return +d.toFixed(1); };
+      const aires = {
+        logoPregunta: aire('logo → pregunta', r.logo.y1, r.preg.y0, 36),
+        preguntaSi: aire('pregunta → "Sí."', r.preg.y1, r.si.y0, 24),
+        siAro: aire('"Sí." → aro', r.si.y1, r.aro.y0, 40),
+        aroCredito: aire('sombra del aro → crédito', r.aro.sombra, r.credito.y0, 14),
+        creditoTexto: aire('crédito → texto', r.credito.y1, r.lineas[0].y0, 14),
+        siTarjeta: aire('"Sí." → tarjeta', r.si.x1, r.tarjeta.x0 - 14, 40),
+        pregTarjeta: aire('pregunta → tarjeta', r.preg.y1, r.tarjeta.y0, 60),
+      };
+      if (r.tarjeta.W < f.tarjeta.min) errores.push(`la tarjeta quedó muy chica (${r.tarjeta.W.toFixed(0)} px)`);
+      if (r.datosBajoCorte < 6) errores.push(`asoman los datos de muestra de la tarjeta (${r.datosBajoCorte.toFixed(1)} px)`);
+      if (r.chipSobreCorte < 4) errores.push(`el chip queda cortado (${r.chipSobreCorte.toFixed(1)} px)`);
+      if (r.lineas.length !== 3) errores.push(`el texto debería tener 3 líneas y tiene ${r.lineas.length}`);
+      if (process.env.VALE_DEBUG) console.log(f.id, JSON.stringify({ aires, tarjeta: r.tarjeta, datos: r.datosBajoCorte, chip: r.chipSobreCorte }));
       if (errores.length) throw new Error(`${f.id}: ${errores.join('; ')}`);
 
       const salida = path.join(DIR, `vale-general-${f.id}.jpg`);
       await page.locator('.p').screenshot({ path: salida, type: 'jpeg', quality: 92 });
-      console.log(`✓ ${path.relative(RAIZ, salida)} (${f.ancho}×${f.alto}, ${Math.round(fs.statSync(salida).size / 1024)} KB)`);
+      console.log(`✓ ${path.relative(RAIZ, salida)} (${Math.round(fs.statSync(salida).size / 1024)} KB) — tarjeta de ${r.tarjeta.W.toFixed(0)} px, datos ${r.datosBajoCorte.toFixed(1)} px bajo el corte`);
       await page.close();
     }
   } finally {
