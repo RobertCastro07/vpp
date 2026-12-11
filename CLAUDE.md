@@ -425,6 +425,17 @@ const sucursales = [
 
 ---
 
+## 💳 VALE GENERAL (2026-12-11)
+
+Las 9 sucursales aceptan **Vale General** (confirmado por el usuario). Es la tarjeta Visa prepagada de Vale General, S.A. (subsidiaria de Banco General) con la que muchas empresas dan el vale de alimentación a sus trabajadores; desde la Ley 165 de 2020 también sirve para servicios médicos, y la ley nombra a las ópticas entre los comercios habilitados. Lo que no se puede hacer: cobrar recargo o "descuento" por pagar con el vale.
+
+- **Piezas de redes:** `herramientas/vale-general/vale-general-post.jpg` (1080×1350) y `vale-general-historia.jpg` (1080×1920). Mensaje: "¿Tienes saldo en tu Vale General? Úsalo en tus lentes." + sello "Aceptamos Vale General en nuestras 9 sucursales" + la promo oficial sin cambios. Regenerar: `node herramientas/vale-general.js`.
+- **Foto de fondo** (`herramientas/vale-general/fondo.jpg`): generada con ElevenLabs (Nano Banana 3), lentes dorados sobre una tarjeta negra **sin marcas ni texto** (no dibujar con IA tarjetas ni logos de Banco General/Vale General). Los textos y el logo los pone el script con las fuentes y el logo real del sitio.
+- **Logo de Vale General:** no lo tenemos; por ahora va el nombre escrito en letra simple. Si Vale General entrega su logo oficial de comercio afiliado, dejarlo en `herramientas/vale-general/logo-vale-general.svg` (o `.png`) y regenerar: el sello lo usa solo.
+- **No inventar:** no decir qué cubre exactamente (examen, cristales, aros, lentes de contacto) ni que la promo de los aros aplica pagando con el vale, hasta que el usuario lo confirme.
+
+---
+
 ## 🔘 COMPONENTES GLOBALES
 
 ### Barra de promoción (encima del navbar, en todas las páginas)

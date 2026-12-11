@@ -38,7 +38,7 @@ const PROMO = 'Lleva tus cristales y te regalamos los aros. Así de simple.'; //
 // (la foto es 9:16; en el post se recorta arriba y abajo).
 const FORMATOS = [
   { id: 'historia', ancho: 1080, alto: 1920, foto: { w: 1080, x: 0, y: 0 } },
-  { id: 'post', ancho: 1080, alto: 1350, foto: { w: 1080, x: 0, y: -285 } },
+  { id: 'post', ancho: 1080, alto: 1350, foto: { w: 1080, x: 0, y: -262 } },
 ];
 
 const b64 = (f) => fs.readFileSync(f).toString('base64');
@@ -138,15 +138,15 @@ body{-webkit-font-smoothing:antialiased}
 
 /* ---------- Post 1080×1350 ---------- */
 .p--post{width:1080px;height:1350px;
-  --eti:20px;--t1:66px;--sg:20px;--sp:16px 40px 16px 16px;--sc:76px;--s1:16px;--s2:42px;--s3:21px;--p1:16px;--p2:33px;--w:19px}
+  --eti:19px;--t1:60px;--sg:20px;--sp:16px 40px 16px 16px;--sc:76px;--s1:16px;--s2:42px;--s3:21px;--p1:16px;--p2:33px;--w:19px}
 .p--post .p__velo{background:
   linear-gradient(180deg,rgba(11,10,9,.95) 0%,rgba(11,10,9,.84) 18%,rgba(11,10,9,.3) 33%,rgba(11,10,9,0) 42%,
     rgba(11,10,9,0) 58%,rgba(11,10,9,.5) 68%,rgba(11,10,9,.88) 76%,#0b0a09 84%)}
 .p--post .p__arcos{top:-55px}
 .p--post .p__capa{padding:58px 60px 0}
-.p--post .p__logo{width:250px}
-.p--post .p__eti{margin-top:34px}
-.p--post .p__titulo{margin-top:20px}
+.p--post .p__logo{width:232px}
+.p--post .p__eti{margin-top:28px}
+.p--post .p__titulo{margin-top:18px}
 .p--post .p__promo{align-self:stretch;margin:34px -60px 0;padding:26px 60px 30px}
 `;
 
