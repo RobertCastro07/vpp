@@ -4,10 +4,13 @@
 Arma la foto de la pieza "Tu Vale General no es solo para el súper." a partir
 de la escena generada con IA (con una tarjeta verde de croma en la billetera):
 
-  1. pone la tarjeta REAL de Vale General sobre el verde: solo su franja de
-     arriba (estrella, logo y VISA); el bolsillo tapa el chip y los datos de
-     muestra. No se agranda (escala <= 1) y sus colores no se tocan: un factor
-     parejo de 0,97 y una sombra de contacto aparte;
+  1. la tarjeta REAL de Vale General, completa (pedido del usuario), apoyada
+     sobre la billetera como recién sacada: tapa el verde de croma (lo que
+     asome de él se rellena con cuero), lleva sombra sobre el cuero hacia abajo
+     a la derecha (la luz viene de arriba a la izquierda) y un giro leve. No se
+     agranda (escala <= 1) ni se retoca: un factor parejo de 0,97. Se ven los
+     datos de muestra de la imagen oficial (4946 1234 5678 9012, "Juan A. Pérez
+     González", "Empresa S.A."), tal como la publica Vale General;
   2. retoques: quita la tapa del marcador y lo pasa a negro mate con los
      detalles en el amarillo del arco del logo (#F4E01F): la punta, un anillo
      junto a la punta y la banda del extremo; levanta las sombras de la
@@ -22,8 +25,8 @@ de la escena generada con IA (con una tarjeta verde de croma en la billetera):
 
 uso: python3 herramientas/vale-general-foto.py post|historia SALIDA.png
 Necesita opencv y numpy (pip install opencv-python-headless numpy).
-Imprime un JSON con las medidas de la tarjeta; se niega a seguir si asomarían
-los datos de muestra o si la tarjeta quedaría agrandada.
+Imprime un JSON con las medidas de la tarjeta; se niega a seguir si la tarjeta
+quedaría agrandada o si no alcanza a tapar el verde de la escena.
 """
 import json
 import os
@@ -34,11 +37,13 @@ import numpy as np
 
 DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'vale-general')
 
-# Zonas de la tarjeta oficial (fracción del alto): el chip termina en 0,496 y la
-# primera línea de datos de muestra empieza en 0,555.
-CHIP_ABAJO = 0.496
-DATOS_ARRIBA = 0.555
 FACTOR_TARJETA = 0.97  # parejo; entre 0,95 y 1,0
+# la tarjeta sobre la billetera: un poco más ancha que el verde (margen a cada
+# lado), subida unos px y con un giro leve, como dejada a mano
+TARJETA_MARGEN = 9
+TARJETA_SUBIR = 10
+TARJETA_GIRO = -2.5
+SOMBRA_TARJETA = [(6, 8, 7.0, 0.62), (1.5, 2.0, 1.6, 0.55)]  # dx, dy, desenfoque, opacidad
 AMARILLO = np.array([0x1F, 0xE0, 0xF4], np.float32)  # BGR del arco del logo, #F4E01F
 
 # Medidas en px de la escena ya llevada a su tamaño final. La escena de la
@@ -113,45 +118,48 @@ def esquinas(zona):
     return np.array([p[np.argmin(s)], p[np.argmin(d)], p[np.argmax(s)], p[np.argmax(d)]], np.float32)
 
 
-def poner_tarjeta(escena, W, H):
-    tarjeta = cv2.imread(os.path.join(DIR, 'tarjeta-vale-general.png'), cv2.IMREAD_UNCHANGED)
-    th, tw = tarjeta.shape[:2]
-    if tarjeta.shape[2] == 3:
-        tarjeta = np.dstack([tarjeta, np.full((th, tw), 255, np.uint8)])
-    zona = mascara_verde(escena)
-    q = esquinas(zona)
-    arriba = float(np.linalg.norm(q[1] - q[0]))
-    lado = float((np.linalg.norm(q[3] - q[0]) + np.linalg.norm(q[2] - q[1])) / 2)
-    visible = (lado / arriba) * (tw / th)
-    escala = arriba / tw
-    info = {'quad': q.round(1).tolist(), 'visible': round(visible, 3), 'escala': round(escala, 3),
-            'datos_desde': DATOS_ARRIBA, 'chip_hasta': CHIP_ABAJO}
-    if visible > DATOS_ARRIBA - 0.02:
-        raise SystemExit('se verían los datos de muestra de la tarjeta (visible %.3f)' % visible)
+def rellenar_verde(img, zona):
+    """El verde de croma se rellena con el cuero de alrededor: la tarjeta lo tapa,
+    pero así no asoma nada en sus esquinas redondeadas."""
+    m = cv2.dilate(zona, np.ones((7, 7), np.uint8)) * 255
+    return cv2.inpaint(np.clip(img, 0, 255).astype(np.uint8), m, 7, cv2.INPAINT_TELEA).astype(np.float32)
+
+
+def tarjeta_completa(img, zona, q):
+    H, W = img.shape[:2]
+    t = cv2.imread(os.path.join(DIR, 'tarjeta-vale-general.png'), cv2.IMREAD_UNCHANGED)
+    th, tw = t.shape[:2]
+    if t.shape[2] == 3:
+        t = np.dstack([t, np.full((th, tw), 255, np.uint8)])
+    ancho = max(np.linalg.norm(q[1] - q[0]), np.linalg.norm(q[2] - q[3])) + 2 * TARJETA_MARGEN
+    escala = float(ancho / tw)
     if escala > 1.0:
         raise SystemExit('la tarjeta quedaría agrandada (escala %.3f)' % escala)
-
-    src = np.float32([[0, 0], [tw, 0], [tw, visible * th], [0, visible * th]])
-    M = cv2.getPerspectiveTransform(src, q)
-    capa = cv2.warpPerspective(tarjeta, M, (W, H), flags=cv2.INTER_AREA,
-                               borderMode=cv2.BORDER_CONSTANT, borderValue=(0, 0, 0, 0))
-    dentro = np.zeros((H, W), np.uint8)
-    cv2.fillConvexPoly(dentro, q.astype(np.int32), 1)
-    ver = cv2.GaussianBlur((cv2.dilate(zona, np.ones((5, 5), np.uint8)) & dentro).astype(np.float32), (3, 3), 0)
-    a = (capa[..., 3:4].astype(np.float32) / 255.0) * ver[..., None]
-    rgb = capa[..., :3].astype(np.float32) * FACTOR_TARJETA
-    # sombra de contacto junto a la ranura (borde inferior del cuadrilátero)
-    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
-    p3, p2 = q[3], q[2]
-    nrm = np.array([-(p2[1] - p3[1]), p2[0] - p3[0]], np.float32)
-    nrm /= np.linalg.norm(nrm)
-    dist = np.abs((xx - p3[0]) * nrm[0] + (yy - p3[1]) * nrm[1])
-    rgb = rgb * (1 - 0.30 * np.exp(-dist / max(lado * 0.10, 4)))[..., None]
-    # quitar el verde que se cuela en los bordes
-    b, g, r = cv2.split(escena.astype(np.float32))
-    cerca = cv2.dilate(zona, np.ones((9, 9), np.uint8)).astype(bool)
-    limpia = cv2.merge([b, np.where(cerca, np.minimum(g, np.maximum(r, b) * 1.02), g), r])
-    return limpia * (1 - a) + rgb * a, q, info
+    tw2, th2 = int(round(tw * escala)), int(round(th * escala))
+    chica = cv2.resize(t, (tw2, th2), interpolation=cv2.INTER_AREA).astype(np.float32)
+    ang = float(np.degrees(np.arctan2(q[1][1] - q[0][1], q[1][0] - q[0][0]))) + TARJETA_GIRO
+    a = np.radians(ang)
+    cx = float(q[:, 0].mean())
+    arriba = float((q[0][1] + q[1][1]) / 2) - TARJETA_SUBIR
+    centro = np.array([cx, arriba]) + np.array([-np.sin(a), np.cos(a)]) * th2 / 2
+    M = cv2.getRotationMatrix2D((tw2 / 2, th2 / 2), -ang, 1.0)
+    M[:, 2] += centro - np.array([tw2 / 2, th2 / 2])
+    capa = cv2.warpAffine(chica, M, (W, H), flags=cv2.INTER_LINEAR,
+                          borderMode=cv2.BORDER_CONSTANT, borderValue=(0, 0, 0, 0))
+    al = capa[..., 3] / 255.0
+    sin_tapar = float(((zona > 0) & (al < 0.5)).sum() / max(1, zona.sum()))
+    if sin_tapar > 0.03:
+        raise SystemExit('la tarjeta no tapa el verde (%.1f %% sin tapar)' % (sin_tapar * 100))
+    # sombras sobre el cuero, hacia abajo a la derecha
+    out = img.copy()
+    for dx, dy, sig, op in SOMBRA_TARJETA:
+        sm = cv2.warpAffine(al.astype(np.float32), np.float32([[1, 0, dx], [0, 1, dy]]), (W, H))
+        out = out * (1 - op * cv2.GaussianBlur(sm, (0, 0), sig))[..., None]
+    out = out * (1 - al[..., None]) + capa[..., :3] * FACTOR_TARJETA * al[..., None]
+    esq = cv2.transform(np.float32([[[0, 0]], [[tw2, 0]], [[tw2, th2]], [[0, th2]]]), M).reshape(4, 2)
+    info = {'escala': round(escala, 3), 'giro': round(ang, 2), 'sin_tapar': round(sin_tapar, 4),
+            'esquinas': [[round(float(x), 1), round(float(y), 1)] for x, y in esq]}
+    return out, info
 
 
 # ---------------------------------------------------------------- 2. retoques
@@ -441,10 +449,13 @@ def main():
         raise SystemExit('falta ' + f['escena'])
     if escena.shape[1] != W or escena.shape[0] != H:
         escena = cv2.resize(escena, (W, H), interpolation=cv2.INTER_AREA)
-    img, q, info = poner_tarjeta(escena, W, H)
+    zona = mascara_verde(escena)
+    q = esquinas(zona)
+    img = rellenar_verde(escena.astype(np.float32), zona)
     img = quitar_tapa(img, f['tapa'], f['donante'])
     img = marcador_negro(img, f['marcador'])
     img = cuero(img, f['cartera'], q)
+    img, info = tarjeta_completa(img, zona, q)
     img = circulo_amarillo(img, f['circulo'], f['lentes'][1], f['arco'])
     img = truco_del_lente(img, f['libreta'], f['lentes'])
     cv2.imwrite(sys.argv[2], np.clip(img, 0, 255).astype(np.uint8))

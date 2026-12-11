@@ -16,8 +16,8 @@
    lista del súper tachada (arroz, café, porotos, plátanos, leche) se ve
    borrosa, como sin lentes; a través de un aro se ve nítido "lentes nuevos"
    con un círculo de marcador amarillo. Al lado, el marcador destapado (negro con
-   detalles amarillos) y una billetera con la tarjeta real de Vale General
-   asomando del bolsillo.
+   detalles amarillos) y una billetera con la tarjeta real de Vale General,
+   completa, apoyada encima.
 
    Ronda 5 (pedido del usuario: "los detalles del marcador con el color amarillo
    de la marca, como para que se sienta que es de Visual Point", el logo con el
@@ -27,6 +27,9 @@
    El aro va sin marca. Los jueces pidieron el cuerpo negro: todo amarillo se
    llevaba la mirada y en la sombra se veía verde oliva.
 
+   Después (pedido del usuario: "quiero que se vea la tarjeta completa"), la
+   tarjeta ya no asoma del bolsillo: va entera, apoyada sobre la billetera.
+
    La foto la arma herramientas/vale-general-foto.py (Python + OpenCV) a partir
    de estos archivos de herramientas/vale-general/:
      escena-post.jpg / escena-historia.jpg  escenas generadas con IA (ElevenLabs,
@@ -34,9 +37,9 @@
                                 en la billetera y sin marcas.
      tarjeta-vale-general.png   imagen oficial de la tarjeta, tal cual la
                                 publica valegeneral.com (no se retoca, no se
-                                agranda ni se le pasa a una IA). Solo se ve su
-                                franja de arriba: el bolsillo tapa el chip y los
-                                datos de muestra.
+                                agranda ni se le pasa a una IA). Se ve entera,
+                                con sus datos de muestra (los de la imagen
+                                oficial).
 
    Sobre la foto, este script pone el titular, la línea de apoyo y el logo de
    Visual Point. No va la promoción de los aros (junto al vale haría pensar que
@@ -47,8 +50,8 @@
      node herramientas/vale-general.js
    Necesita Playwright (Chromium) y python3 con opencv y numpy
    (pip install opencv-python-headless numpy; otro intérprete: PYTHON=...).
-   Se niega a escribir si asomarían los datos de muestra de la tarjeta, si la
-   tarjeta quedaría agrandada, si un texto se sale del área segura (cuadrícula
+   Se niega a escribir si la tarjeta quedaría agrandada o no tapa el verde de
+   la escena, si un texto se sale del área segura (cuadrícula
    del perfil en la publicación; barra de arriba y respuesta/enlace en la
    historia) o si el texto pisa la libreta o la billetera.
 ================================================ */
@@ -144,8 +147,8 @@ async function main() {
       const foto = path.join(tmp, nombre + '.png');
       const out = execFileSync(PYTHON, [path.join(__dirname, 'vale-general-foto.py'), nombre, foto], { encoding: 'utf8' });
       const tarjeta = JSON.parse(out.trim().split('\n').pop());
-      if (tarjeta.visible > tarjeta.datos_desde - 0.02) throw new Error(nombre + ': asomarían los datos de muestra de la tarjeta');
       if (tarjeta.escala > 1) throw new Error(nombre + ': la tarjeta quedaría agrandada');
+      if (tarjeta.sin_tapar > 0.03) throw new Error(nombre + ': la tarjeta no tapa el verde de la escena');
 
       // 2. el texto encima
       const page = await browser.newPage({ viewport: { width: f.W, height: f.H }, deviceScaleFactor: 1 });
@@ -169,7 +172,7 @@ async function main() {
       const salida = path.join(DIR, f.salida);
       await page.locator('.p').screenshot({ path: salida, type: 'jpeg', quality: 92 });
       await page.close();
-      console.log(`${f.salida}  tarjeta: visible ${tarjeta.visible} del alto (datos desde ${tarjeta.datos_desde}), escala ${tarjeta.escala}`);
+      console.log(`${f.salida}  tarjeta completa: escala ${tarjeta.escala}, giro ${tarjeta.giro}°, verde sin tapar ${(tarjeta.sin_tapar * 100).toFixed(2)} %`);
     }
   } finally {
     await browser.close();
