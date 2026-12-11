@@ -75,9 +75,9 @@ const FORMATOS = [
     logo: { y: 64, w: 240 },
     preg: { t: 64, base: 236 },
     si: { t: 430, base: 640 },
-    aro: { x0: 140, x1: 1000, y: 714 },
-    credito: { t: 19, y: 1108 },
-    texto: { t: 36, y: 1150 },
+    aro: { x0: 140, x1: 1000, y: 704 },
+    credito: { t: 22, y: 1096 },
+    texto: { t: 36, y: 1138 },
     tarjeta: { max: 400, min: 320 },
   },
   {
@@ -87,8 +87,8 @@ const FORMATOS = [
     preg: { t: 70, base: 462 },
     si: { t: 440, base: 872 },
     aro: { x0: 100, x1: 1000, y: 944 },
-    credito: { t: 20, y: 1356 },
-    texto: { t: 38, y: 1402 },
+    credito: { t: 23, y: 1354 },
+    texto: { t: 38, y: 1404 },
     tarjeta: { max: 430, min: 320 },
   },
 ];
@@ -138,7 +138,7 @@ function pieza(f, img) {
   ${logoVP}
   <div class="preg">¿Aceptan Vale General?</div>
   <svg class="si" width="${f.ancho}" height="${f.alto}" viewBox="0 0 ${f.ancho} ${f.alto}" aria-label="Sí."><text x="0" y="${f.si.base}">Sí<tspan>.</tspan></text></svg>
-  <img class="aro" src="${img.aro}" alt="Aro B&amp;A Eyewear de acetato negro">
+  <img class="aro" src="${img.aro}" alt="Aro negro con el logo de B&amp;A Eyewear">
   <div class="credito">B&amp;A Eyewear · nuestra marca propia</div>
   <p class="texto"><span class="l"><b>Úsalo en tus lentes</b></span><br><span class="l">en las 9 sucursales de</span><br><span class="l"><b>${MARCA}.</b></span></p>
   <div class="bolsillo"><img class="tarjeta" src="${img.tarjeta}" alt="Tarjeta Vale General"></div>
