@@ -47,7 +47,10 @@ DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'vale-general')
 LUZ_TARJETA = (0.89, 0.77)
 # grosor de la tarjeta: filo de luz de 1 px en los bordes que miran a la luz
 # (BGR, opacidad) y oclusión corta y densa en los de abajo y la derecha (px, opacidad)
+# (el borde izquierdo, donde la tarjeta es casi tan oscura como el cuero, lleva
+# un poco más para que se despegue)
 FILO_TARJETA = ((0xEC, 0xE3, 0xBF), 0.38)
+FILO_IZQUIERDA = 0.53
 OCLUSION_TARJETA = (4, 0.5)
 # la tarjeta sobre la billetera: un poco más ancha que el verde (margen a cada
 # lado), subida unos px y con un giro leve, como dejada a mano
@@ -174,7 +177,9 @@ def tarjeta_completa(img, zona, q):
     gx = cv2.Sobel(al0, cv2.CV_32F, 1, 0, ksize=3)
     gy = cv2.Sobel(al0, cv2.CV_32F, 0, 1, ksize=3)
     hacia_luz = np.clip((gx + gy) / (np.hypot(gx, gy) + 1e-6), 0, 1)
-    filo_local = (borde * hacia_luz).astype(np.float32)
+    izquierda = np.clip(gx / (np.hypot(gx, gy) + 1e-6), 0, 1)
+    color, op = FILO_TARJETA
+    filo_local = (borde * hacia_luz * (op + (FILO_IZQUIERDA - op) * izquierda)).astype(np.float32)
     ang = float(np.degrees(np.arctan2(q[1][1] - q[0][1], q[1][0] - q[0][0]))) + TARJETA_GIRO
     a = np.radians(ang)
     cx = float(q[:, 0].mean())
@@ -201,8 +206,7 @@ def tarjeta_completa(img, zona, q):
         oc = np.maximum(oc, cv2.warpAffine(al.astype(np.float32), np.float32([[1, 0, k], [0, 1, k]]), (W, H)))
     out = out * (1 - op * cv2.GaussianBlur(oc, (0, 0), 0.8))[..., None]
     out = out * (1 - al[..., None]) + capa[..., :3] * al[..., None]
-    color, op = FILO_TARJETA
-    filo = np.clip(filo_capa, 0, 1)[..., None] * op
+    filo = np.clip(filo_capa, 0, 1)[..., None]
     out = out * (1 - filo) + np.array(color, np.float32) * filo
     esq = cv2.transform(np.float32([[[0, 0]], [[tw2, 0]], [[tw2, th2]], [[0, th2]]]), M).reshape(4, 2)
     info = {'escala': round(escala, 3), 'giro': round(ang, 2), 'sin_tapar': round(sin_tapar, 4),
