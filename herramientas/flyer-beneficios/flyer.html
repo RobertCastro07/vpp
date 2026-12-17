@@ -8,7 +8,7 @@
   Fuente del flyer de beneficios para WhatsApp (mosaico: una tarjeta por beneficio).
   Se exporta con: node herramientas/flyer-beneficios/exportar.js
   Formatos: 1080×1350 (chat / feed)  ·  ?formato=estado → 1080×1920 (estados de WhatsApp)
-  Sin número de teléfono (pedido del usuario, 2026-12-17). El aro B&A va dibujado (SVG), no en foto.
+  Sin número de teléfono (pedido del usuario, 2026-12-17). El aro B&A va dibujado como plano técnico (SVG), no en foto.
 -->
 <style>
   @font-face { font-family: 'Montserrat'; font-weight: 400 800; src: url('../../fonts/montserrat-latin-variable.woff2') format('woff2'); }
@@ -19,7 +19,7 @@
     --tarjeta: #171513;
     --marfil: #f4f0e8;
     --oro: #F5C800;
-    --oro-osc: #7a6500;
+    --oro-osc: #8a7000;
     --txt: rgba(244,240,232,.9);
     --W: 1080px;
     --H: 1350px;
@@ -32,7 +32,7 @@
 
   .lienzo {
     position: relative; width: var(--W); height: var(--H);
-    padding: 54px var(--pad) 50px;
+    padding: 52px var(--pad) 46px;
     display: flex; flex-direction: column;
     background:
       radial-gradient(760px 380px at 90% -4%, rgba(245,200,0,.07), transparent 70%),
@@ -40,12 +40,11 @@
   }
 
   /* ---------- Encabezado ---------- */
-  .top__logo { width: 186px; height: auto; display: block; }
+  .top__logo { width: 214px; height: auto; display: block; }
   .titulo {
-    margin-top: 40px;
+    margin-top: 36px;
     font: 800 80px/1.03 'Montserrat', sans-serif; letter-spacing: -.035em; color: #fff;
   }
-  .titulo .b { color: #d2cbbf; }
   .titulo .u { position: relative; }
   .titulo .u::after {
     content: ""; position: absolute; left: 0; right: .02em; bottom: .01em; height: 7px;
@@ -53,12 +52,12 @@
   }
   .ast { color: var(--oro); font-weight: 700; }
   .titulo .ast { font-size: .55em; vertical-align: .62em; margin-left: .04em; }
-  .sub { margin-top: 18px; font: 500 28px/1.35 'Open Sans', sans-serif; color: var(--txt); }
+  .sub { margin-top: 16px; font: 500 28px/1.35 'Open Sans', sans-serif; color: var(--txt); }
   .sub .ast { margin-right: 4px; }
 
   /* ---------- Mosaico ---------- */
   .mosaico {
-    flex: 1; min-height: 0; margin-top: 34px;
+    flex: 1; min-height: 0; margin-top: 32px;
     display: grid; gap: var(--gap);
     grid-template-columns: 1fr 1fr;
     grid-template-rows: 1fr 1fr;
@@ -68,72 +67,68 @@
     background: var(--tarjeta);
     box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.1);
   }
-  .t img.f { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .t__txt { position: absolute; left: 30px; right: 28px; z-index: 2; }
-  .t__n {
-    font: 700 19px/1 'Montserrat', sans-serif; letter-spacing: .22em; color: var(--oro);
-    display: flex; align-items: center; gap: 12px;
-  }
-  .t__n::after { content: ""; width: 30px; height: 2px; background: currentColor; }
-  .t__h { margin-top: 12px; font: 800 48px/1.02 'Montserrat', sans-serif; letter-spacing: -.02em; color: #fff; }
+  .t__txt { position: absolute; left: 30px; right: 26px; z-index: 2; }
+  .t__txt::before { content: ""; display: block; width: 34px; height: 3px; border-radius: 2px; background: var(--oro); margin-bottom: 16px; }
+  .t__h { font: 800 48px/1.02 'Montserrat', sans-serif; letter-spacing: -.02em; color: #fff; }
   .t__d { margin-top: 10px; font: 500 26px/1.32 'Open Sans', sans-serif; color: var(--txt); }
 
-  /* A · Aro B&A (alta, marfil, aro dibujado) */
-  .tA { grid-row: 1 / 3; background: radial-gradient(120% 70% at 50% 30%, #fffdf8 0%, var(--marfil) 55%, #e7e0d2 100%); box-shadow: none; }
+  /* A · Aro B&A (alta, marfil, plano técnico) */
+  .tA { grid-row: 1 / 3; background: linear-gradient(180deg, #fbf8f2 0%, var(--marfil) 60%, #ebe5d8 100%); box-shadow: none; }
   .tA .t__txt { bottom: 32px; }
-  .tA .t__n { color: var(--oro-osc); }
-  .tA .t__h { color: var(--tinta); font-size: 60px; }
+  .tA .t__txt::before { background: var(--oro-osc); }
+  .tA .t__h { color: var(--tinta); font-size: 62px; }
   .tA .t__d { color: #3d3934; }
-  .aroB {
-    position: absolute; left: 50%; top: 168px; width: 92%; transform: translateX(-50%) rotate(-5deg);
-    height: auto; overflow: visible;
-  }
-  .sello {
-    position: absolute; right: 26px; top: 26px; z-index: 3;
-    font: 800 15px/1 'Montserrat', sans-serif; letter-spacing: .2em; text-transform: uppercase;
-    color: var(--tinta); padding: 11px 15px 10px; border-radius: 999px; background: var(--oro);
+  .plano { position: absolute; left: 50%; top: 70px; width: 94%; transform: translateX(-50%); height: auto; }
+  .lateral { position: absolute; left: 50%; top: 318px; width: 86%; transform: translateX(-50%); height: auto; }
+  .plano__pie {
+    position: absolute; left: 0; right: 0; top: 432px; text-align: center;
+    font: 700 17px/1 'Montserrat', sans-serif; letter-spacing: .3em; text-transform: uppercase; color: var(--oro-osc);
   }
 
   /* B · Consulta (foto del foróptero) */
-  .tB img.f { object-position: 78% 0%; }
+  .tB img.f { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 80% 0%; }
   .tB::after {
     content: ""; position: absolute; inset: 0; z-index: 1;
-    background: linear-gradient(0deg, rgba(8,7,6,.97) 0%, rgba(8,7,6,.9) 34%, rgba(8,7,6,0) 72%);
+    background: linear-gradient(0deg, rgba(8,7,6,.97) 0%, rgba(8,7,6,.92) 48%, rgba(8,7,6,0) 82%);
   }
   .tB .t__txt { bottom: 26px; }
 
-  /* C · 30 % (aro de acetato) */
-  .tC img.f { object-position: 50% 0%; transform: scale(.86) translate(5%, -34%); }
+  /* C · 30 % (aro de acetato; la foto cubre todo el ancho y se funde abajo con la tarjeta) */
+  .tC img.f { position: absolute; left: 0; top: -165px; width: 100%; height: auto; }
   .tC::after {
     content: ""; position: absolute; inset: 0; z-index: 1;
-    background: linear-gradient(0deg, rgba(23,21,19,1) 0%, rgba(23,21,19,.96) 50%, rgba(23,21,19,0) 76%);
+    background: linear-gradient(0deg, var(--tarjeta) 0%, var(--tarjeta) 50%, rgba(23,21,19,0) 70%);
   }
   .tC .t__txt { bottom: 26px; }
-  .pct { margin-top: 12px; }
-  .pct__n { font: 800 104px/.8 'Montserrat', sans-serif; letter-spacing: -.05em; color: #fff; }
-  .pct__n small { font-size: .5em; letter-spacing: 0; margin-left: .06em; }
-  .pct__l { margin-top: 10px; font: 800 30px/1.1 'Montserrat', sans-serif; color: #fff; }
+  .tC .t__txt::before { display: none; }
+  .pct__n { font: 800 100px/.8 'Montserrat', sans-serif; letter-spacing: -.05em; color: #fff; }
+  .pct__n small { font-size: .5em; letter-spacing: 0; margin-left: .1em; }
+  .pct__l { margin-top: 12px; font: 800 30px/1.1 'Montserrat', sans-serif; color: #fff; }
 
   /* ---------- Pie ---------- */
-  .pie { margin-top: 28px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
-  .cta {
-    font: 700 22px/1 'Montserrat', sans-serif; color: #fff;
-    padding: 18px 26px 17px; border: 2px solid var(--oro); border-radius: 999px;
-    display: inline-flex; align-items: center; gap: 12px; white-space: nowrap;
-  }
-  .cta i { font-style: normal; color: var(--oro); }
-  .pie__web { font: 600 23px/1.2 'Open Sans', sans-serif; color: var(--txt); text-align: right; }
+  .pie { margin-top: 26px; display: flex; align-items: center; gap: 18px; }
+  .pin { width: 56px; height: 56px; flex: none; border-radius: 50%; border: 2px solid var(--oro); display: grid; place-items: center; }
+  .pin svg { width: 26px; height: 26px; }
+  .pie__cta { font: 800 28px/1.1 'Montserrat', sans-serif; color: #fff; }
+  .pie__web { margin-top: 5px; font: 500 25px/1.2 'Open Sans', sans-serif; color: var(--txt); }
 
   /* ---------- Estado (1080×1920) ---------- */
   .estado { --H: 1920px; }
-  .estado .lienzo { padding: 230px var(--pad) 290px; }
-  .estado .titulo { font-size: 84px; margin-top: 46px; }
+  .estado .lienzo { padding: 210px var(--pad) 250px; }
+  .estado .titulo { font-size: 84px; margin-top: 44px; }
   .estado .mosaico { grid-template-rows: 470px 1fr; margin-top: 40px; }
-  .estado .tA { grid-row: 1; grid-column: 1 / 3; background: radial-gradient(70% 120% at 72% 45%, #fffdf8 0%, var(--marfil) 55%, #e7e0d2 100%); }
-  .estado .tA .t__txt { right: 500px; bottom: 34px; }
-  .estado .aroB { left: auto; right: 22px; top: 110px; width: 470px; transform: rotate(-5deg); }
-  .estado .sello { right: auto; left: 30px; top: 30px; }
-  .estado .pie { margin-top: 30px; }
+  .estado .tA { grid-row: 1; grid-column: 1 / 3; }
+  .estado .tA .t__txt { right: 490px; bottom: 36px; }
+  .estado .tA .t__h { font-size: 64px; }
+  .estado .plano { left: auto; right: 20px; top: 92px; width: 480px; transform: none; }
+  .estado .plano__pie { left: auto; right: 20px; width: 480px; top: 372px; }
+  .estado .lateral { display: none; }
+  .estado .t__h { font-size: 54px; }
+  .estado .t__d { font-size: 29px; }
+  .estado .pct__n { font-size: 118px; }
+  .estado .pct__l { font-size: 33px; }
+  .estado .tC img.f { top: -150px; }
+  .estado .pie { margin-top: 34px; }
 </style>
 </head>
 <body>
@@ -144,77 +139,88 @@
     <img class="top__logo" src="../../images/logo/logo-lb-trp.svg" alt="Ópticas Visual Point Panamá">
   </header>
 
-  <h1 class="titulo">La consulta no cuesta.<br><span class="b">El aro B&amp;A, </span><span class="u">tampoco.</span><span class="ast">*</span></h1>
+  <h1 class="titulo">La consulta no cuesta.<br>El aro B&amp;A, <span class="u">tampoco.</span><span class="ast">*</span></h1>
   <p class="sub"><span class="ast">*</span>Al confeccionar tus lentes con nosotros.</p>
 
   <section class="mosaico" aria-label="Beneficios">
 
     <article class="t tA">
-      <span class="sello">Gratis</span>
-      <!-- Aro B&A dibujado: acetato negro, bisagras y marca en dorado -->
-      <svg class="aroB" viewBox="0 0 520 270" aria-hidden="true">
-        <defs>
-          <linearGradient id="vidrio" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stop-color="#ffffff" stop-opacity=".95"/>
-            <stop offset=".6" stop-color="#f6f2ea" stop-opacity=".5"/>
-            <stop offset="1" stop-color="#ddd5c6" stop-opacity=".7"/>
-          </linearGradient>
-          <filter id="sombra" x="-10%" y="-20%" width="120%" height="160%">
-            <feDropShadow dx="0" dy="14" stdDeviation="10" flood-color="#000" flood-opacity=".18"/>
-          </filter>
-        </defs>
-        <!-- arco del logo -->
-        <path d="M70 62 Q260 -26 450 62" fill="none" stroke="#F5C800" stroke-width="4" stroke-linecap="round"/>
-        <!-- sombra de contacto -->
-        <ellipse cx="260" cy="252" rx="200" ry="9" fill="#000" opacity=".1"/>
-        <g filter="url(#sombra)" stroke="#121110" stroke-linejoin="round" stroke-linecap="round">
-          <!-- patillas (arranque) y puente -->
-          <path d="M60 102 L24 96 M460 102 L496 96" stroke-width="10" fill="none"/>
-          <path d="M218 116 C234 98 286 98 302 116" stroke-width="9" fill="none"/>
-          <!-- cristales -->
-          <path stroke-width="12" fill="url(#vidrio)" d="M58 106 C58 94 66 90 80 90 L198 90 C212 90 218 96 218 108 L212 186 C210 212 196 222 170 222 L110 222 C84 222 70 212 66 188 Z"/>
-          <path stroke-width="12" fill="url(#vidrio)" d="M462 106 C462 94 454 90 440 90 L322 90 C308 90 302 96 302 108 L308 186 C310 212 324 222 350 222 L410 222 C436 222 450 212 454 188 Z"/>
+      <!-- Aro B&A como plano técnico: contorno fino, cotas y centros ópticos en dorado -->
+      <svg class="plano" viewBox="0 0 520 260" aria-hidden="true">
+        <g fill="none" stroke="#8a7000" stroke-width="1.6">
+          <!-- cotas -->
+          <path d="M58 62 H218 M218 62 H302 M58 54 V72 M218 54 V72 M302 54 V72"/>
+          <path d="M58 72 V86 M218 72 V86 M302 72 V86" stroke-dasharray="3 4"/>
+          <path d="M492 90 V222 M484 90 H500 M484 222 H500"/>
+          <!-- centros ópticos -->
+          <path d="M138 140 V172 M122 156 H154 M382 140 V172 M366 156 H398" stroke-dasharray="4 4"/>
         </g>
-        <!-- reflejos -->
-        <path d="M92 112 L118 112 L92 176 L80 176 Z M346 112 L372 112 L346 176 L334 176 Z" fill="#fff" opacity=".8"/>
-        <!-- bisagras doradas -->
-        <circle cx="62" cy="99" r="5" fill="#F5C800"/>
-        <circle cx="458" cy="99" r="5" fill="#F5C800"/>
-        <!-- marca grabada -->
-        <text x="436" y="206" text-anchor="end" font-family="Montserrat" font-weight="800" font-size="14" letter-spacing="1.5" fill="#8a7000">B&amp;A</text>
+        <g font-family="Montserrat" font-weight="700" font-size="13" letter-spacing="2" fill="#8a7000" text-anchor="middle">
+          <text x="138" y="50">A</text>
+          <text x="260" y="50">DBL</text>
+          <text x="510" y="161">B</text>
+        </g>
+        <g fill="none" stroke="#1b1917" stroke-linejoin="round" stroke-linecap="round">
+          <!-- contorno exterior -->
+          <path stroke-width="3.4" d="M58 106 C58 94 66 90 80 90 L198 90 C212 90 218 96 218 108 L212 186 C210 212 196 222 170 222 L110 222 C84 222 70 212 66 188 Z"/>
+          <path stroke-width="3.4" d="M462 106 C462 94 454 90 440 90 L322 90 C308 90 302 96 302 108 L308 186 C310 212 324 222 350 222 L410 222 C436 222 450 212 454 188 Z"/>
+          <!-- canal del cristal -->
+          <path stroke-width="1.6" d="M70 112 C70 104 74 102 84 102 L194 102 C202 102 206 106 206 114 L201 184 C199 204 190 210 168 210 L112 210 C90 210 80 204 78 186 Z"/>
+          <path stroke-width="1.6" d="M450 112 C450 104 446 102 436 102 L326 102 C318 102 314 106 314 114 L319 184 C321 204 330 210 352 210 L408 210 C430 210 440 204 442 186 Z"/>
+          <!-- puente -->
+          <path stroke-width="3.4" d="M218 112 C234 96 286 96 302 112"/>
+          <path stroke-width="1.6" d="M214 128 C232 114 288 114 306 128"/>
+          <!-- arranque de patillas -->
+          <path stroke-width="3.4" d="M58 100 L22 96 M462 100 L498 96"/>
+        </g>
+        <!-- bisagras -->
+        <circle cx="60" cy="99" r="4.5" fill="#F5C800" stroke="#8a7000" stroke-width="1"/>
+        <circle cx="460" cy="99" r="4.5" fill="#F5C800" stroke="#8a7000" stroke-width="1"/>
       </svg>
+      <!-- vista lateral (patilla) -->
+      <svg class="lateral" viewBox="0 0 520 100" aria-hidden="true">
+        <g fill="none" stroke="#8a7000" stroke-width="1.6">
+          <path d="M40 18 H470 M40 10 V26 M470 10 V26"/>
+        </g>
+        <text x="255" y="12" font-family="Montserrat" font-weight="700" font-size="13" letter-spacing="2" fill="#8a7000" text-anchor="middle" dy="-2">C</text>
+        <g fill="none" stroke="#1b1917" stroke-linejoin="round" stroke-linecap="round">
+          <rect x="22" y="40" width="26" height="22" rx="5" stroke-width="3.4"/>
+          <path stroke-width="3.4" d="M48 46 L392 46 C436 46 466 58 488 88"/>
+          <path stroke-width="1.6" d="M48 56 L390 56 C430 56 456 66 476 92"/>
+        </g>
+        <circle cx="35" cy="51" r="4.5" fill="#F5C800" stroke="#8a7000" stroke-width="1"/>
+      </svg>
+      <p class="plano__pie">B&amp;A · Marca propia</p>
       <div class="t__txt">
-        <p class="t__n">01</p>
         <p class="t__h">Aro B&amp;A<br>gratis</p>
-        <p class="t__d">De nuestra marca propia, al confeccionar tus lentes.</p>
+        <p class="t__d">Al confeccionar tus lentes<br>con nosotros.</p>
       </div>
     </article>
 
     <article class="t tB">
       <img class="f" src="../../images/servicios/servicios-hero.webp" alt="">
       <div class="t__txt">
-        <p class="t__n">02</p>
         <p class="t__h">Consulta<br>sin costo</p>
-        <p class="t__d">En cualquiera de nuestras 9 sucursales.</p>
+        <p class="t__d">En cualquiera de nuestras<br>9 sucursales.</p>
       </div>
     </article>
 
     <article class="t tC">
       <img class="f" src="../../images/productos/cat-oftalmicos.webp" alt="">
       <div class="t__txt">
-        <p class="t__n">03</p>
-        <div class="pct">
-          <p class="pct__n">30<small>%</small></p>
-          <p class="pct__l">de descuento en<br>aros de marca</p>
-        </div>
-        <p class="t__d">Al confeccionar tu receta.</p>
+        <p class="pct__n">30<small>%</small></p>
+        <p class="pct__l">de descuento en<br>aros de marca</p>
+        <p class="t__d">Al confeccionar tus lentes.</p>
       </div>
     </article>
   </section>
 
   <footer class="pie">
-    <span class="cta">Pregunta en tu sucursal más cercana <i>→</i></span>
-    <span class="pie__web">visualpointopticas.com</span>
+    <span class="pin"><svg viewBox="0 0 24 24" fill="none" stroke="#F5C800" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>
+    <div>
+      <p class="pie__cta">Ven a tu sucursal más cercana</p>
+      <p class="pie__web">visualpointopticas.com/sucursales</p>
+    </div>
   </footer>
 
 </main>
