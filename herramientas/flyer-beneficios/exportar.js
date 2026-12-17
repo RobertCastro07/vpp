@@ -49,7 +49,7 @@ const FORMATOS = [
         const rs = t.tagName === 'IMG' ? [t.getBoundingClientRect()] : [...rg.getClientRects()];
         if (rs.some((r) => choca(o, r, 14))) p.push('la o toca: ' + t.className);
         // ninguna pieza de la decoración navideña sobre el texto
-        document.querySelectorAll('.deco .pieza:not(.guirnalda):not(.microluces), .deco .hilo').forEach((d) => {
+        document.querySelectorAll('.deco .pieza:not(.guirnalda), .deco .hilo').forEach((d) => {
           const b = d.getBoundingClientRect();
           if (rs.some((r) => choca(b, r, 10))) p.push('adorno sobre texto: ' + d.className + ' / ' + t.className);
         });

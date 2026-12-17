@@ -54,11 +54,11 @@
   .consulta__h { font: 800 54px/1 'Montserrat', sans-serif; letter-spacing: -.03em; color: #fff; }
 
   /* ---------- Condición + gafas (las dos ofertas de aro) ---------- */
-  .cond { margin-top: 48px; font: 600 42px/1.2 'Montserrat', sans-serif; color: rgba(244,240,232,.9); letter-spacing: .01em; white-space: nowrap; }
+  .cond { margin-top: 72px; font: 600 42px/1.2 'Montserrat', sans-serif; color: rgba(244,240,232,.9); letter-spacing: .01em; white-space: nowrap; }
   .elige { margin-top: 6px; font: 800 52px/1.15 'Montserrat', sans-serif; color: #fff; letter-spacing: -.02em; }
   .elige .u { text-decoration: underline; text-decoration-color: var(--oro); text-decoration-thickness: 6px; text-underline-offset: 9px; text-decoration-skip-ink: none; }
 
-  .gafas { position: relative; flex: 1; min-height: 0; width: var(--W); margin: 26px -64px 0; }
+  .gafas { position: relative; flex: 1; min-height: 0; width: var(--W); margin: 4px -64px 0; }
   .gafas__dib { position: absolute; inset: 0; width: 100%; height: 100%; }
   .cristal { position: absolute; top: 9%; bottom: 7%; display: flex; flex-direction: column; align-items: center; justify-content: center; }
   .cristal--a { left: 8%; width: 39%; color: var(--tinta); }
@@ -76,9 +76,9 @@
   .bisagra { position: absolute; top: calc(70 / 420 * 100%); width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; background: var(--oro); box-shadow: 0 0 0 3px var(--tinta); }
   .bisagra--i { left: calc(88 / 1080 * 100%); }
   .bisagra--d { left: calc(992 / 1080 * 100%); }
-  .gafas__o { position: absolute; left: 50%; top: calc(218 / 420 * 100%); width: 120px; height: 120px; margin: -60px 0 0 -60px; border-radius: 50%;
+  .gafas__o { position: absolute; left: 50%; top: calc(218 / 420 * 100%); width: 108px; height: 108px; margin: -54px 0 0 -54px; border-radius: 50%;
     display: grid; place-items: center; background: var(--oro); color: var(--tinta); box-shadow: 0 0 0 5px var(--tinta);
-    font: 700 118px/1 'Montserrat', sans-serif; padding-bottom: 18px; }
+    font: 700 104px/1 'Montserrat', sans-serif; padding-bottom: 16px; }
 
   /* ---------- Pie ---------- */
   .pie { margin-top: 54px; }
@@ -140,8 +140,8 @@
       <path d="M112 44 H486 Q520 44 518 78 L504 318 Q498 392 420 392 H180 Q102 392 96 318 L82 78 Q80 44 112 44 Z" fill="#ece6da" stroke="#d8d0c0" stroke-width="12" vector-effect="non-scaling-stroke"/>
       <!-- cristal derecho -->
       <path d="M968 44 H594 Q560 44 562 78 L576 318 Q582 392 660 392 H900 Q978 392 984 318 L998 78 Q1000 44 968 44 Z" fill="#2a2927" stroke="#d8d0c0" stroke-width="12" vector-effect="non-scaling-stroke"/>
-      <!-- puente -->
-      <path d="M518 96 C530 76 550 76 562 96" fill="none" stroke="#d8d0c0" stroke-width="10" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+      <!-- puente: una barra que pasa por detrás de la "o" (la "o" es el puente) -->
+      <path d="M500 218 H580" fill="none" stroke="#d8d0c0" stroke-width="10" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
       <!-- reflejos (en las esquinas, lejos del texto) -->
       <path d="M470 60 L506 102 M440 60 L502 132" stroke="#C9A800" stroke-opacity="1" stroke-width="3" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
       <path d="M952 72 L976 100 M930 74 L968 118" stroke="#F5C800" stroke-opacity=".7" stroke-width="3" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
@@ -151,7 +151,7 @@
     <div class="cristal cristal--a">
       <p class="cristal__k">Aro</p>
       <p class="cristal__g">gratis</p>
-      <p class="cristal__d">de nuestra<br>marca <b>B&amp;A</b></p>
+      <p class="cristal__d">de nuestra<br>línea <b>B&amp;A</b></p>
     </div>
     <div class="cristal cristal--b">
       <p class="cristal__n">30<small>%</small></p>
@@ -240,20 +240,11 @@
   }
 
   var g = pieza(guirnalda(1080, 70), 0, 0, 'guirnalda');
-  colgante(esfera(62), 96, 118, 62);
+  colgante(esfera(48), 100, 96, 48);
   colgante(gota(28), 884, 86, 28);
   colgante(gafas(100), 968, 70, 100);
   // destellos sueltos en las zonas vacías
-  [].forEach(function (p) { pieza(destello(p[2]), p[0], p[1], 'chispa'); });
-  // hilera fina de micro-luces en el borde de abajo
-  (function () {
-    var l = '';
-    var d = 'M0 4', paso = 180;
-    for (var i = 0; i < 6; i++) d += ' Q' + (i * paso + 90) + ' 20 ' + ((i + 1) * paso) + ' 4';
-    for (var x = 30; x < 1080; x += 30) { var u = (x % paso) / paso, y = 4 + 16 * u * (1 - u) * 2, oro = x % 90 === 0;
-      l += '<circle cx="' + x + '" cy="' + (y + 3).toFixed(1) + '" r="' + (oro ? 4.4 : 3.4) + '" fill="' + (oro ? '#F5C800' : '#FFF3D0') + '"/>'; }
-    pieza('<svg width="1080" height="26" viewBox="0 0 1080 26"><path d="' + d + '" fill="none" stroke="#8f7400" stroke-width="2"/>' + l + '</svg>', 0, 1312, 'microluces');
-  })();
+  [[52, 1282, 18], [1010, 1282, 18]].forEach(function (p) { pieza(destello(p[2]), p[0], p[1], 'chispa'); });
   window.__ponerDestellos = function () {
     var c = document.querySelector('.gafas').getBoundingClientRect(), sx = c.width / 1080, sy = c.height / 420;
   };
