@@ -42,7 +42,7 @@
 
   /* ---------- Encabezado ---------- */
   .top__logo { width: 270px; height: auto; display: block; }
-  .titulo { margin-top: 20px; font: 700 84px/1 'Montserrat', sans-serif; letter-spacing: -.045em; color: #fff; }
+  .titulo { margin-top: 8px; font: 700 84px/1 'Montserrat', sans-serif; letter-spacing: -.045em; color: #fff; }
   .titulo .u { text-decoration: underline; text-decoration-color: var(--oro); text-decoration-thickness: 8px; text-underline-offset: 12px; text-decoration-skip-ink: none; }
 
   /* ---------- Consulta (sin condición) ---------- */
@@ -54,11 +54,11 @@
   .consulta__h { font: 800 64px/1 'Montserrat', sans-serif; letter-spacing: -.03em; color: #fff; }
 
   /* ---------- Condición + gafas (las dos ofertas de aro) ---------- */
-  .cond { margin-top: 54px; font: 600 40px/1.2 'Montserrat', sans-serif; color: rgba(244,240,232,.82); letter-spacing: .02em; white-space: nowrap; }
+  .cond { margin-top: 54px; font: 600 42px/1.2 'Montserrat', sans-serif; color: rgba(244,240,232,.9); letter-spacing: .01em; white-space: nowrap; }
   .elige { margin-top: 6px; font: 800 52px/1.15 'Montserrat', sans-serif; color: #fff; letter-spacing: -.02em; }
   .elige .u { text-decoration: underline; text-decoration-color: var(--oro); text-decoration-thickness: 6px; text-underline-offset: 9px; text-decoration-skip-ink: none; }
 
-  .gafas { position: relative; flex: 1; min-height: 0; width: var(--W); margin: 18px -64px 0; }
+  .gafas { position: relative; flex: 1; min-height: 0; width: var(--W); margin: 40px -64px 0; }
   .gafas__dib { position: absolute; inset: 0; width: 100%; height: 100%; }
   .cristal { position: absolute; top: 9%; bottom: 7%; display: flex; flex-direction: column; align-items: center; justify-content: center; }
   .cristal--a { left: 8%; width: 39%; color: var(--tinta); }
@@ -67,7 +67,7 @@
   .cristal__g { font: 800 106px/.92 'Montserrat', sans-serif; letter-spacing: -.05em; }
   .cristal__n { font: 800 132px/.9 'Montserrat', sans-serif; letter-spacing: -.05em; color: #fff; }
   .cristal__n small { font-size: .55em; letter-spacing: 0; margin-left: .04em; vertical-align: .62em; }
-  .cristal__d { margin-top: 14px; font: 600 46px/1.12 'Open Sans', sans-serif; letter-spacing: -.01em; }
+  .cristal__d { margin-top: 14px; font: 600 42px/1.14 'Open Sans', sans-serif; letter-spacing: -.01em; }
   .cristal--a .cristal__d { color: #2d2d2d; }
   .cristal__d b { font-family: 'Montserrat', sans-serif; font-weight: 800; color: var(--tinta); }
   .cristal--b .cristal__d { color: var(--txt); }
@@ -75,15 +75,15 @@
   .bisagra { position: absolute; top: calc(70 / 420 * 100%); width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; background: var(--oro); box-shadow: 0 0 0 3px var(--tinta); }
   .bisagra--i { left: calc(88 / 1080 * 100%); }
   .bisagra--d { left: calc(992 / 1080 * 100%); }
-  .gafas__o { position: absolute; left: 50%; top: calc(218 / 420 * 100%); width: 96px; height: 96px; margin: -48px 0 0 -48px; border-radius: 50%;
-    display: grid; place-items: center; background: var(--oro); color: var(--tinta); box-shadow: 0 0 0 7px var(--tinta), 0 0 0 9px rgba(245,200,0,.35);
-    font: 800 60px/1 'Montserrat', sans-serif; padding-bottom: 10px; }
+  .gafas__o { position: absolute; left: 50%; top: calc(218 / 420 * 100%); width: 128px; height: 128px; margin: -64px 0 0 -64px; border-radius: 50%;
+    display: grid; place-items: center; background: #1d1b18; color: var(--oro); box-shadow: 0 0 0 10px var(--tinta);
+    font: 800 100px/1 'Montserrat', sans-serif; padding-bottom: 18px; }
 
   /* ---------- Pie ---------- */
   .pie { margin-top: 44px; }
   .pie__cta { font: 800 42px/1.15 'Montserrat', sans-serif; color: #fff; letter-spacing: -.015em; white-space: nowrap; }
   .pie__cta .oro { color: var(--oro); }
-  .pie__web { margin-top: 8px; font: 600 38px/1.25 'Open Sans', sans-serif; color: rgba(244,240,232,.72); letter-spacing: -.01em; }
+  .pie__web { margin-top: 8px; font: 600 42px/1.25 'Open Sans', sans-serif; color: rgba(244,240,232,.85); letter-spacing: -.01em; }
 
 
   /* ---------- Edición navideña (?navidad=1): solo negro, dorado y blanco cálido, como js/navidad.js ---------- */
@@ -91,7 +91,7 @@
   .navidad .deco { display: block; position: absolute; inset: 0; pointer-events: none; z-index: 2; }
   .navidad .lienzo { padding-top: 104px; }
   .navidad .gafas { z-index: 1; }
-  .navidad .bisagra--i { display: none; } /* la tapa el lazo */
+  .navidad .lienzo { padding-top: 96px; }
   .deco > * { position: absolute; }
   .deco svg { display: block; overflow: visible; }
   .deco .hilo { width: 2px; background: linear-gradient(#8f7400, #C9A800); transform: translateX(-1px); }
@@ -152,7 +152,7 @@
     <div class="cristal cristal--a">
       <p class="cristal__k">Aro</p>
       <p class="cristal__g">gratis</p>
-      <p class="cristal__d">de nuestra línea<br>propia, <b>B&amp;A</b></p>
+      <p class="cristal__d">de nuestra línea<br>propia <b>B&amp;A</b></p>
     </div>
     <div class="cristal cristal--b">
       <p class="cristal__n">30<small>%</small></p>
@@ -254,16 +254,16 @@
   }
 
   var g = pieza(guirnalda(1080, 110), 0, 0, 'guirnalda');
-  colgante(esfera(86), 98, 150, 86);
-  colgante(destello(54), 208, 104, 54);
-  colgante(gota(34), 872, 110, 34);
-  colgante(gafas(124), 978, 150, 124);
+  colgante(esfera(62), 96, 118, 62);
+  colgante(destello(46), 196, 84, 46);
+  colgante(gota(28), 884, 86, 28);
+  colgante(gafas(100), 984, 96, 100);
   // destellos sueltos en las zonas vacías
-  [[52, 470, 30], [1000, 505, 26], [118, 590, 18], [972, 612, 20], [58, 1262, 26], [1006, 1238, 22]].forEach(function (p) { pieza(destello(p[2]), p[0], p[1], 'chispa'); });
-  // lazo de regalo en la esquina del cristal del aro gratis
+  [[52, 470, 30], [1000, 505, 26], [118, 590, 18], [972, 612, 20]].forEach(function (p) { pieza(destello(p[2]), p[0], p[1], 'chispa'); });
+  // lazo de regalo atado al puente (las gafas "de regalo"): no favorece a ninguno de los dos ni toca la "o"
   window.__ponerLazo = function () {
     var c = document.querySelector('.gafas').getBoundingClientRect();
-    pieza(lazo(118), c.left + c.width * (86 / 1080) - 30, c.top + c.height * (44 / 420) - 52, 'lazo');
+    pieza(lazo(96), c.left + c.width / 2 - 48, c.top + c.height * (86 / 420) - 40, 'lazo');
   };
 })();
 </script>
