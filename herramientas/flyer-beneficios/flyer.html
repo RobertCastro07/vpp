@@ -33,41 +33,43 @@
 
   .lienzo {
     position: relative; width: var(--W); height: var(--H);
-    padding: 56px var(--pad) 64px;
+    padding: 30px var(--pad) 60px;
     display: flex; flex-direction: column;
     background: var(--tinta);
   }
 
   /* ---------- Encabezado ---------- */
-  .top__logo { width: 250px; height: auto; display: block; }
-  .titulo { margin-top: 34px; font: 800 80px/1.03 'Montserrat', sans-serif; letter-spacing: -.035em; color: #fff; }
-  .titulo .u { text-decoration: underline; text-decoration-color: var(--oro); text-decoration-thickness: 8px; text-underline-offset: 10px; text-decoration-skip-ink: none; }
+  .cab { position: relative; text-align: center; }
+  .halo { position: absolute; left: -104px; width: calc(100% + 208px); top: 0; height: 116px; }
+  .top__logo { width: 240px; height: auto; display: block; margin: 54px auto 0; }
+  .titulo { margin-top: 20px; font: 800 106px/.98 'Montserrat', sans-serif; letter-spacing: -.045em; color: #fff; }
+  .titulo .u { text-decoration: underline; text-decoration-color: var(--oro); text-decoration-thickness: 10px; text-underline-offset: 14px; text-decoration-skip-ink: none; }
 
   /* ---------- Beneficios: 3 franjas (dibujo a la izquierda, texto a la derecha) ---------- */
-  .mosaico { flex: 1; min-height: 0; margin-top: 52px; display: flex; flex-direction: column; gap: 34px; }
+  .mosaico { flex: 1; min-height: 0; margin-top: 42px; display: flex; flex-direction: column; gap: 34px; }
   .grupo { flex: 3; min-height: 0; display: flex; flex-direction: column; gap: 18px; }
   .t {
     position: relative; overflow: hidden; border-radius: 22px;
-    background: var(--tarjeta); border: 1.5px solid rgba(245,200,0,.3);
+    background: var(--tarjeta); border: 1.5px solid rgba(245,200,0,.4);
     flex: 1; min-height: 0;
     display: grid; grid-template-columns: 280px 1fr; align-items: center;
   }
   .t__art { position: relative; height: 100%; display: grid; place-items: center; }
   .t__txt { padding: 0 30px 0 0; }
   .t__h { font: 800 52px/1.02 'Montserrat', sans-serif; letter-spacing: -.02em; color: #fff; }
-  .t__d { margin-top: 10px; font: 500 44px/1.2 'Open Sans', sans-serif; color: var(--txt); letter-spacing: -.01em; }
+  .t__d { margin-top: 8px; font: 500 44px/1.18 'Open Sans', sans-serif; color: var(--txt); letter-spacing: -.01em; }
   .dib { display: block; height: auto; }
 
   /* Corona: el arco del logo sobre la condición, que vale para las dos franjas de abajo */
-  .corona { position: relative; padding-top: 30px; text-align: center; }
+  .corona { position: relative; padding-top: 40px; text-align: center; }
   .arco { position: absolute; left: 10px; right: 10px; top: 0; width: calc(100% - 20px); height: 26px; }
-  .cond { font: 700 40px/1.2 'Montserrat', sans-serif; color: #fff; letter-spacing: -.01em; }
+  .cond { font: 700 42px/1.2 'Montserrat', sans-serif; color: #fff; letter-spacing: -.01em; }
 
   /* A · Aro B&A (marfil) */
-  .tA { flex: 1.75; border: 0; background: linear-gradient(100deg, #fbf8f2 0%, var(--marfil) 55%, #ebe5d8 100%); }
-  .tA .t__h { color: var(--tinta); font-size: 66px; }
+  .tA { flex: 1.3; border: 0; background: var(--marfil); }
+  .tA .t__h { color: var(--tinta); font-size: 62px; letter-spacing: -.03em; }
   .tA .t__d { color: #3d3934; }
-  .dib--b { width: 250px; }
+  .dib--b { width: 262px; }
 
   /* B · Consulta (foróptero dibujado) */
   .tB { flex: 1; }
@@ -79,34 +81,36 @@
   .pct { display: flex; align-items: center; gap: 24px; }
   .pct__n { font: 800 104px/.8 'Montserrat', sans-serif; letter-spacing: -.05em; color: #fff; }
   .pct__n small { font-size: .6em; letter-spacing: 0; margin-left: .06em; vertical-align: .5em; }
-  .pct__l { font: 500 44px/1.15 'Open Sans', sans-serif; color: var(--txt); letter-spacing: -.01em; }
+  .pct__l { font: 500 46px/1.12 'Open Sans', sans-serif; color: var(--txt); letter-spacing: -.01em; }
 
   /* ---------- Pie (línea abierta, apilado) ---------- */
-  .pie { margin-top: 36px; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
-  .pie__cta { font: 800 42px/1.15 'Montserrat', sans-serif; color: #fff; }
-  .pie__web { font: 700 40px/1.2 'Open Sans', sans-serif; color: var(--oro); letter-spacing: -.01em; }
+  .pie { margin-top: 34px; display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; }
+  .pie__cta { font: 700 40px/1.2 'Montserrat', sans-serif; color: #e8e4dc; }
+  .pie__web { padding: 14px 34px 16px; border: 2px solid var(--oro); border-radius: 999px; font: 700 40px/1.2 'Open Sans', sans-serif; color: #fff; letter-spacing: -.01em; }
+  .flecha { color: var(--oro); font-family: 'Montserrat', sans-serif; margin-left: 6px; }
 
   /* ---------- Estado (1080×1920) ---------- */
   .estado { --H: 1920px; }
-  .estado .lienzo { padding: 236px var(--pad) 280px; }
-  .estado .top__logo { width: 270px; }
-  .estado .titulo { font-size: 80px; margin-top: 44px; }
-  .estado .mosaico { margin-top: 70px; gap: 56px; }
+  .estado .lienzo { padding: 214px var(--pad) 262px; }
+  .estado .halo { height: 130px; }
+  .estado .top__logo { width: 270px; margin-top: 70px; }
+  .estado .titulo { font-size: 132px; margin-top: 30px; }
+  .estado .mosaico { margin-top: 70px; gap: 52px; }
   .estado .grupo { gap: 22px; }
   .estado .t { grid-template-columns: 290px 1fr; }
   .estado .t__h { font-size: 56px; }
-  .estado .tA .t__h { font-size: 74px; }
+  .estado .tA .t__h { font-size: 66px; }
   .estado .t__d { font-size: 46px; }
   .estado .cond { font-size: 44px; }
-  .estado .corona { padding-top: 34px; }
+  .estado .corona { padding-top: 44px; }
   .estado .arco { height: 30px; }
   .estado .pct__n { font-size: 118px; }
   .estado .pct__l { font-size: 48px; }
-  .estado .dib--b { width: 270px; }
+  .estado .dib--b { width: 275px; }
   .estado .dib--foro { width: 240px; }
   .estado .dib--c { width: 250px; }
-  .estado .pie { margin-top: 48px; }
-  .estado .pie__cta { font-size: 44px; }
+  .estado .pie { margin-top: 56px; }
+  .estado .pie__cta { font-size: 42px; }
   .estado .pie__web { font-size: 42px; }
 </style>
 </head>
@@ -114,11 +118,11 @@
 <script>if (/formato=estado/.test(location.search)) document.documentElement.classList.add('estado');</script>
 <main class="lienzo">
 
-  <header class="top">
+  <header class="cab">
+    <svg class="halo" viewBox="0 0 1000 130" preserveAspectRatio="none" aria-hidden="true"><path d="M0 130 Q500 -40 1000 130 Q500 -18 0 130 Z" fill="#F5C800"/></svg>
     <img class="top__logo" src="../../images/logo/logo-lb-trp.svg" alt="Ópticas Visual Point Panamá">
+    <h1 class="titulo">Ver bien,<br>por <span class="u">menos</span>.</h1>
   </header>
-
-  <h1 class="titulo">Ver bien cuesta<br><span class="u">menos</span> de lo que crees.</h1>
 
   <section class="mosaico" aria-label="Beneficios">
 
@@ -149,7 +153,7 @@
       </div>
       <div class="t__txt">
         <p class="t__h">Consulta sin costo</p>
-        <p class="t__d">En nuestras 9 sucursales.</p>
+        <p class="t__d">En cualquier sucursal.</p>
       </div>
     </article>
 
@@ -163,19 +167,19 @@
       <div class="t__art">
         <svg class="dib dib--b" viewBox="0 50 520 200" aria-hidden="true">
           <g fill="none" stroke="#1b1917" stroke-linejoin="round" stroke-linecap="round">
-            <path stroke-width="4.4" d="M58 106 C58 94 66 90 80 90 L198 90 C212 90 218 96 218 108 L212 186 C210 212 196 222 170 222 L110 222 C84 222 70 212 66 188 Z"/><path stroke-width="4.4" d="M462 106 C462 94 454 90 440 90 L322 90 C308 90 302 96 302 108 L308 186 C310 212 324 222 350 222 L410 222 C436 222 450 212 454 188 Z"/>
-            <path stroke-width="2.2" d="M72 113 C72 105 76 104 85 104 L193 104 C201 104 204 107 204 115 L199 183 C197 202 189 208 168 208 L112 208 C91 208 82 202 80 185 Z"/><path stroke-width="2.2" d="M448 113 C448 105 444 104 435 104 L327 104 C319 104 316 107 316 115 L321 183 C323 202 331 208 352 208 L408 208 C429 208 438 202 440 185 Z"/>
-            <path stroke-width="4.4" d="M218 114 C234 98 286 98 302 114"/>
-            <path stroke-width="4.4" d="M58 100 C44 98 32 101 24 110 M462 100 C476 98 488 101 496 110"/>
+            <path stroke-width="5.6" d="M58 106 C58 94 66 90 80 90 L198 90 C212 90 218 96 218 108 L212 186 C210 212 196 222 170 222 L110 222 C84 222 70 212 66 188 Z"/><path stroke-width="5.6" d="M462 106 C462 94 454 90 440 90 L322 90 C308 90 302 96 302 108 L308 186 C310 212 324 222 350 222 L410 222 C436 222 450 212 454 188 Z"/>
+            <path stroke-width="2.6" d="M72 113 C72 105 76 104 85 104 L193 104 C201 104 204 107 204 115 L199 183 C197 202 189 208 168 208 L112 208 C91 208 82 202 80 185 Z"/><path stroke-width="2.6" d="M448 113 C448 105 444 104 435 104 L327 104 C319 104 316 107 316 115 L321 183 C323 202 331 208 352 208 L408 208 C429 208 438 202 440 185 Z"/>
+            <path stroke-width="5.6" d="M218 114 C234 98 286 98 302 114"/>
+            <path stroke-width="5.6" d="M58 100 C44 98 32 101 24 110 M462 100 C476 98 488 101 496 110"/>
           </g>
-          <path d="M100 194 L168 118 M118 196 L176 132 M362 194 L430 118 M380 196 L438 132" stroke="#c9a800" stroke-opacity=".55" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M100 194 L168 118 M118 196 L176 132 M362 194 L430 118 M380 196 L438 132" stroke="#a88a00" stroke-opacity=".8" stroke-width="2.6" stroke-linecap="round"/>
           <circle cx="60" cy="99" r="5.5" fill="#F5C800" stroke="#8a7000" stroke-width="1"/><circle cx="460" cy="99" r="5.5" fill="#F5C800" stroke="#8a7000" stroke-width="1"/>
         </svg>
 
       </div>
       <div class="t__txt">
-        <p class="t__h">Aro B&amp;A<br>gratis</p>
-        <p class="t__d">Nuestra línea propia.</p>
+        <p class="t__h">Aro B&amp;A gratis</p>
+        <p class="t__d">Línea propia de la casa.</p>
       </div>
     </article>
 
@@ -194,21 +198,21 @@
           <g transform="translate(470 212) rotate(-8)">
             <path d="M-24 0 L24 0 L24 66 L0 86 L-24 66 Z" fill="rgba(245,200,0,.1)" stroke="#F5C800" stroke-width="3" stroke-linejoin="round"/>
             <circle cx="0" cy="13" r="4.5" fill="none" stroke="#F5C800" stroke-width="2.2"/>
-            <text x="0" y="56" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="28" fill="#F5C800">%</text>
+            <path d="M-11 36 H11 M-11 48 H6" stroke="#F5C800" stroke-width="2.6" stroke-linecap="round"/>
           </g>
         </svg>
       </div>
       <div class="t__txt">
         <div class="pct"><p class="pct__n">30<small>%</small></p>
-        <p class="pct__l">de descuento en<br>aros de marca</p></div>
+        <p class="pct__l">de descuento en<br>tu aro de marca</p></div>
       </div>
     </article>
     </div>
   </section>
 
   <footer class="pie">
-    <p class="pie__cta">Escríbenos por aquí o visítanos.</p>
-    <p class="pie__web">visualpointopticas.com/sucursales</p>
+    <p class="pie__cta">Escríbenos por aquí o visítanos:</p>
+    <p class="pie__web">visualpointopticas.com/sucursales <span class="flecha">→</span></p>
   </footer>
 
 </main>
