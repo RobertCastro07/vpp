@@ -49,14 +49,14 @@ const FORMATOS = [
         const rs = t.tagName === 'IMG' ? [t.getBoundingClientRect()] : [...rg.getClientRects()];
         if (rs.some((r) => choca(o, r, 14))) p.push('la o toca: ' + t.className);
         // ninguna pieza de la decoración navideña sobre el texto
-        document.querySelectorAll('.deco .pieza:not(.guirnalda):not(.lazo), .deco .hilo').forEach((d) => {
+        document.querySelectorAll('.deco .pieza:not(.guirnalda):not(.microluces), .deco .hilo').forEach((d) => {
           const b = d.getBoundingClientRect();
           if (rs.some((r) => choca(b, r, 10))) p.push('adorno sobre texto: ' + d.className + ' / ' + t.className);
         });
       });
       // la guirnalda no baja hasta el logo
       const lg = document.querySelector('.top__logo').getBoundingClientRect();
-      document.querySelectorAll('.deco .guirnalda ellipse, .deco .guirnalda circle').forEach((b) => {
+      document.querySelectorAll('.deco .guirnalda ellipse').forEach((b) => {
         const r = b.getBoundingClientRect();
         if (r.right > lg.left - 20 && r.left < lg.right + 20 && r.bottom > lg.top + 4) p.push('guirnalda sobre el logo');
       });

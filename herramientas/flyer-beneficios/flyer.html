@@ -64,8 +64,8 @@
   .cristal--a { left: 8%; width: 39%; color: var(--tinta); }
   .cristal--b { right: 8%; width: 39%; }
   .cristal__k { font: 800 48px/1 'Montserrat', sans-serif; letter-spacing: -.02em; }
-  .cristal__g { font: 800 106px/.92 'Montserrat', sans-serif; letter-spacing: -.05em; }
-  .cristal__n { font: 800 132px/.9 'Montserrat', sans-serif; letter-spacing: -.05em; color: #fff; }
+  .cristal__g { font: 800 98px/.92 'Montserrat', sans-serif; letter-spacing: -.05em; }
+  .cristal__n { font: 800 144px/.9 'Montserrat', sans-serif; letter-spacing: -.05em; color: #fff; }
   .cristal__n small { font-size: .55em; letter-spacing: 0; margin-left: .04em; vertical-align: .62em; }
   .cristal__d { margin-top: 14px; font: 600 40px/1.14 'Open Sans', sans-serif; letter-spacing: -.01em; }
   .cristal--a .cristal__d { color: #2d2d2d; }
@@ -77,7 +77,7 @@
   .bisagra--d { left: calc(992 / 1080 * 100%); }
   .gafas__o { position: absolute; left: 50%; top: calc(218 / 420 * 100%); width: 132px; height: 132px; margin: -66px 0 0 -66px; border-radius: 50%;
     display: grid; place-items: center; background: #1d1b18; color: var(--oro); border: 4px solid #d8d0c0; box-shadow: 0 0 0 9px var(--tinta);
-    font: 800 104px/1 'Montserrat', sans-serif; padding-bottom: 18px; }
+    font: 700 116px/1 'Montserrat', sans-serif; padding-bottom: 20px; }
 
   /* ---------- Pie ---------- */
   .pie { margin-top: 44px; }
@@ -143,7 +143,7 @@
       <path d="M518 96 C530 76 550 76 562 96" fill="none" stroke="#d8d0c0" stroke-width="10" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
       <!-- reflejos (en las esquinas, lejos del texto) -->
       <path d="M470 60 L506 102 M440 60 L502 132" stroke="#C9A800" stroke-opacity="1" stroke-width="3" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
-      <path d="M928 72 L958 106 M900 72 L950 128" stroke="#F5C800" stroke-opacity=".7" stroke-width="3" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+      <path d="M952 72 L976 100 M930 74 L968 118" stroke="#F5C800" stroke-opacity=".7" stroke-width="3" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
     </svg>
     <span class="bisagra bisagra--i"></span><span class="bisagra bisagra--d"></span>
     <span class="gafas__o" aria-label="o">o</span>
@@ -182,16 +182,14 @@
       '<path d="' + DESTELLO + '" fill="url(#' + id + ')"/>' +
       '<path d="M12 5C12.5 9.5 14.5 11.5 19 12C14.5 12.5 12.5 14.5 12 19" fill="none" stroke="#FFF6CF" stroke-opacity=".55" stroke-width=".8"/></svg>';
   }
-  function esfera(size) {
-    var id = 'gl' + (uid++);
-    return '<svg viewBox="0 0 60 70" width="' + size + '" height="' + Math.round(size * 70 / 60) + '"><defs><radialGradient id="' + id + '" cx="36%" cy="40%" r="70%" fx="30%" fy="32%">' +
-      '<stop offset="0" stop-color="#FFF6CF"/><stop offset=".3" stop-color="#F5C800"/><stop offset=".66" stop-color="#C9A800"/><stop offset=".92" stop-color="#8f7400"/><stop offset="1" stop-color="#5a4500"/></radialGradient></defs>' +
-      '<circle cx="30" cy="4" r="2.6" fill="none" stroke="#C9A800" stroke-width="1.3"/>' +
-      '<rect x="23" y="6" width="14" height="8" rx="2" fill="#9c8200"/><rect x="23" y="6" width="14" height="2.6" rx="1.2" fill="#FFE680" fill-opacity=".75"/>' +
-      '<circle cx="30" cy="42" r="27" fill="url(#' + id + ')"/>' +
-      '<path d="M5 40Q30 50 55 40M8 52Q30 61 52 52" fill="none" stroke="#FFF6CF" stroke-opacity=".35" stroke-width="1"/>' +
-      '<ellipse cx="21" cy="31" rx="7" ry="11" fill="#fff" fill-opacity=".16" transform="rotate(32 21 31)"/>' +
-      '<ellipse cx="19.5" cy="29" rx="3" ry="2" fill="#fff" fill-opacity=".9" transform="rotate(32 19.5 29)"/></svg>';
+  function esfera(size) { // plana: dorado en dos tonos con trazo marfil
+    return '<svg viewBox="0 0 60 70" width="' + size + '" height="' + Math.round(size * 70 / 60) + '">' +
+      '<circle cx="30" cy="4" r="2.6" fill="none" stroke="#C9A800" stroke-width="1.6"/>' +
+      '<rect x="23" y="6" width="14" height="8" rx="2" fill="#d8d0c0"/>' +
+      '<circle cx="30" cy="42" r="26" fill="#C9A800" stroke="#d8d0c0" stroke-width="2.4"/>' +
+      '<path d="M4.6 42A25.4 25.4 0 0 1 55.4 42Z" fill="#F5C800"/>' +
+      '<path d="M5 42H55" stroke="#d8d0c0" stroke-width="2"/>' +
+      '<path d="M14 30A17 17 0 0 1 26 22" fill="none" stroke="#fff6cf" stroke-width="3" stroke-linecap="round"/></svg>';
   }
   function gafas(size) {
     var id = 'ga' + (uid++), vid = 'gv' + (uid++);
@@ -205,30 +203,28 @@
       '<path d="M5.4 22.5L1.5 19M66.6 22.5L70.5 19" stroke="url(#' + id + ')" stroke-width="2.6" stroke-linecap="round"/>' +
       '<path d="M11 21.5Q14 17.5 19 17.6M47 21.5Q50 17.5 55 17.6" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="1.5" stroke-linecap="round"/></svg>';
   }
-  function gota(size) {
-    var id = 'go' + (uid++);
-    return '<svg viewBox="0 0 30 84" width="' + size + '" height="' + Math.round(size * 84 / 30) + '"><defs><linearGradient id="' + id + '" x1="0" y1="0" x2="1" y2="0">' +
-      '<stop offset="0" stop-color="#8f7400"/><stop offset=".35" stop-color="#FFE680"/><stop offset=".55" stop-color="#F5C800"/><stop offset="1" stop-color="#5A4500"/></linearGradient></defs>' +
-      '<circle cx="15" cy="3" r="2.2" fill="none" stroke="#C9A800" stroke-width="1.2"/><rect x="10.5" y="5" width="9" height="6" rx="1.6" fill="#9c8200"/>' +
-      '<path d="M15 11C26 18 27 40 15 82C3 40 4 18 15 11Z" fill="url(#' + id + ')"/>' +
-      '<path d="M7.6 27Q15 31 22.4 27M8.6 45Q15 49 21.4 45" fill="none" stroke="#FFF6CF" stroke-opacity=".65" stroke-width="1.1"/>' +
-      '<path d="M11 18Q8.5 30 11 46" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.6" stroke-linecap="round"/></svg>';
+  function gota(size) { // plana, a juego con la esfera
+    return '<svg viewBox="0 0 30 84" width="' + size + '" height="' + Math.round(size * 84 / 30) + '">' +
+      '<circle cx="15" cy="3" r="2.2" fill="none" stroke="#C9A800" stroke-width="1.4"/><rect x="10.5" y="5" width="9" height="6" rx="1.6" fill="#d8d0c0"/>' +
+      '<path d="M15 12C26 19 27 40 15 81C3 40 4 19 15 12Z" fill="#C9A800" stroke="#d8d0c0" stroke-width="1.8"/>' +
+      '<path d="M15 12C26 19 27 40 15 81Z" fill="#F5C800"/>' +
+      '<path d="M10 24Q8.5 32 10 42" fill="none" stroke="#fff6cf" stroke-width="2" stroke-linecap="round"/></svg>';
   }
   // Guirnalda de luces a lo ancho del borde de arriba
   function guirnalda(w, h) {
-    var tramos = 5, paso = w / tramos, d = 'M0 4', luces = '', colg = '', n = 0;
+    var tramos = 5, paso = w / tramos, Y = 12, d = 'M0 ' + Y, luces = '', colg = '', n = 0;
     for (var i = 0; i < tramos; i++) {
-      var x0 = i * paso, x1 = x0 + paso, cx = x0 + paso / 2, cy = 4 + 2 * [24, 15, 7, 15, 24][i];
-      d += ' Q' + f(cx) + ' ' + f(cy) + ' ' + f(x1) + ' 4';
-      if (i > 0) colg += (i % 2 ? '<path d="M' + f(x0) + ' 4V18" stroke="#C9A800" stroke-width="1.5"/><path transform="translate(' + f(x0 - 9) + ' 18) scale(.75)" d="' + DESTELLO + '" fill="#F5C800"/>'
-                              : '<path d="M' + f(x0) + ' 4V16" stroke="#C9A800" stroke-width="1.5"/><circle cx="' + f(x0) + '" cy="21" r="5" fill="#FFF3D0"/>');
+      var x0 = i * paso, x1 = x0 + paso, cx = x0 + paso / 2, cy = Y + 2 * [22, 13, 5, 13, 22][i];
+      d += ' Q' + f(cx) + ' ' + f(cy) + ' ' + f(x1) + ' ' + Y;
+      if (i > 0) colg += (i % 2 ? '<path d="M' + f(x0) + ' ' + Y + 'V' + (Y + 14) + '" stroke="#C9A800" stroke-width="1.5"/><path transform="translate(' + f(x0 - 9) + ' ' + (Y + 14) + ') scale(.75)" d="' + DESTELLO + '" fill="#F5C800"/>'
+                              : '<path d="M' + f(x0) + ' ' + Y + 'V' + (Y + 12) + '" stroke="#C9A800" stroke-width="1.5"/><circle cx="' + f(x0) + '" cy="' + (Y + 17) + '" r="5" fill="#FFF3D0"/>');
       [0.2, 0.4, 0.6, 0.8].forEach(function (t) {
-        var x = (1 - t) * (1 - t) * x0 + 2 * (1 - t) * t * cx + t * t * x1, y = (1 - t) * (1 - t) * 4 + 2 * (1 - t) * t * cy + t * t * 4;
+        var x = (1 - t) * (1 - t) * x0 + 2 * (1 - t) * t * cx + t * t * x1, y = (1 - t) * (1 - t) * Y + 2 * (1 - t) * t * cy + t * t * Y;
         var oro = n % 3 === 1;
-        luces += '<circle cx="' + f(x) + '" cy="' + f(y + 13) + '" r="24" fill="url(#halo)" opacity="' + (oro ? .55 : .45) + '"/>' +
+        luces += '<circle cx="' + f(x) + '" cy="' + f(y + 15) + '" r="28" fill="url(#halo)" opacity="' + (oro ? .55 : .45) + '"/>' +
           '<rect x="' + f(x - 4) + '" y="' + f(y - 1) + '" width="8" height="7" rx="1.5" fill="#6b5a20"/>' +
-          '<ellipse cx="' + f(x) + '" cy="' + f(y + 13) + '" rx="7" ry="10" fill="' + (oro ? '#F5C800' : '#FFF3D0') + '"/>' +
-          '<ellipse cx="' + f(x - 2.2) + '" cy="' + f(y + 9) + '" rx="2" ry="3.2" fill="#fff" fill-opacity=".85"/>';
+          '<ellipse cx="' + f(x) + '" cy="' + f(y + 15) + '" rx="9" ry="12.5" fill="' + (oro ? '#F5C800' : '#FFF3D0') + '"/>' +
+          '<ellipse cx="' + f(x - 2.8) + '" cy="' + f(y + 10) + '" rx="2.4" ry="3.8" fill="#fff" fill-opacity=".85"/>';
         n++;
       });
     }
@@ -246,9 +242,15 @@
   colgante(esfera(62), 96, 118, 62);
   colgante(destello(46), 196, 84, 46);
   colgante(gota(28), 884, 86, 28);
-  colgante(gafas(100), 984, 96, 100);
+  colgante(gafas(100), 968, 70, 100);
   // destellos sueltos en las zonas vacías
-  [[52, 470, 30], [1000, 505, 26]].forEach(function (p) { pieza(destello(p[2]), p[0], p[1], 'chispa'); });
+  [[52, 470, 30], [1000, 505, 26], [44, 1226, 20], [1016, 1226, 20]].forEach(function (p) { pieza(destello(p[2]), p[0], p[1], 'chispa'); });
+  // hilera fina de micro-luces en el borde de abajo
+  (function () {
+    var l = '';
+    for (var x = 18; x < 1080; x += 36) l += '<circle cx="' + x + '" cy="' + (7 + Math.sin(x / 57) * 2).toFixed(1) + '" r="' + (x % 108 === 54 ? 3.4 : 2.6) + '" fill="' + (x % 108 === 54 ? '#F5C800' : '#FFF3D0') + '" opacity=".85"/>';
+    pieza('<svg width="1080" height="16" viewBox="0 0 1080 16"><path d="M0 7H1080" stroke="#5a4a18" stroke-width="1.5"/>' + l + '</svg>', 0, 1330, 'microluces');
+  })();
   // Sin lazo en las gafas: junto a la "o" la convertía en una esfera de árbol y dejaba de leerse como palabra
   // (y en un cristal favorecía a uno de los dos beneficios).
 })();
