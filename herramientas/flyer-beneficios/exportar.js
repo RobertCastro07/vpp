@@ -29,7 +29,7 @@ const FORMATOS = [
       const L = document.querySelector('.lienzo').getBoundingClientRect();
       const pie = document.querySelector('.pie').getBoundingClientRect();
       const fuera = (el, tope) => { const r = el.getBoundingClientRect(); return r.bottom > tope || r.right > L.right || r.left < L.left; };
-      return [...[...document.querySelectorAll('.t, .titulo, .sub, .t__txt')].filter((el) => fuera(el, pie.top)),
+      return [...[...document.querySelectorAll('.t, .titulo, .sub, .t__txt, .t__h, .t__d, .pct')].filter((el) => fuera(el, pie.top)),
               ...[...document.querySelectorAll('.pie__cta, .pie__web')].filter((el) => fuera(el, L.bottom - 40))]
         .map((el) => el.className);
     });
