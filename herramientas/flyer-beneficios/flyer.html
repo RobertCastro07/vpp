@@ -85,7 +85,7 @@
   .pie__arco { display: block; margin: 0 auto 14px; width: 220px; height: 16px; }
   .pie__cta { font: 700 38px/1.15 'Montserrat', sans-serif; color: #fff; letter-spacing: -.015em; white-space: nowrap; }
   .pie__cta .oro { color: var(--oro); }
-  .pie__web { margin-top: 6px; font: 600 34px/1.25 'Open Sans', sans-serif; color: rgba(244,240,232,.78); letter-spacing: -.01em; }
+  .pie__web { margin-top: 6px; font: 600 36px/1.25 'Open Sans', sans-serif; color: rgba(244,240,232,.88); letter-spacing: -.01em; }
 
 
   /* ---------- Edición navideña (?navidad=1): solo negro, dorado y blanco cálido, como js/navidad.js ---------- */
@@ -186,12 +186,14 @@
       '<path d="M12 5C12.5 9.5 14.5 11.5 19 12C14.5 12.5 12.5 14.5 12 19" fill="none" stroke="#FFF6CF" stroke-opacity=".55" stroke-width=".8"/></svg>';
   }
   function esfera(size) { // plana: dorado en dos tonos con trazo marfil
-    return '<svg viewBox="0 0 60 70" width="' + size + '" height="' + Math.round(size * 70 / 60) + '">' +
+    return '<svg viewBox="0 0 60 70" width="' + size + '" height="' + Math.round(size * 70 / 60) + '"><defs>' +
+      '<radialGradient id="vidrioEsfera" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#3a3220"/><stop offset=".55" stop-color="#1f1c14"/><stop offset="1" stop-color="#121110"/></radialGradient>' +
+      '<linearGradient id="oroEsfera" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF1A8"/><stop offset=".4" stop-color="#F5C800"/><stop offset="1" stop-color="#8f7400"/></linearGradient></defs>' +
       '<circle cx="30" cy="4" r="2.6" fill="none" stroke="#C9A800" stroke-width="1.6"/>' +
       '<rect x="23" y="6" width="14" height="8" rx="2" fill="#d8d0c0"/>' +
-      '<circle cx="30" cy="42" r="26" fill="#C9A800" stroke="#d8d0c0" stroke-width="2.4"/>' +
-      '<circle cx="30" cy="42" r="17" fill="#F5C800"/>' +
-      '<path d="M14 30A17 17 0 0 1 26 22" fill="none" stroke="#fff6cf" stroke-width="3" stroke-linecap="round"/></svg>';
+      '<circle cx="30" cy="42" r="25" fill="url(#vidrioEsfera)" stroke="url(#oroEsfera)" stroke-width="3.6"/>' +
+      '<path d="M8 46Q30 56 52 46" fill="none" stroke="#C9A800" stroke-opacity=".55" stroke-width="1.6"/>' +
+      '<path d="M15 33A17 17 0 0 1 27 24" fill="none" stroke="#fff6cf" stroke-opacity=".8" stroke-width="2.6" stroke-linecap="round"/></svg>';
   }
   function gafas(size) {
     var id = 'ga' + (uid++), vid = 'gv' + (uid++);
@@ -242,22 +244,20 @@
     pieza(html, x - ancho / 2, largo - 2, 'colg');
   }
 
-  var g = pieza(guirnalda(1080, 70), 0, 0, 'guirnalda');
+  var g = pieza(guirnalda(1080, 70), 0, 12, 'guirnalda');
   colgante(esfera(48), 100, 96, 48);
   colgante(destello(30), 172, 58, 30);
   colgante(gota(28), 884, 86, 28);
   colgante(gafas(100), 968, 70, 100);
   // destellos sueltos en las zonas vacías
-  [[26, 1296, 30], [1024, 1296, 30]].forEach(function (p) { pieza(destello(p[2]), p[0], p[1], 'chispa'); });
-  // luces bokeh muy tenues en los márgenes, a la altura del titular y de la consulta
-  [[30, 300, 44, .16], [62, 430, 26, .2], [18, 560, 34, .12], [1004, 330, 40, .15], [1040, 470, 28, .18], [996, 590, 22, .2]].forEach(function (b) {
-    var id = 'bk' + (uid++), r = b[2] / 2;
-    pieza('<svg width="' + b[2] + '" height="' + b[2] + '"><defs><radialGradient id="' + id + '"><stop offset="0" stop-color="#FFD700" stop-opacity="' + b[3] + '"/>' +
-      '<stop offset=".7" stop-color="#FFD700" stop-opacity="' + (b[3] * .8) + '"/><stop offset="1" stop-color="#FFD700" stop-opacity="0"/></radialGradient></defs>' +
-      '<circle cx="' + r + '" cy="' + r + '" r="' + r + '" fill="url(#' + id + ')"/></svg>', b[0] - r, b[1], 'bokeh');
-  });
+  [[20, 1290, 38], [1022, 1290, 38]].forEach(function (p) { pieza(destello(p[2]), p[0], p[1], 'chispa'); });
+  // destellos nítidos en los márgenes laterales, a la altura del titular y de la consulta
+  [[40, 300, 26], [74, 452, 16], [34, 600, 20], [1040, 340, 22], [1008, 500, 16], [1046, 620, 26]].forEach(function (p) { pieza(destello(p[2]), p[0] - p[2] / 2, p[1], 'chispa'); });
   window.__ponerDestellos = function () {
-    var c = document.querySelector('.gafas').getBoundingClientRect(), sx = c.width / 1080, sy = c.height / 420;
+    var a = document.querySelector('.pie__arco').getBoundingClientRect(), L = document.querySelector('.lienzo').getBoundingClientRect();
+    var y = a.top - L.top - 12;
+    pieza(destello(18), a.left - L.left - 36, y, 'chispa');
+    pieza(destello(18), a.right - L.left + 18, y, 'chispa');
   };
   // Sin lazo en las gafas: junto a la "o" la convertía en una esfera de árbol y dejaba de leerse como palabra
   // (y en un cristal favorecía a uno de los dos beneficios).
