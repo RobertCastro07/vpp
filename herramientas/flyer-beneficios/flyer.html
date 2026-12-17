@@ -71,17 +71,18 @@
   .cristal--a .cristal__d { color: #2d2d2d; }
   .cristal__d b { font-family: 'Montserrat', sans-serif; font-weight: 800; color: var(--tinta); }
   .cristal--b .cristal__d { color: var(--marfil); }
+  .cristal--b .cristal__d b { color: #fff; font-size: .93em; letter-spacing: -.02em; }
 
   .bisagra { position: absolute; top: calc(70 / 420 * 100%); width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; background: var(--oro); box-shadow: 0 0 0 3px var(--tinta); }
   .bisagra--i { left: calc(88 / 1080 * 100%); }
   .bisagra--d { left: calc(992 / 1080 * 100%); }
   .gafas__o { position: absolute; left: 50%; top: calc(218 / 420 * 100%); width: 120px; height: 120px; margin: -60px 0 0 -60px; border-radius: 50%;
-    display: grid; place-items: center; background: #1d1b18; color: #fff; border: 4px solid var(--oro); box-shadow: 0 0 0 6px var(--tinta);
-    font: 800 84px/1 'Montserrat', sans-serif; padding-bottom: 12px; }
+    display: grid; place-items: center; background: var(--oro); color: var(--tinta); box-shadow: 0 0 0 7px var(--tinta);
+    font: 800 96px/1 'Montserrat', sans-serif; padding-bottom: 14px; }
 
   /* ---------- Pie ---------- */
   .pie { margin-top: 54px; }
-  .pie__cta { font: 800 40px/1.15 'Montserrat', sans-serif; color: #fff; letter-spacing: -.015em; white-space: nowrap; }
+  .pie__cta { font: 700 35px/1.15 'Montserrat', sans-serif; color: #fff; letter-spacing: -.015em; white-space: nowrap; }
   .pie__cta .oro { color: var(--oro); }
   .pie__web { margin-top: 8px; font: 600 42px/1.25 'Open Sans', sans-serif; color: rgba(244,240,232,.96); letter-spacing: -.01em; }
 
@@ -154,7 +155,7 @@
     </div>
     <div class="cristal cristal--b">
       <p class="cristal__n">30<small>%</small></p>
-      <p class="cristal__d">de descuento en<br>tu aro de marca</p>
+      <p class="cristal__d">de descuento en<br>tu <b>aro de marca</b></p>
     </div>
   </section>
 
@@ -221,6 +222,7 @@
       [0.25, 0.5, 0.75].forEach(function (t) {
         var x = (1 - t) * (1 - t) * x0 + 2 * (1 - t) * t * cx + t * t * x1, y = (1 - t) * (1 - t) * Y + 2 * (1 - t) * t * cy + t * t * Y;
         var oro = n % 3 === 1;
+        if (x > 380 && x < 700) { n++; return; } // aire sobre el arco del logo
         luces += '<circle cx="' + f(x) + '" cy="' + f(y + 13) + '" r="24" fill="url(#halo)" opacity="' + (oro ? .5 : .4) + '"/>' +
           '<rect x="' + f(x - 4) + '" y="' + f(y - 1) + '" width="8" height="7" rx="1.5" fill="#6b5a20"/>' +
           '<ellipse cx="' + f(x) + '" cy="' + f(y + 13) + '" rx="8" ry="11" fill="' + (oro ? '#F5C800' : '#FFF3D0') + '"/>' +
@@ -244,15 +246,15 @@
   colgante(gota(28), 884, 86, 28);
   colgante(gafas(100), 968, 70, 100);
   // destellos sueltos en las zonas vacías
-  [[44, 1226, 20], [1016, 1226, 20]].forEach(function (p) { pieza(destello(p[2]), p[0], p[1], 'chispa'); });
+  [[30, 452, 18], [1032, 452, 18], [70, 560, 12], [998, 560, 12]].forEach(function (p) { pieza(destello(p[2]), p[0], p[1], 'chispa'); });
   // hilera fina de micro-luces en el borde de abajo
   (function () {
     var l = '';
     var d = 'M0 4', paso = 180;
     for (var i = 0; i < 6; i++) d += ' Q' + (i * paso + 90) + ' 20 ' + ((i + 1) * paso) + ' 4';
     for (var x = 30; x < 1080; x += 30) { var u = (x % paso) / paso, y = 4 + 16 * u * (1 - u) * 2, oro = x % 90 === 0;
-      l += '<circle cx="' + x + '" cy="' + (y + 3).toFixed(1) + '" r="' + (oro ? 3.4 : 2.6) + '" fill="' + (oro ? '#F5C800' : '#FFF3D0') + '" opacity=".85"/>'; }
-    pieza('<svg width="1080" height="26" viewBox="0 0 1080 26"><path d="' + d + '" fill="none" stroke="#5a4a18" stroke-width="1.5"/>' + l + '</svg>', 0, 1312, 'microluces');
+      l += '<circle cx="' + x + '" cy="' + (y + 3).toFixed(1) + '" r="' + (oro ? 4.4 : 3.4) + '" fill="' + (oro ? '#F5C800' : '#FFF3D0') + '"/>'; }
+    pieza('<svg width="1080" height="26" viewBox="0 0 1080 26"><path d="' + d + '" fill="none" stroke="#8f7400" stroke-width="2"/>' + l + '</svg>', 0, 1312, 'microluces');
   })();
   window.__ponerDestellos = function () {
     var c = document.querySelector('.gafas').getBoundingClientRect(), sx = c.width / 1080, sy = c.height / 420;
