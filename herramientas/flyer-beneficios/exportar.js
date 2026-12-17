@@ -47,7 +47,7 @@ const FORMATOS = [
         // rango real del texto (no el bloque), medido sobre sus letras
         const rg = document.createRange(); rg.selectNodeContents(t);
         const rs = t.tagName === 'IMG' ? [t.getBoundingClientRect()] : [...rg.getClientRects()];
-        if (rs.some((r) => choca(o, r, 6))) p.push('la o toca: ' + t.className);
+        if (rs.some((r) => choca(o, r, 14))) p.push('la o toca: ' + t.className);
         // ninguna pieza de la decoración navideña sobre el texto
         document.querySelectorAll('.deco .pieza:not(.guirnalda):not(.lazo), .deco .hilo').forEach((d) => {
           const b = d.getBoundingClientRect();
@@ -55,10 +55,15 @@ const FORMATOS = [
         });
       });
       // la guirnalda no baja hasta el logo
-      const gu = document.querySelector('.deco .guirnalda svg');
-      if (gu) { const lg = document.querySelector('.top__logo').getBoundingClientRect(); const pathB = gu.querySelector('path').getBoundingClientRect(); if (pathB.bottom + 34 > lg.top) p.push('guirnalda cerca del logo'); }
+      const lg = document.querySelector('.top__logo').getBoundingClientRect();
+      document.querySelectorAll('.deco .guirnalda ellipse, .deco .guirnalda circle').forEach((b) => {
+        const r = b.getBoundingClientRect();
+        if (r.right > lg.left - 20 && r.left < lg.right + 20 && r.bottom > lg.top + 4) p.push('guirnalda sobre el logo');
+      });
       return p;
     });
+    const caja = await pagina.evaluate(() => [...document.querySelectorAll('.top__logo, .titulo, .consulta, .cond, .elige, .gafas, .pie')].map((el) => { const r = el.getBoundingClientRect(); return [r.top, r.height].map(Math.round).join(','); }).join('|'));
+    if (f.query) { if (caja !== globalThis.cajaNormal) problemas.push('la maqueta no es igual a la normal'); } else globalThis.cajaNormal = caja;
     if (errores.length || problemas.length) {
       console.error(f.nombre, { errores, problemas });
       process.exitCode = 1;

@@ -42,16 +42,16 @@
 
   /* ---------- Encabezado ---------- */
   .top__logo { width: 270px; height: auto; display: block; }
-  .titulo { margin-top: 8px; font: 700 84px/1 'Montserrat', sans-serif; letter-spacing: -.045em; color: #fff; }
+  .titulo { margin-top: 26px; font: 700 84px/1 'Montserrat', sans-serif; letter-spacing: -.045em; color: #fff; }
   .titulo .u { text-decoration: underline; text-decoration-color: var(--oro); text-decoration-thickness: 8px; text-underline-offset: 12px; text-decoration-skip-ink: none; }
 
   /* ---------- Consulta (sin condición) ---------- */
   .consulta {
-    margin-top: 58px;
+    margin-top: 66px;
     display: grid; grid-template-columns: auto auto; column-gap: 30px; align-items: center; text-align: left;
   }
-  .dib--foro { width: 190px; height: auto; display: block; }
-  .consulta__h { font: 800 64px/1 'Montserrat', sans-serif; letter-spacing: -.03em; color: #fff; }
+  .dib--foro { width: 160px; height: auto; display: block; }
+  .consulta__h { font: 800 54px/1 'Montserrat', sans-serif; letter-spacing: -.03em; color: #fff; }
 
   /* ---------- Condición + gafas (las dos ofertas de aro) ---------- */
   .cond { margin-top: 54px; font: 600 42px/1.2 'Montserrat', sans-serif; color: rgba(244,240,232,.9); letter-spacing: .01em; white-space: nowrap; }
@@ -67,7 +67,7 @@
   .cristal__g { font: 800 106px/.92 'Montserrat', sans-serif; letter-spacing: -.05em; }
   .cristal__n { font: 800 132px/.9 'Montserrat', sans-serif; letter-spacing: -.05em; color: #fff; }
   .cristal__n small { font-size: .55em; letter-spacing: 0; margin-left: .04em; vertical-align: .62em; }
-  .cristal__d { margin-top: 14px; font: 600 42px/1.14 'Open Sans', sans-serif; letter-spacing: -.01em; }
+  .cristal__d { margin-top: 14px; font: 600 40px/1.14 'Open Sans', sans-serif; letter-spacing: -.01em; }
   .cristal--a .cristal__d { color: #2d2d2d; }
   .cristal__d b { font-family: 'Montserrat', sans-serif; font-weight: 800; color: var(--tinta); }
   .cristal--b .cristal__d { color: var(--txt); }
@@ -75,13 +75,13 @@
   .bisagra { position: absolute; top: calc(70 / 420 * 100%); width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; background: var(--oro); box-shadow: 0 0 0 3px var(--tinta); }
   .bisagra--i { left: calc(88 / 1080 * 100%); }
   .bisagra--d { left: calc(992 / 1080 * 100%); }
-  .gafas__o { position: absolute; left: 50%; top: calc(218 / 420 * 100%); width: 128px; height: 128px; margin: -64px 0 0 -64px; border-radius: 50%;
-    display: grid; place-items: center; background: #1d1b18; color: var(--oro); box-shadow: 0 0 0 10px var(--tinta);
-    font: 800 100px/1 'Montserrat', sans-serif; padding-bottom: 18px; }
+  .gafas__o { position: absolute; left: 50%; top: calc(218 / 420 * 100%); width: 132px; height: 132px; margin: -66px 0 0 -66px; border-radius: 50%;
+    display: grid; place-items: center; background: #1d1b18; color: var(--oro); border: 4px solid #d8d0c0; box-shadow: 0 0 0 9px var(--tinta);
+    font: 800 104px/1 'Montserrat', sans-serif; padding-bottom: 18px; }
 
   /* ---------- Pie ---------- */
   .pie { margin-top: 44px; }
-  .pie__cta { font: 800 42px/1.15 'Montserrat', sans-serif; color: #fff; letter-spacing: -.015em; white-space: nowrap; }
+  .pie__cta { font: 800 40px/1.15 'Montserrat', sans-serif; color: #fff; letter-spacing: -.015em; white-space: nowrap; }
   .pie__cta .oro { color: var(--oro); }
   .pie__web { margin-top: 8px; font: 600 42px/1.25 'Open Sans', sans-serif; color: rgba(244,240,232,.85); letter-spacing: -.01em; }
 
@@ -89,9 +89,7 @@
   /* ---------- Edición navideña (?navidad=1): solo negro, dorado y blanco cálido, como js/navidad.js ---------- */
   .deco { display: none; }
   .navidad .deco { display: block; position: absolute; inset: 0; pointer-events: none; z-index: 2; }
-  .navidad .lienzo { padding-top: 104px; }
   .navidad .gafas { z-index: 1; }
-  .navidad .lienzo { padding-top: 96px; }
   .deco > * { position: absolute; }
   .deco svg { display: block; overflow: visible; }
   .deco .hilo { width: 2px; background: linear-gradient(#8f7400, #C9A800); transform: translateX(-1px); }
@@ -145,14 +143,14 @@
       <path d="M518 96 C530 76 550 76 562 96" fill="none" stroke="#d8d0c0" stroke-width="10" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
       <!-- reflejos (en las esquinas, lejos del texto) -->
       <path d="M470 60 L506 102 M440 60 L502 132" stroke="#C9A800" stroke-opacity="1" stroke-width="3" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
-      <path d="M950 60 L986 102 M920 60 L982 132" stroke="#F5C800" stroke-opacity=".7" stroke-width="3" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+      <path d="M928 72 L958 106 M900 72 L950 128" stroke="#F5C800" stroke-opacity=".7" stroke-width="3" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
     </svg>
     <span class="bisagra bisagra--i"></span><span class="bisagra bisagra--d"></span>
     <span class="gafas__o" aria-label="o">o</span>
     <div class="cristal cristal--a">
       <p class="cristal__k">Aro</p>
       <p class="cristal__g">gratis</p>
-      <p class="cristal__d">de nuestra línea<br>propia <b>B&amp;A</b></p>
+      <p class="cristal__d">de la línea<br>propia <b>B&amp;A</b></p>
     </div>
     <div class="cristal cristal--b">
       <p class="cristal__n">30<small>%</small></p>
@@ -161,7 +159,7 @@
   </section>
 
   <footer class="pie">
-    <p class="pie__cta">En cualquiera de nuestras <span class="oro">9</span> sucursales</p>
+    <p class="pie__cta">Ven a cualquiera de nuestras <span class="oro">9</span> sucursales</p>
     <p class="pie__web">visualpointopticas.com</p>
   </footer>
 
@@ -187,7 +185,7 @@
   function esfera(size) {
     var id = 'gl' + (uid++);
     return '<svg viewBox="0 0 60 70" width="' + size + '" height="' + Math.round(size * 70 / 60) + '"><defs><radialGradient id="' + id + '" cx="36%" cy="40%" r="70%" fx="30%" fy="32%">' +
-      '<stop offset="0" stop-color="#FFF6CF"/><stop offset=".3" stop-color="#F5C800"/><stop offset=".62" stop-color="#C9A800"/><stop offset=".9" stop-color="#5A4500"/><stop offset="1" stop-color="#2B2100"/></radialGradient></defs>' +
+      '<stop offset="0" stop-color="#FFF6CF"/><stop offset=".3" stop-color="#F5C800"/><stop offset=".66" stop-color="#C9A800"/><stop offset=".92" stop-color="#8f7400"/><stop offset="1" stop-color="#5a4500"/></radialGradient></defs>' +
       '<circle cx="30" cy="4" r="2.6" fill="none" stroke="#C9A800" stroke-width="1.3"/>' +
       '<rect x="23" y="6" width="14" height="8" rx="2" fill="#9c8200"/><rect x="23" y="6" width="14" height="2.6" rx="1.2" fill="#FFE680" fill-opacity=".75"/>' +
       '<circle cx="30" cy="42" r="27" fill="url(#' + id + ')"/>' +
@@ -199,8 +197,8 @@
     var id = 'ga' + (uid++), vid = 'gv' + (uid++);
     return '<svg viewBox="0 0 72 44" width="' + size + '" height="' + Math.round(size * 44 / 72) + '"><defs><linearGradient id="' + id + '" x1="0" y1="0" x2="1" y2="1">' +
       '<stop offset="0" stop-color="#FFF1A8"/><stop offset=".4" stop-color="#F5C800"/><stop offset="1" stop-color="#8f7400"/></linearGradient>' +
-      '<radialGradient id="' + vid + '" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#FFF6CF" stop-opacity=".75"/>' +
-      '<stop offset=".55" stop-color="#F5C800" stop-opacity=".32"/><stop offset="1" stop-color="#C9A800" stop-opacity=".5"/></radialGradient></defs>' +
+      '<radialGradient id="' + vid + '" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#3a3220"/>' +
+      '<stop offset=".55" stop-color="#1f1c14"/><stop offset="1" stop-color="#121110"/></radialGradient></defs>' +
       '<circle cx="36" cy="3.2" r="2.4" fill="none" stroke="#C9A800" stroke-width="1.3"/>' +
       '<path d="M29.5 23Q36 15.5 42.5 23" fill="none" stroke="url(#' + id + ')" stroke-width="2.6" stroke-linecap="round"/><path d="M36 6V18" stroke="#C9A800" stroke-width="1"/>' +
       '<circle cx="18" cy="26" r="13" fill="url(#' + vid + ')" stroke="url(#' + id + ')" stroke-width="3.2"/><circle cx="54" cy="26" r="13" fill="url(#' + vid + ')" stroke="url(#' + id + ')" stroke-width="3.2"/>' +
@@ -216,20 +214,11 @@
       '<path d="M7.6 27Q15 31 22.4 27M8.6 45Q15 49 21.4 45" fill="none" stroke="#FFF6CF" stroke-opacity=".65" stroke-width="1.1"/>' +
       '<path d="M11 18Q8.5 30 11 46" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.6" stroke-linecap="round"/></svg>';
   }
-  function lazo(size) {
-    var id = 'lz' + (uid++);
-    return '<svg viewBox="0 0 64 46" width="' + size + '" height="' + Math.round(size * 46 / 64) + '"><defs><linearGradient id="' + id + '" x1="0" y1="0" x2="0" y2="1">' +
-      '<stop offset="0" stop-color="#FFF1A8"/><stop offset=".5" stop-color="#E0B400"/><stop offset="1" stop-color="#7a6300"/></linearGradient></defs>' +
-      '<path d="M28 22L16 44 22 42 25 46 31 24ZM36 22L48 44 42 42 39 46 33 24Z" fill="url(#' + id + ')"/>' +
-      '<path d="M30 19C22 4 4 2 3 12C2 22 20 26 30 23ZM34 19C42 4 60 2 61 12C62 22 44 26 34 23Z" fill="url(#' + id + ')" stroke="#5A4500" stroke-opacity=".5" stroke-width="1"/>' +
-      '<path d="M27 17C21 9 10 8 9 13M37 17C43 9 54 8 55 13" fill="none" stroke="#FFF6CF" stroke-opacity=".6" stroke-width="1.2" stroke-linecap="round"/>' +
-      '<rect x="27" y="15" width="10" height="11" rx="3.2" fill="url(#' + id + ')" stroke="#5A4500" stroke-opacity=".55" stroke-width="1"/></svg>';
-  }
   // Guirnalda de luces a lo ancho del borde de arriba
   function guirnalda(w, h) {
     var tramos = 5, paso = w / tramos, d = 'M0 4', luces = '', colg = '', n = 0;
     for (var i = 0; i < tramos; i++) {
-      var x0 = i * paso, x1 = x0 + paso, cx = x0 + paso / 2, cy = 4 + 2 * (26 + (i % 3) * 7);
+      var x0 = i * paso, x1 = x0 + paso, cx = x0 + paso / 2, cy = 4 + 2 * [24, 15, 7, 15, 24][i];
       d += ' Q' + f(cx) + ' ' + f(cy) + ' ' + f(x1) + ' 4';
       if (i > 0) colg += (i % 2 ? '<path d="M' + f(x0) + ' 4V18" stroke="#C9A800" stroke-width="1.5"/><path transform="translate(' + f(x0 - 9) + ' 18) scale(.75)" d="' + DESTELLO + '" fill="#F5C800"/>'
                               : '<path d="M' + f(x0) + ' 4V16" stroke="#C9A800" stroke-width="1.5"/><circle cx="' + f(x0) + '" cy="21" r="5" fill="#FFF3D0"/>');
@@ -253,18 +242,15 @@
     pieza(html, x - ancho / 2, largo - 2, 'colg');
   }
 
-  var g = pieza(guirnalda(1080, 110), 0, 0, 'guirnalda');
+  var g = pieza(guirnalda(1080, 70), 0, 0, 'guirnalda');
   colgante(esfera(62), 96, 118, 62);
   colgante(destello(46), 196, 84, 46);
   colgante(gota(28), 884, 86, 28);
   colgante(gafas(100), 984, 96, 100);
   // destellos sueltos en las zonas vacías
-  [[52, 470, 30], [1000, 505, 26], [118, 590, 18], [972, 612, 20]].forEach(function (p) { pieza(destello(p[2]), p[0], p[1], 'chispa'); });
-  // lazo de regalo atado al puente (las gafas "de regalo"): no favorece a ninguno de los dos ni toca la "o"
-  window.__ponerLazo = function () {
-    var c = document.querySelector('.gafas').getBoundingClientRect();
-    pieza(lazo(96), c.left + c.width / 2 - 48, c.top + c.height * (86 / 420) - 40, 'lazo');
-  };
+  [[52, 470, 30], [1000, 505, 26]].forEach(function (p) { pieza(destello(p[2]), p[0], p[1], 'chispa'); });
+  // Sin lazo en las gafas: junto a la "o" la convertía en una esfera de árbol y dejaba de leerse como palabra
+  // (y en un cristal favorecía a uno de los dos beneficios).
 })();
 </script>
 <script>document.fonts.ready.then(() => { if (window.__ponerLazo) window.__ponerLazo(); document.documentElement.dataset.listo = '1'; });</script>
