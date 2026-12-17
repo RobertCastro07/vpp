@@ -54,11 +54,11 @@
   .consulta__h { font: 800 54px/1 'Montserrat', sans-serif; letter-spacing: -.03em; color: #fff; }
 
   /* ---------- Condición + gafas (las dos ofertas de aro) ---------- */
-  .cond { margin-top: 58px; font: 600 42px/1.2 'Montserrat', sans-serif; color: rgba(244,240,232,.9); letter-spacing: .01em; white-space: nowrap; }
+  .cond { margin-top: 48px; font: 600 42px/1.2 'Montserrat', sans-serif; color: rgba(244,240,232,.9); letter-spacing: .01em; white-space: nowrap; }
   .elige { margin-top: 6px; font: 800 52px/1.15 'Montserrat', sans-serif; color: #fff; letter-spacing: -.02em; }
   .elige .u { text-decoration: underline; text-decoration-color: var(--oro); text-decoration-thickness: 6px; text-underline-offset: 9px; text-decoration-skip-ink: none; }
 
-  .gafas { position: relative; flex: 1; min-height: 0; width: var(--W); margin: 12px -64px 0; }
+  .gafas { position: relative; flex: 1; min-height: 0; width: var(--W); margin: 26px -64px 0; }
   .gafas__dib { position: absolute; inset: 0; width: 100%; height: 100%; }
   .cristal { position: absolute; top: 9%; bottom: 7%; display: flex; flex-direction: column; align-items: center; justify-content: center; }
   .cristal--a { left: 8%; width: 39%; color: var(--tinta); }
@@ -77,14 +77,14 @@
   .bisagra--i { left: calc(88 / 1080 * 100%); }
   .bisagra--d { left: calc(992 / 1080 * 100%); }
   .gafas__o { position: absolute; left: 50%; top: calc(218 / 420 * 100%); width: 120px; height: 120px; margin: -60px 0 0 -60px; border-radius: 50%;
-    display: grid; place-items: center; background: var(--oro); color: var(--tinta); box-shadow: 0 0 0 7px var(--tinta);
-    font: 800 96px/1 'Montserrat', sans-serif; padding-bottom: 14px; }
+    display: grid; place-items: center; background: var(--oro); color: var(--tinta); box-shadow: 0 0 0 5px var(--tinta);
+    font: 700 118px/1 'Montserrat', sans-serif; padding-bottom: 18px; }
 
   /* ---------- Pie ---------- */
   .pie { margin-top: 54px; }
-  .pie__cta { font: 700 35px/1.15 'Montserrat', sans-serif; color: #fff; letter-spacing: -.015em; white-space: nowrap; }
+  .pie__cta { font: 700 38px/1.15 'Montserrat', sans-serif; color: #fff; letter-spacing: -.015em; white-space: nowrap; }
   .pie__cta .oro { color: var(--oro); }
-  .pie__web { margin-top: 8px; font: 600 42px/1.25 'Open Sans', sans-serif; color: rgba(244,240,232,.96); letter-spacing: -.01em; }
+  .pie__web { margin-top: 6px; font: 600 34px/1.25 'Open Sans', sans-serif; color: rgba(244,240,232,.78); letter-spacing: -.01em; }
 
 
   /* ---------- Edición navideña (?navidad=1): solo negro, dorado y blanco cálido, como js/navidad.js ---------- */
@@ -151,7 +151,7 @@
     <div class="cristal cristal--a">
       <p class="cristal__k">Aro</p>
       <p class="cristal__g">gratis</p>
-      <p class="cristal__d">de la línea<br><b>B&amp;A</b></p>
+      <p class="cristal__d">de nuestra<br>marca <b>B&amp;A</b></p>
     </div>
     <div class="cristal cristal--b">
       <p class="cristal__n">30<small>%</small></p>
@@ -188,8 +188,7 @@
       '<circle cx="30" cy="4" r="2.6" fill="none" stroke="#C9A800" stroke-width="1.6"/>' +
       '<rect x="23" y="6" width="14" height="8" rx="2" fill="#d8d0c0"/>' +
       '<circle cx="30" cy="42" r="26" fill="#C9A800" stroke="#d8d0c0" stroke-width="2.4"/>' +
-      '<path d="M4.6 42A25.4 25.4 0 0 1 55.4 42Z" fill="#F5C800"/>' +
-      '<path d="M5 42H55" stroke="#d8d0c0" stroke-width="2"/>' +
+      '<circle cx="30" cy="42" r="17" fill="#F5C800"/>' +
       '<path d="M14 30A17 17 0 0 1 26 22" fill="none" stroke="#fff6cf" stroke-width="3" stroke-linecap="round"/></svg>';
   }
   function gafas(size) {
@@ -242,11 +241,10 @@
 
   var g = pieza(guirnalda(1080, 70), 0, 0, 'guirnalda');
   colgante(esfera(62), 96, 118, 62);
-  colgante(destello(46), 196, 84, 46);
   colgante(gota(28), 884, 86, 28);
   colgante(gafas(100), 968, 70, 100);
   // destellos sueltos en las zonas vacías
-  [[30, 452, 18], [1032, 452, 18], [70, 560, 12], [998, 560, 12]].forEach(function (p) { pieza(destello(p[2]), p[0], p[1], 'chispa'); });
+  [].forEach(function (p) { pieza(destello(p[2]), p[0], p[1], 'chispa'); });
   // hilera fina de micro-luces en el borde de abajo
   (function () {
     var l = '';
