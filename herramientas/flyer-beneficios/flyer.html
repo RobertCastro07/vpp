@@ -39,34 +39,35 @@
 
   /* ---------- Encabezado ---------- */
   .top__logo { width: 270px; height: auto; display: block; }
-  .titulo { margin-top: 22px; font: 800 96px/.98 'Montserrat', sans-serif; letter-spacing: -.045em; color: #fff; }
-  .titulo .u { text-decoration: underline; text-decoration-color: var(--oro); text-decoration-thickness: 10px; text-underline-offset: 14px; text-decoration-skip-ink: none; }
+  .titulo { margin-top: 20px; font: 700 84px/1 'Montserrat', sans-serif; letter-spacing: -.045em; color: #fff; }
+  .titulo .u { text-decoration: underline; text-decoration-color: var(--oro); text-decoration-thickness: 8px; text-underline-offset: 12px; text-decoration-skip-ink: none; }
 
   /* ---------- Consulta (sin condición) ---------- */
   .consulta {
     margin-top: 44px; width: 100%;
     display: grid; grid-template-columns: 230px 1fr; align-items: center; text-align: left;
-    padding: 22px 30px 22px 10px; border-radius: 22px;
-    background: var(--tarjeta); border: 2px solid rgba(201,168,0,.5);
+    padding: 22px 24px 22px 10px; border-radius: 18px;
+    background: #1a1a1a; border-top: 4px solid var(--oro);
   }
   .dib--foro { width: 186px; height: auto; display: block; margin: 0 auto; }
   .consulta__h { font: 800 52px/1.02 'Montserrat', sans-serif; letter-spacing: -.02em; color: #fff; }
-  .consulta__d { margin-top: 6px; font: 500 42px/1.2 'Open Sans', sans-serif; color: var(--txt); letter-spacing: -.01em; }
+  .consulta__d { margin-top: 6px; font: 500 44px/1.2 'Open Sans', sans-serif; color: var(--txt); letter-spacing: -.01em; }
 
   /* ---------- Condición + gafas (las dos ofertas de aro) ---------- */
-  .cond { margin-top: 46px; font: 700 36px/1.2 'Montserrat', sans-serif; color: var(--marfil); letter-spacing: .05em; text-transform: uppercase; white-space: nowrap; }
+  .cond { margin-top: 74px; font: 700 39px/1.2 'Montserrat', sans-serif; color: var(--marfil); letter-spacing: .02em; text-transform: uppercase; white-space: nowrap; }
 
-  .gafas { position: relative; flex: 1; min-height: 0; width: var(--W); margin: 26px -64px 0; }
+  .gafas { position: relative; flex: 1; min-height: 0; width: var(--W); margin: 14px -64px 0; }
   .gafas__dib { position: absolute; inset: 0; width: 100%; height: 100%; }
   .cristal { position: absolute; top: 9%; bottom: 7%; display: flex; flex-direction: column; align-items: center; justify-content: center; }
   .cristal--a { left: 8%; width: 39%; color: var(--tinta); }
   .cristal--b { right: 8%; width: 39%; }
   .cristal__k { font: 800 48px/1 'Montserrat', sans-serif; letter-spacing: -.02em; }
-  .cristal__g { font: 800 104px/.92 'Montserrat', sans-serif; letter-spacing: -.05em; }
-  .cristal__n { font: 800 128px/.9 'Montserrat', sans-serif; letter-spacing: -.05em; color: #fff; }
+  .cristal__g { font: 800 110px/.92 'Montserrat', sans-serif; letter-spacing: -.05em; }
+  .cristal__n { font: 800 132px/.9 'Montserrat', sans-serif; letter-spacing: -.05em; color: #fff; }
   .cristal__n small { font-size: .55em; letter-spacing: 0; margin-left: .04em; vertical-align: .62em; }
-  .cristal__d { margin-top: 14px; font: 600 38px/1.15 'Open Sans', sans-serif; letter-spacing: -.01em; }
-  .cristal--a .cristal__d { color: #3d3934; }
+  .cristal__d { margin-top: 14px; font: 600 44px/1.12 'Open Sans', sans-serif; letter-spacing: -.01em; }
+  .cristal--a .cristal__d { color: #2d2d2d; }
+  .cristal__d b { font-weight: 800; }
   .cristal--b .cristal__d { color: var(--txt); }
 
   .bisagra { position: absolute; top: calc(70 / 420 * 100%); width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; background: var(--oro); box-shadow: 0 0 0 3px var(--tinta); }
@@ -76,22 +77,23 @@
   /* ---------- Pie ---------- */
   .pie { margin-top: 30px; }
   .pie__cta { font: 800 46px/1.15 'Montserrat', sans-serif; color: #fff; }
-  .pie__web { margin-top: 8px; font: 600 42px/1.2 'Open Sans', sans-serif; color: var(--oro); letter-spacing: -.01em; }
+  .pie__web { margin-top: 10px; font: 600 40px/1.25 'Open Sans', sans-serif; color: var(--oro); letter-spacing: -.01em; }
+  .pie__web span { display: block; font-size: .8em; font-weight: 500; color: rgba(244,240,232,.75); }
 
   /* ---------- Estado (1080×1920) ---------- */
   .estado { --H: 1920px; }
-  .estado .lienzo { padding: 236px 64px 300px; }
+  .estado .lienzo { padding: 226px 64px 280px; }
   .estado .top__logo { width: 300px; }
-  .estado .titulo { font-size: 112px; margin-top: 28px; }
+  .estado .titulo { font-size: 96px; margin-top: 28px; }
   .estado .consulta { margin-top: 60px; }
   .estado .consulta__h { font-size: 56px; }
   .estado .consulta__d { font-size: 44px; }
-  .estado .cond { margin-top: 64px; font-size: 37px; }
-  .estado .gafas { margin-top: 30px; }
+  .estado .cond { margin-top: 84px; font-size: 41px; }
+  .estado .gafas { margin-top: 18px; }
   .estado .cristal__k { font-size: 52px; }
-  .estado .cristal__g { font-size: 112px; }
-  .estado .cristal__n { font-size: 140px; }
-  .estado .cristal__d { font-size: 40px; }
+  .estado .cristal__g { font-size: 120px; }
+  .estado .cristal__n { font-size: 146px; }
+  .estado .cristal__d { font-size: 46px; }
   .estado .pie { margin-top: 40px; }
   .estado .pie__cta { font-size: 48px; }
   .estado .pie__web { font-size: 44px; }
@@ -146,14 +148,14 @@
       <!-- puente -->
       <path d="M518 96 C530 76 550 76 562 96" fill="none" stroke="#efe9dd" stroke-width="7" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
       <!-- reflejos (en las esquinas, lejos del texto) -->
-      <path d="M118 120 L168 64 M120 158 L196 72" stroke="#c9a800" stroke-opacity=".7" stroke-width="3" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
-      <path d="M940 350 L962 324 M912 368 L966 306" stroke="#F5C800" stroke-opacity=".45" stroke-width="3" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+      <path d="M118 120 L168 64 M120 158 L196 72" stroke="#b39400" stroke-opacity=".85" stroke-width="3" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+      <path d="M598 120 L648 64 M600 158 L676 72" stroke="#F5C800" stroke-opacity=".5" stroke-width="3" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
     </svg>
     <span class="bisagra bisagra--i"></span><span class="bisagra bisagra--d"></span>
     <div class="cristal cristal--a">
       <p class="cristal__k">Aro</p>
       <p class="cristal__g">gratis</p>
-      <p class="cristal__d">De nuestra línea<br>propia, B&amp;A.</p>
+      <p class="cristal__d">De nuestra línea<br>propia, <b>B&amp;A</b>.</p>
     </div>
     <div class="cristal cristal--b">
       <p class="cristal__n">30<small>%</small></p>
@@ -163,7 +165,7 @@
 
   <footer class="pie">
     <p class="pie__cta">Escríbenos por aquí.</p>
-    <p class="pie__web">visualpointopticas.com/sucursales</p>
+    <p class="pie__web"><span>Encuéntranos en</span> visualpointopticas.com/sucursales</p>
   </footer>
 
 </main>
