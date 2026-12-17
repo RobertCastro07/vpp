@@ -31,10 +31,10 @@ const FORMATOS = [
       const fuera = (el, tope) => { const r = el.getBoundingClientRect(); return r.bottom > tope || r.right > L.right || r.left < L.left; };
       return [...[...document.querySelectorAll('.titulo, .consulta, .cond, .gafas')].filter((el) => fuera(el, pie.top)),
               ...[...document.querySelectorAll('.pie__cta, .pie__web')].filter((el) => fuera(el, L.bottom - 40)),
-              // el texto de cada cristal tiene que caber dentro del cristal (con 12 px de aire)
+              // el texto de cada cristal tiene que caber dentro del cristal (con 12 px de aire arriba y abajo, 24 a los lados)
               ...[...document.querySelectorAll('.cristal')].filter((el) => {
                 const c = el.getBoundingClientRect();
-                return [...el.children].some((h) => { const r = h.getBoundingClientRect(); return r.top < c.top + 12 || r.bottom > c.bottom - 12 || r.left < c.left || r.right > c.right; });
+                return [...el.children].some((h) => { const r = h.getBoundingClientRect(); return r.top < c.top + 12 || r.bottom > c.bottom - 12 || r.left < c.left + 24 || r.right > c.right - 24; });
               })]
         .map((el) => el.className);
     });

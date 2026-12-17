@@ -44,17 +44,15 @@
 
   /* ---------- Consulta (sin condición) ---------- */
   .consulta {
-    margin-top: 70px; width: 100%;
-    display: grid; grid-template-columns: 230px 1fr; align-items: center; text-align: left;
-    padding: 22px 24px 22px 10px; border-radius: 18px;
-    background: transparent; border: 2px solid rgba(216,208,192,.55);
+    margin-top: 58px;
+    display: grid; grid-template-columns: auto auto; column-gap: 30px; align-items: center; text-align: left;
   }
-  .dib--foro { width: 186px; height: auto; display: block; margin: 0 auto; }
+  .dib--foro { width: 190px; height: auto; display: block; }
   .consulta__h { font: 800 52px/1.02 'Montserrat', sans-serif; letter-spacing: -.02em; color: #fff; }
   .consulta__d { margin-top: 6px; font: 500 46px/1.2 'Open Sans', sans-serif; color: var(--txt); letter-spacing: -.01em; }
 
   /* ---------- Condición + gafas (las dos ofertas de aro) ---------- */
-  .cond { margin-top: 66px; font: 700 42px/1.2 'Montserrat', sans-serif; color: var(--marfil); letter-spacing: -.01em; white-space: nowrap; }
+  .cond { margin-top: 62px; font: 700 46px/1.2 'Montserrat', sans-serif; color: var(--marfil); letter-spacing: -.01em; white-space: nowrap; }
 
   .gafas { position: relative; flex: 1; min-height: 0; width: var(--W); margin: 18px -64px 0; }
   .gafas__dib { position: absolute; inset: 0; width: 100%; height: 100%; }
@@ -75,27 +73,31 @@
   .bisagra--d { left: calc(992 / 1080 * 100%); }
 
   /* ---------- Pie ---------- */
-  .pie { margin-top: 40px; }
-  .pie__cta { font: 800 46px/1.15 'Montserrat', sans-serif; color: #fff; }
-  .pie__web { margin-top: 8px; font: 600 42px/1.25 'Open Sans', sans-serif; color: var(--oro); letter-spacing: -.015em; }
+  .pie { margin-top: 44px; }
+  .pie__cta { font: 800 52px/1.15 'Montserrat', sans-serif; color: #fff; }
+  .pie__cta .u { text-decoration: underline; text-decoration-color: var(--oro); text-decoration-thickness: 6px; text-underline-offset: 10px; text-decoration-skip-ink: none; }
+  .pie__web { margin-top: 16px; font: 500 42px/1.25 'Open Sans', sans-serif; color: rgba(244,240,232,.8); letter-spacing: -.015em; }
 
   /* ---------- Estado (1080×1920) ---------- */
   .estado { --H: 1920px; }
   .estado .lienzo { padding: 254px 64px 322px; }
   .estado .top__logo { width: 286px; }
   .estado .titulo { font-size: 92px; margin-top: 24px; }
-  .estado .consulta { margin-top: 62px; }
+  .estado .consulta { margin-top: 64px; }
   .estado .consulta__h { font-size: 56px; }
   .estado .consulta__d { font-size: 48px; }
-  .estado .cond { margin-top: 62px; font-size: 44px; }
+  .estado .cond { margin-top: 64px; font-size: 48px; }
   .estado .gafas { margin-top: 18px; }
   .estado .cristal__k { font-size: 52px; }
   .estado .cristal__g { font-size: 120px; }
   .estado .cristal__n { font-size: 146px; }
   .estado .cristal__d { font-size: 48px; }
   .estado .pie { margin-top: 44px; }
-  .estado .pie__cta { font-size: 48px; }
+  .estado .pie__cta { font-size: 54px; }
   .estado .pie__web { font-size: 44px; }
+  /* el cristal derecho lleva la línea más larga: un poco más chica para que respire */
+  .cristal--b .cristal__d { font-size: 43px; }
+  .estado .cristal--b .cristal__d { font-size: 45px; }
 </style>
 </head>
 <body>
@@ -140,14 +142,14 @@
       <!-- varillas que salen del lienzo -->
       <path d="M90 70 C50 66 20 72 -10 88 M990 70 C1030 66 1060 72 1090 88" fill="none" stroke="#d8d0c0" stroke-width="10" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
       <!-- cristal izquierdo (marfil: la oferta principal) -->
-      <path d="M112 44 H486 Q520 44 518 78 L504 318 Q498 392 420 392 H180 Q102 392 96 318 L82 78 Q80 44 112 44 Z" fill="#f7f3ec" stroke="#d8d0c0" stroke-width="12" vector-effect="non-scaling-stroke"/>
+      <path d="M112 44 H486 Q520 44 518 78 L504 318 Q498 392 420 392 H180 Q102 392 96 318 L82 78 Q80 44 112 44 Z" fill="#ece6da" stroke="#d8d0c0" stroke-width="12" vector-effect="non-scaling-stroke"/>
       <!-- cristal derecho -->
       <path d="M968 44 H594 Q560 44 562 78 L576 318 Q582 392 660 392 H900 Q978 392 984 318 L998 78 Q1000 44 968 44 Z" fill="#232120" stroke="#d8d0c0" stroke-width="12" vector-effect="non-scaling-stroke"/>
       <!-- puente -->
       <path d="M518 96 C530 76 550 76 562 96" fill="none" stroke="#d8d0c0" stroke-width="10" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
       <!-- reflejos (en las esquinas, lejos del texto) -->
-      <path d="M456 62 L500 112 M420 62 L496 148" stroke="#C9A800" stroke-opacity=".85" stroke-width="3.5" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
-      <path d="M936 62 L980 112 M900 62 L976 148" stroke="#C9A800" stroke-opacity=".85" stroke-width="3.5" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+      <path d="M470 60 L506 102 M440 60 L502 132" stroke="#C9A800" stroke-opacity=".85" stroke-width="3.5" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+      <path d="M950 60 L986 102 M920 60 L982 132" stroke="#C9A800" stroke-opacity=".85" stroke-width="3.5" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
     </svg>
     <span class="bisagra bisagra--i"></span><span class="bisagra bisagra--d"></span>
     <div class="cristal cristal--a">
@@ -162,7 +164,7 @@
   </section>
 
   <footer class="pie">
-    <p class="pie__cta">Escríbenos por aquí.</p>
+    <p class="pie__cta">Escríbenos por <span class="u">aquí</span>.</p>
     <p class="pie__web">visualpointopticas.com/sucursales</p>
   </footer>
 
