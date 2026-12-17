@@ -34,7 +34,7 @@
     position: relative; width: var(--W); height: var(--H);
     padding: 54px 64px 56px;
     display: flex; flex-direction: column; align-items: center; text-align: center;
-    background: radial-gradient(ellipse 80% 55% at 50% 64%, #171512 0%, var(--tinta) 72%);
+    background: radial-gradient(ellipse 62% 20% at 50% 73%, rgba(245,200,0,.05) 0%, rgba(245,200,0,0) 100%), radial-gradient(ellipse 80% 55% at 50% 64%, #171512 0%, var(--tinta) 72%);
   }
 
   .lienzo::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .05; mix-blend-mode: screen;
@@ -54,11 +54,11 @@
   .consulta__h { font: 800 54px/1 'Montserrat', sans-serif; letter-spacing: -.03em; color: #fff; }
 
   /* ---------- Condición + gafas (las dos ofertas de aro) ---------- */
-  .cond { margin-top: 72px; font: 600 42px/1.2 'Montserrat', sans-serif; color: rgba(244,240,232,.9); letter-spacing: .01em; white-space: nowrap; }
+  .cond { margin-top: 52px; font: 600 42px/1.2 'Montserrat', sans-serif; color: rgba(244,240,232,.9); letter-spacing: .01em; white-space: nowrap; }
   .elige { margin-top: 6px; font: 800 52px/1.15 'Montserrat', sans-serif; color: #fff; letter-spacing: -.02em; }
   .elige .u { text-decoration: underline; text-decoration-color: var(--oro); text-decoration-thickness: 6px; text-underline-offset: 9px; text-decoration-skip-ink: none; }
 
-  .gafas { position: relative; flex: 1; min-height: 0; width: var(--W); margin: 4px -64px 0; }
+  .gafas { position: relative; flex: 1; min-height: 0; width: var(--W); margin: 30px -64px 0; }
   .gafas__dib { position: absolute; inset: 0; width: 100%; height: 100%; }
   .cristal { position: absolute; top: 9%; bottom: 7%; display: flex; flex-direction: column; align-items: center; justify-content: center; }
   .cristal--a { left: 8%; width: 39%; color: var(--tinta); }
@@ -67,9 +67,9 @@
   .cristal__g { font: 800 98px/.92 'Montserrat', sans-serif; letter-spacing: -.05em; }
   .cristal__n { font: 800 144px/.9 'Montserrat', sans-serif; letter-spacing: -.05em; color: #fff; }
   .cristal__n small { font-size: .55em; letter-spacing: 0; margin-left: .04em; vertical-align: .62em; }
-  .cristal__d { margin-top: 14px; font: 600 43px/1.12 'Open Sans', sans-serif; letter-spacing: -.01em; }
+  .cristal__d { margin-top: 14px; font: 500 40px/1.16 'Montserrat', sans-serif; letter-spacing: -.01em; }
   .cristal--a .cristal__d { color: #2d2d2d; }
-  .cristal__d b { font-family: 'Montserrat', sans-serif; font-weight: 800; color: var(--tinta); }
+  .cristal__d b { font-weight: 800; color: var(--tinta); }
   .cristal--b .cristal__d { color: var(--marfil); }
   .cristal--b .cristal__d b { color: #fff; font-size: .93em; letter-spacing: -.02em; }
 
@@ -77,11 +77,12 @@
   .bisagra--i { left: calc(88 / 1080 * 100%); }
   .bisagra--d { left: calc(992 / 1080 * 100%); }
   .gafas__o { position: absolute; left: 50%; top: calc(218 / 420 * 100%); width: 108px; height: 108px; margin: -54px 0 0 -54px; border-radius: 50%;
-    display: grid; place-items: center; background: var(--oro); color: var(--tinta); box-shadow: 0 0 0 5px var(--tinta);
-    font: 700 104px/1 'Montserrat', sans-serif; padding-bottom: 16px; }
+    display: grid; place-items: center; box-sizing: border-box; background: var(--tinta); color: var(--oro); border: 6px solid var(--oro);
+    box-shadow: 0 0 0 4px var(--tinta), 0 0 28px rgba(245,200,0,.22); font: 800 92px/1 'Montserrat', sans-serif; padding-bottom: 14px; }
 
   /* ---------- Pie ---------- */
-  .pie { margin-top: 54px; }
+  .pie { margin-top: 30px; }
+  .pie__arco { display: block; margin: 0 auto 14px; width: 220px; height: 16px; }
   .pie__cta { font: 700 38px/1.15 'Montserrat', sans-serif; color: #fff; letter-spacing: -.015em; white-space: nowrap; }
   .pie__cta .oro { color: var(--oro); }
   .pie__web { margin-top: 6px; font: 600 34px/1.25 'Open Sans', sans-serif; color: rgba(244,240,232,.78); letter-spacing: -.01em; }
@@ -143,7 +144,7 @@
       <!-- puente: una barra que pasa por detrás de la "o" (la "o" es el puente) -->
       <path d="M500 218 H580" fill="none" stroke="#d8d0c0" stroke-width="10" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
       <!-- reflejos (en las esquinas, lejos del texto) -->
-      <path d="M470 60 L506 102 M440 60 L502 132" stroke="#C9A800" stroke-opacity="1" stroke-width="3" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+      <path d="M470 60 L506 102 M440 60 L502 132" stroke="#a89f8e" stroke-opacity=".6" stroke-width="3" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
       <path d="M952 72 L976 100 M930 74 L968 118" stroke="#F5C800" stroke-opacity=".7" stroke-width="3" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
     </svg>
     <span class="bisagra bisagra--i"></span><span class="bisagra bisagra--d"></span>
@@ -160,6 +161,7 @@
   </section>
 
   <footer class="pie">
+    <svg class="pie__arco" viewBox="0 0 220 16" aria-hidden="true"><path d="M3 14 Q110 -8 217 14" fill="none" stroke="#F5C800" stroke-width="3" stroke-linecap="round"/></svg>
     <p class="pie__cta">Ven a cualquiera de nuestras <span class="oro">9</span> sucursales</p>
     <p class="pie__web">visualpointopticas.com</p>
   </footer>
@@ -213,18 +215,19 @@
   // Guirnalda de luces a lo ancho del borde de arriba
   function guirnalda(w, h) {
     var tramos = 5, paso = w / tramos, Y = 12, d = 'M0 ' + Y, luces = '', colg = '', n = 0;
+    var HILOS = [100, 172, 884, 968]; // focos y colgantes no se cruzan con los hilos de los adornos
+    function cerca(x, r) { return HILOS.some(function (h) { return Math.abs(h - x) < r; }); }
     for (var i = 0; i < tramos; i++) {
       var x0 = i * paso, x1 = x0 + paso, cx = x0 + paso / 2, cy = Y + 2 * [22, 13, 5, 13, 22][i];
       d += ' Q' + f(cx) + ' ' + f(cy) + ' ' + f(x1) + ' ' + Y;
-      if (i > 0) colg += (i % 2 ? '<path d="M' + f(x0) + ' ' + Y + 'V' + (Y + 14) + '" stroke="#C9A800" stroke-width="1.5"/><path transform="translate(' + f(x0 - 9) + ' ' + (Y + 14) + ') scale(.75)" d="' + DESTELLO + '" fill="#F5C800"/>'
-                              : '<path d="M' + f(x0) + ' ' + Y + 'V' + (Y + 12) + '" stroke="#C9A800" stroke-width="1.5"/><circle cx="' + f(x0) + '" cy="' + (Y + 17) + '" r="5" fill="#FFF3D0"/>');
+      if (i > 0 && !cerca(x0, 30)) colg += '<path d="M' + f(x0) + ' ' + Y + 'V' + (Y + 14) + '" stroke="#C9A800" stroke-width="1.5"/><path transform="translate(' + f(x0 - 9) + ' ' + (Y + 14) + ') scale(.75)" d="' + DESTELLO + '" fill="#F5C800"/>';
       [0.25, 0.5, 0.75].forEach(function (t) {
         var x = (1 - t) * (1 - t) * x0 + 2 * (1 - t) * t * cx + t * t * x1, y = (1 - t) * (1 - t) * Y + 2 * (1 - t) * t * cy + t * t * Y;
-        var oro = n % 3 === 1;
-        if (x > 380 && x < 700) { n++; return; } // aire sobre el arco del logo
-        luces += '<circle cx="' + f(x) + '" cy="' + f(y + 13) + '" r="24" fill="url(#halo)" opacity="' + (oro ? .5 : .4) + '"/>' +
-          '<rect x="' + f(x - 4) + '" y="' + f(y - 1) + '" width="8" height="7" rx="1.5" fill="#6b5a20"/>' +
-          '<ellipse cx="' + f(x) + '" cy="' + f(y + 13) + '" rx="8" ry="11" fill="' + (oro ? '#F5C800' : '#FFF3D0') + '"/>' +
+        var oro = n % 2 === 1;
+        if ((x > 380 && x < 700) || cerca(x, 24)) { n++; return; } // aire sobre el arco del logo y junto a los hilos
+        luces += '<circle cx="' + f(x) + '" cy="' + f(y + 13) + '" r="22" fill="url(#halo)" opacity="' + (oro ? .32 : .26) + '"/>' +
+          '<rect x="' + f(x - 4.5) + '" y="' + f(y - 2) + '" width="9" height="8" rx="1.5" fill="#C9A800"/>' +
+          '<ellipse cx="' + f(x) + '" cy="' + f(y + 13) + '" rx="8" ry="11" fill="' + (oro ? '#F5C800' : '#EFE3C2') + '"/>' +
           '<ellipse cx="' + f(x - 2.2) + '" cy="' + f(y + 9.5) + '" rx="1.9" ry="3" fill="#fff" fill-opacity=".85"/>';
         n++;
       });
@@ -241,10 +244,18 @@
 
   var g = pieza(guirnalda(1080, 70), 0, 0, 'guirnalda');
   colgante(esfera(48), 100, 96, 48);
+  colgante(destello(30), 172, 58, 30);
   colgante(gota(28), 884, 86, 28);
   colgante(gafas(100), 968, 70, 100);
   // destellos sueltos en las zonas vacías
-  [[52, 1282, 18], [1010, 1282, 18]].forEach(function (p) { pieza(destello(p[2]), p[0], p[1], 'chispa'); });
+  [[26, 1296, 30], [1024, 1296, 30]].forEach(function (p) { pieza(destello(p[2]), p[0], p[1], 'chispa'); });
+  // luces bokeh muy tenues en los márgenes, a la altura del titular y de la consulta
+  [[30, 300, 44, .16], [62, 430, 26, .2], [18, 560, 34, .12], [1004, 330, 40, .15], [1040, 470, 28, .18], [996, 590, 22, .2]].forEach(function (b) {
+    var id = 'bk' + (uid++), r = b[2] / 2;
+    pieza('<svg width="' + b[2] + '" height="' + b[2] + '"><defs><radialGradient id="' + id + '"><stop offset="0" stop-color="#FFD700" stop-opacity="' + b[3] + '"/>' +
+      '<stop offset=".7" stop-color="#FFD700" stop-opacity="' + (b[3] * .8) + '"/><stop offset="1" stop-color="#FFD700" stop-opacity="0"/></radialGradient></defs>' +
+      '<circle cx="' + r + '" cy="' + r + '" r="' + r + '" fill="url(#' + id + ')"/></svg>', b[0] - r, b[1], 'bokeh');
+  });
   window.__ponerDestellos = function () {
     var c = document.querySelector('.gafas').getBoundingClientRect(), sx = c.width / 1080, sy = c.height / 420;
   };
