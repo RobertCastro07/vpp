@@ -9,7 +9,7 @@
   Se exporta con: node herramientas/flyer-beneficios/exportar.js
   Formatos: 1080×1350 (chat / feed)  ·  ?formato=estado → 1080×1920 (estados de WhatsApp)
   Sin número de teléfono (pedido del usuario, 2026-12-17). Sin fotos: el aro B&A no tiene foto de calidad.
-  La condición ("Al hacerte tus lentes con nosotros") va una sola vez, sobre las franjas del aro B&A y del 30 %.
+  La condición ("Al hacerte tus lentes con nosotros") va una sola vez, bajo el arco del logo, sobre las franjas del aro B&A y del 30 %.
 -->
 <style>
   @font-face { font-family: 'Montserrat'; font-weight: 400 800; src: url('../../fonts/montserrat-latin-variable.woff2') format('woff2'); }
@@ -17,7 +17,7 @@
 
   :root {
     --tinta: #0b0a09;
-    --tarjeta: #211f1b;
+    --tarjeta: #24221d;
     --marfil: #f4f0e8;
     --oro: #F5C800;
     --oro-osc: #6b5700;
@@ -44,31 +44,34 @@
   .titulo .u { text-decoration: underline; text-decoration-color: var(--oro); text-decoration-thickness: 8px; text-underline-offset: 10px; text-decoration-skip-ink: none; }
 
   /* ---------- Beneficios: 3 franjas (dibujo a la izquierda, texto a la derecha) ---------- */
-  .mosaico { flex: 1; min-height: 0; margin-top: 40px; display: flex; flex-direction: column; gap: var(--gap); }
+  .mosaico { flex: 1; min-height: 0; margin-top: 52px; display: flex; flex-direction: column; gap: 34px; }
+  .grupo { flex: 3; min-height: 0; display: flex; flex-direction: column; gap: 18px; }
   .t {
     position: relative; overflow: hidden; border-radius: 22px;
-    background: var(--tarjeta); border: 1.5px solid rgba(245,200,0,.16);
+    background: var(--tarjeta); border: 1.5px solid rgba(245,200,0,.3);
     flex: 1; min-height: 0;
     display: grid; grid-template-columns: 280px 1fr; align-items: center;
   }
   .t__art { position: relative; height: 100%; display: grid; place-items: center; }
   .t__txt { padding: 0 30px 0 0; }
   .t__h { font: 800 52px/1.02 'Montserrat', sans-serif; letter-spacing: -.02em; color: #fff; }
-  .t__d { margin-top: 10px; font: 500 38px/1.25 'Open Sans', sans-serif; color: var(--txt); letter-spacing: -.01em; }
+  .t__d { margin-top: 10px; font: 500 44px/1.2 'Open Sans', sans-serif; color: var(--txt); letter-spacing: -.01em; }
   .dib { display: block; height: auto; }
 
-  /* La condición, dicha una sola vez para las dos franjas de abajo */
-  .cond { margin: 8px 0 -2px; display: flex; align-items: center; gap: 16px; font: 700 34px/1.2 'Montserrat', sans-serif; color: #fff; letter-spacing: -.01em; }
-  .cond::before { content: ""; width: 34px; height: 3px; border-radius: 2px; background: var(--oro); flex: none; }
+  /* Corona: el arco del logo sobre la condición, que vale para las dos franjas de abajo */
+  .corona { position: relative; padding-top: 30px; text-align: center; }
+  .arco { position: absolute; left: 10px; right: 10px; top: 0; width: calc(100% - 20px); height: 26px; }
+  .cond { font: 700 40px/1.2 'Montserrat', sans-serif; color: #fff; letter-spacing: -.01em; }
 
-  /* A · Aro B&A (marfil, la franja más alta) */
-  .tA { flex: 1.35; overflow: visible; border: 0; background: linear-gradient(100deg, #fbf8f2 0%, var(--marfil) 55%, #ebe5d8 100%); }
-  .arco { position: absolute; left: 24px; right: 24px; top: -18px; width: calc(100% - 48px); height: 84px; z-index: 3; pointer-events: none; }
+  /* A · Aro B&A (marfil) */
+  .tA { flex: 1.75; border: 0; background: linear-gradient(100deg, #fbf8f2 0%, var(--marfil) 55%, #ebe5d8 100%); }
   .tA .t__h { color: var(--tinta); font-size: 66px; }
   .tA .t__d { color: #3d3934; }
   .dib--b { width: 250px; }
 
   /* B · Consulta (foróptero dibujado) */
+  .tB { flex: 1; }
+  .tC { flex: 1; }
   .dib--foro { width: 220px; }
 
   /* C · 30 % (aro con etiqueta) */
@@ -76,32 +79,35 @@
   .pct { display: flex; align-items: center; gap: 24px; }
   .pct__n { font: 800 104px/.8 'Montserrat', sans-serif; letter-spacing: -.05em; color: #fff; }
   .pct__n small { font-size: .6em; letter-spacing: 0; margin-left: .06em; vertical-align: .5em; }
-  .pct__l { font: 600 40px/1.1 'Montserrat', sans-serif; color: rgba(255,255,255,.9); }
+  .pct__l { font: 500 44px/1.15 'Open Sans', sans-serif; color: var(--txt); letter-spacing: -.01em; }
 
   /* ---------- Pie (línea abierta, apilado) ---------- */
-  .pie { margin-top: 34px; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
-  .pie__cta { font: 800 38px/1.15 'Montserrat', sans-serif; color: #fff; }
-  .pie__web { font: 600 34px/1.2 'Open Sans', sans-serif; color: var(--oro); }
+  .pie { margin-top: 36px; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+  .pie__cta { font: 800 42px/1.15 'Montserrat', sans-serif; color: #fff; }
+  .pie__web { font: 700 40px/1.2 'Open Sans', sans-serif; color: var(--oro); letter-spacing: -.01em; }
 
   /* ---------- Estado (1080×1920) ---------- */
   .estado { --H: 1920px; }
-  .estado .lienzo { padding: 236px var(--pad) 270px; }
+  .estado .lienzo { padding: 236px var(--pad) 280px; }
   .estado .top__logo { width: 270px; }
   .estado .titulo { font-size: 80px; margin-top: 44px; }
-  .estado .mosaico { margin-top: 60px; }
-  .estado .t { grid-template-columns: 300px 1fr; }
-  .estado .t__h { font-size: 62px; }
+  .estado .mosaico { margin-top: 70px; gap: 56px; }
+  .estado .grupo { gap: 22px; }
+  .estado .t { grid-template-columns: 290px 1fr; }
+  .estado .t__h { font-size: 56px; }
   .estado .tA .t__h { font-size: 74px; }
-  .estado .t__d { font-size: 40px; }
-  .estado .cond { font-size: 38px; }
+  .estado .t__d { font-size: 46px; }
+  .estado .cond { font-size: 44px; }
+  .estado .corona { padding-top: 34px; }
+  .estado .arco { height: 30px; }
   .estado .pct__n { font-size: 118px; }
-  .estado .pct__l { font-size: 44px; }
+  .estado .pct__l { font-size: 48px; }
   .estado .dib--b { width: 270px; }
   .estado .dib--foro { width: 240px; }
-  .estado .dib--c { width: 260px; }
-  .estado .pie { margin-top: 40px; }
-  .estado .pie__cta { font-size: 42px; }
-  .estado .pie__web { font-size: 36px; }
+  .estado .dib--c { width: 250px; }
+  .estado .pie { margin-top: 48px; }
+  .estado .pie__cta { font-size: 44px; }
+  .estado .pie__web { font-size: 42px; }
 </style>
 </head>
 <body>
@@ -142,15 +148,18 @@
         </svg>
       </div>
       <div class="t__txt">
-        <p class="t__h">Consulta<br>sin costo</p>
+        <p class="t__h">Consulta sin costo</p>
         <p class="t__d">En nuestras 9 sucursales.</p>
       </div>
     </article>
 
-    <p class="cond">Al hacerte tus lentes con nosotros:</p>
+    <div class="grupo">
+    <div class="corona">
+      <svg class="arco" viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 58 Q500 -22 1000 58 Q500 2 0 58 Z" fill="#F5C800"/></svg>
+      <p class="cond">Al hacerte tus lentes con nosotros:</p>
+    </div>
 
     <article class="t tA">
-      <svg class="arco" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path d="M6 96 Q500 -40 994 96" fill="none" stroke="#F5C800" stroke-width="3.5" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>
       <div class="t__art">
         <svg class="dib dib--b" viewBox="0 50 520 200" aria-hidden="true">
           <g fill="none" stroke="#1b1917" stroke-linejoin="round" stroke-linecap="round">
@@ -166,7 +175,7 @@
       </div>
       <div class="t__txt">
         <p class="t__h">Aro B&amp;A<br>gratis</p>
-        <p class="t__d">De nuestra marca propia.</p>
+        <p class="t__d">Nuestra línea propia.</p>
       </div>
     </article>
 
@@ -194,10 +203,11 @@
         <p class="pct__l">de descuento en<br>aros de marca</p></div>
       </div>
     </article>
+    </div>
   </section>
 
   <footer class="pie">
-    <p class="pie__cta">Escríbenos por aquí<br>o visita tu sucursal.</p>
+    <p class="pie__cta">Escríbenos por aquí o visítanos.</p>
     <p class="pie__web">visualpointopticas.com/sucursales</p>
   </footer>
 

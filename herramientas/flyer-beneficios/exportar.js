@@ -30,7 +30,12 @@ const FORMATOS = [
       const pie = document.querySelector('.pie').getBoundingClientRect();
       const fuera = (el, tope) => { const r = el.getBoundingClientRect(); return r.bottom > tope || r.right > L.right || r.left < L.left; };
       return [...[...document.querySelectorAll('.t, .titulo, .t__txt, .t__h, .t__d, .pct')].filter((el) => fuera(el, pie.top)),
-              ...[...document.querySelectorAll('.pie__cta, .pie__web')].filter((el) => fuera(el, L.bottom - 40))]
+              ...[...document.querySelectorAll('.pie__cta, .pie__web')].filter((el) => fuera(el, L.bottom - 40)),
+              // y el texto de cada tarjeta tiene que caber dentro de ella (con 16 px de aire)
+              ...[...document.querySelectorAll('.t__txt')].filter((el) => {
+                const t = el.closest('.t').getBoundingClientRect(), r = el.getBoundingClientRect();
+                return r.top < t.top + 16 || r.bottom > t.bottom - 16;
+              })]
         .map((el) => el.className);
     });
     if (errores.length || desborde.length) {
