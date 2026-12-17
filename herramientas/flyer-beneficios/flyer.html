@@ -41,7 +41,7 @@
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"); }
 
   /* ---------- Encabezado ---------- */
-  .top__logo { width: 270px; height: auto; display: block; }
+  .top__logo { width: 284px; height: auto; display: block; }
   .titulo { margin-top: 26px; font: 700 74px/1 'Montserrat', sans-serif; letter-spacing: -.045em; color: #fff; }
   .titulo .u { text-decoration: underline; text-decoration-color: var(--oro); text-decoration-thickness: 8px; text-underline-offset: 12px; text-decoration-skip-ink: none; }
 
@@ -54,7 +54,7 @@
   .consulta__h { font: 800 54px/1 'Montserrat', sans-serif; letter-spacing: -.03em; color: #fff; }
 
   /* ---------- Condición + gafas (las dos ofertas de aro) ---------- */
-  .cond { margin-top: 84px; font: 600 42px/1.2 'Montserrat', sans-serif; color: rgba(244,240,232,.9); letter-spacing: .01em; white-space: nowrap; }
+  .cond { margin-top: 58px; font: 600 42px/1.2 'Montserrat', sans-serif; color: rgba(244,240,232,.9); letter-spacing: .01em; white-space: nowrap; }
   .elige { margin-top: 6px; font: 800 52px/1.15 'Montserrat', sans-serif; color: #fff; letter-spacing: -.02em; }
   .elige .u { text-decoration: underline; text-decoration-color: var(--oro); text-decoration-thickness: 6px; text-underline-offset: 9px; text-decoration-skip-ink: none; }
 
@@ -67,20 +67,20 @@
   .cristal__g { font: 800 98px/.92 'Montserrat', sans-serif; letter-spacing: -.05em; }
   .cristal__n { font: 800 144px/.9 'Montserrat', sans-serif; letter-spacing: -.05em; color: #fff; }
   .cristal__n small { font-size: .55em; letter-spacing: 0; margin-left: .04em; vertical-align: .62em; }
-  .cristal__d { margin-top: 14px; font: 600 42px/1.14 'Open Sans', sans-serif; letter-spacing: -.01em; }
+  .cristal__d { margin-top: 14px; font: 600 43px/1.12 'Open Sans', sans-serif; letter-spacing: -.01em; }
   .cristal--a .cristal__d { color: #2d2d2d; }
   .cristal__d b { font-family: 'Montserrat', sans-serif; font-weight: 800; color: var(--tinta); }
-  .cristal--b .cristal__d { color: var(--txt); }
+  .cristal--b .cristal__d { color: var(--marfil); }
 
   .bisagra { position: absolute; top: calc(70 / 420 * 100%); width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; background: var(--oro); box-shadow: 0 0 0 3px var(--tinta); }
   .bisagra--i { left: calc(88 / 1080 * 100%); }
   .bisagra--d { left: calc(992 / 1080 * 100%); }
-  .gafas__o { position: absolute; left: 50%; top: calc(218 / 420 * 100%); width: 126px; height: 126px; margin: -63px 0 0 -63px; border-radius: 50%;
+  .gafas__o { position: absolute; left: 50%; top: calc(218 / 420 * 100%); width: 120px; height: 120px; margin: -60px 0 0 -60px; border-radius: 50%;
     display: grid; place-items: center; background: #1d1b18; color: #fff; border: 4px solid var(--oro); box-shadow: 0 0 0 6px var(--tinta);
-    font: 800 80px/1 'Montserrat', sans-serif; padding-bottom: 11px; }
+    font: 800 84px/1 'Montserrat', sans-serif; padding-bottom: 12px; }
 
   /* ---------- Pie ---------- */
-  .pie { margin-top: 44px; }
+  .pie { margin-top: 54px; }
   .pie__cta { font: 800 40px/1.15 'Montserrat', sans-serif; color: #fff; letter-spacing: -.015em; white-space: nowrap; }
   .pie__cta .oro { color: var(--oro); }
   .pie__web { margin-top: 8px; font: 600 42px/1.25 'Open Sans', sans-serif; color: rgba(244,240,232,.96); letter-spacing: -.01em; }
@@ -150,7 +150,7 @@
     <div class="cristal cristal--a">
       <p class="cristal__k">Aro</p>
       <p class="cristal__g">gratis</p>
-      <p class="cristal__d">de nuestra<br>línea <b>B&amp;A</b></p>
+      <p class="cristal__d">de la línea<br><b>B&amp;A</b></p>
     </div>
     <div class="cristal cristal--b">
       <p class="cristal__n">30<small>%</small></p>
@@ -221,9 +221,9 @@
       [0.25, 0.5, 0.75].forEach(function (t) {
         var x = (1 - t) * (1 - t) * x0 + 2 * (1 - t) * t * cx + t * t * x1, y = (1 - t) * (1 - t) * Y + 2 * (1 - t) * t * cy + t * t * Y;
         var oro = n % 3 === 1;
-        luces += '<circle cx="' + f(x) + '" cy="' + f(y + 13) + '" r="20" fill="url(#halo)" opacity="' + (oro ? .42 : .32) + '"/>' +
+        luces += '<circle cx="' + f(x) + '" cy="' + f(y + 13) + '" r="24" fill="url(#halo)" opacity="' + (oro ? .5 : .4) + '"/>' +
           '<rect x="' + f(x - 4) + '" y="' + f(y - 1) + '" width="8" height="7" rx="1.5" fill="#6b5a20"/>' +
-          '<ellipse cx="' + f(x) + '" cy="' + f(y + 13) + '" rx="7" ry="9.5" fill="' + (oro ? '#F5C800' : '#FFF3D0') + '"/>' +
+          '<ellipse cx="' + f(x) + '" cy="' + f(y + 13) + '" rx="8" ry="11" fill="' + (oro ? '#F5C800' : '#FFF3D0') + '"/>' +
           '<ellipse cx="' + f(x - 2.2) + '" cy="' + f(y + 9.5) + '" rx="1.9" ry="3" fill="#fff" fill-opacity=".85"/>';
         n++;
       });
@@ -256,7 +256,6 @@
   })();
   window.__ponerDestellos = function () {
     var c = document.querySelector('.gafas').getBoundingClientRect(), sx = c.width / 1080, sy = c.height / 420;
-    [[540, 34]].forEach(function (p) { pieza(destello(34), c.left + p[0] * sx - 17, c.top + p[1] * sy - 17, 'chispa cristal-chispa'); });
   };
   // Sin lazo en las gafas: junto a la "o" la convertía en una esfera de árbol y dejaba de leerse como palabra
   // (y en un cristal favorecía a uno de los dos beneficios).
