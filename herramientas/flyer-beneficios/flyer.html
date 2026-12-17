@@ -5,9 +5,10 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Flyer de beneficios · Ópticas Visual Point Panamá</title>
 <!--
-  Fuente del flyer de beneficios para WhatsApp.
+  Fuente del flyer de beneficios para WhatsApp (estilo editorial: foto protagonista + lista de beneficios).
   Se exporta con: node herramientas/flyer-beneficios/exportar.js
   Formatos: 1080×1350 (chat / feed)  ·  ?formato=estado → 1080×1920 (estados de WhatsApp)
+  Sin número de teléfono (pedido del usuario, 2026-12-17).
 -->
 <style>
   @font-face { font-family: 'Montserrat'; font-weight: 400 800; src: url('../../fonts/montserrat-latin-variable.woff2') format('woff2'); }
@@ -15,273 +16,142 @@
 
   :root {
     --tinta: #0f0e0d;
-    --tinta-2: #1a1816;
     --marfil: #f4f0e8;
-    --marfil-2: #e9e3d6;
     --oro: #F5C800;
-    --oro-osc: #a88a00;
-    --gris: #8a847a;
+    --oro-osc: #b89600;
+    --gris: #6f6a62;
     --W: 1080px;
     --H: 1350px;
+    --foto: 700px;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body { width: var(--W); height: var(--H); background: var(--tinta); }
-  body {
-    font-family: 'Open Sans', sans-serif;
-    color: var(--marfil);
-    -webkit-font-smoothing: antialiased;
-    overflow: hidden;
-  }
+  html, body { width: var(--W); height: var(--H); background: var(--marfil); }
+  body { font-family: 'Open Sans', sans-serif; -webkit-font-smoothing: antialiased; overflow: hidden; }
 
-  .lienzo {
-    position: relative;
-    width: var(--W); height: var(--H);
-    padding: 54px 72px 58px;
-    display: flex; flex-direction: column;
-    background:
-      radial-gradient(900px 520px at 50% 47%, rgba(244,240,232,.075), transparent 70%),
-      radial-gradient(700px 400px at 50% -8%, rgba(245,200,0,.07), transparent 70%),
-      var(--tinta);
-    overflow: hidden;
-  }
-  /* grano muy fino para que el negro no se vea plano */
-  .lienzo::before {
-    content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .5;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  }
+  .lienzo { position: relative; width: var(--W); height: var(--H); display: flex; flex-direction: column; background: var(--marfil); }
 
-  /* ---------- Encabezado ---------- */
-  .cab { position: relative; text-align: center; }
-  .cab__logo { width: 220px; height: auto; display: block; margin: 0 auto; }
-  .cab__kicker {
-    margin-top: 20px;
-    font: 600 17px/1 'Montserrat', sans-serif;
-    letter-spacing: .32em; text-transform: uppercase;
-    color: rgba(244,240,232,.62);
-    display: flex; align-items: center; justify-content: center; gap: 18px;
-  }
-  .cab__kicker::before, .cab__kicker::after {
-    content: ""; width: 46px; height: 1.5px; background: var(--oro);
-  }
-  .cab__titulo {
-    margin-top: 16px;
-    font: 800 56px/1.06 'Montserrat', sans-serif;
-    letter-spacing: -.02em;
+  /* ---------- Foto ---------- */
+  .foto {
+    position: relative; height: var(--foto); flex: none;
+    background: #0b0a09 url('../../images/hero/index-hero.webp') no-repeat;
+    background-size: auto 100%;
+    background-position: 78% 0;
     color: #fff;
   }
-  .cab__titulo em {
-    font-style: normal;
-    background: linear-gradient(transparent 78%, rgba(245,200,0,.9) 78%, rgba(245,200,0,.9) 90%, transparent 90%);
-  }
-
-  /* ---------- Cartilla ---------- */
-  .cartilla {
-    position: relative;
-    margin-top: 34px;
-    flex: 1;
+  .foto::after {
+    content: ""; position: absolute; inset: 0;
     background:
-      linear-gradient(180deg, #fbf8f2 0%, var(--marfil) 40%, var(--marfil-2) 100%);
-    color: var(--tinta);
-    border-radius: 30px;
-    padding: 32px 44px 24px 40px;
-    box-shadow:
-      0 0 0 1px rgba(255,255,255,.08),
-      0 30px 80px rgba(0,0,0,.55),
-      0 0 120px rgba(244,240,232,.10);
-    display: flex; flex-direction: column;
+      linear-gradient(90deg, rgba(10,9,8,.92) 0%, rgba(10,9,8,.55) 42%, rgba(10,9,8,0) 70%),
+      linear-gradient(0deg, rgba(10,9,8,.85) 0%, rgba(10,9,8,0) 38%);
   }
-  /* tornillos del panel, como una cartilla de consultorio */
-  .cartilla::before, .cartilla::after {
-    content: ""; position: absolute; top: 18px; width: 9px; height: 9px; border-radius: 50%;
-    background: radial-gradient(circle at 35% 35%, #fff, #b9b1a2 70%);
-    box-shadow: inset 0 0 0 1px rgba(0,0,0,.18);
+  .foto > * { position: relative; z-index: 1; }
+  .foto__logo { position: absolute; top: 56px; left: 72px; width: 210px; height: auto; }
+  .foto__texto { position: absolute; left: 72px; bottom: 74px; width: 560px; }
+  .kicker {
+    display: flex; align-items: center; gap: 16px;
+    font: 700 16px/1 'Montserrat', sans-serif; letter-spacing: .3em; text-transform: uppercase;
+    color: rgba(255,255,255,.75);
   }
-  .cartilla::before { left: 18px; }
-  .cartilla::after { right: 18px; }
+  .kicker::before { content: ""; width: 42px; height: 2px; background: var(--oro); }
+  .titulo {
+    margin-top: 22px;
+    font: 800 84px/.98 'Montserrat', sans-serif; letter-spacing: -.03em;
+  }
+  .titulo span { display: block; color: rgba(255,255,255,.55); font-weight: 600; }
 
-  .cartilla__rotulo {
-    display: flex; justify-content: space-between; align-items: center;
-    font: 700 14px/1 'Montserrat', sans-serif; letter-spacing: .24em; text-transform: uppercase;
-    color: var(--gris);
-    padding: 0 0 14px 64px;
-    border-bottom: 1.5px solid rgba(15,14,13,.12);
+  /* ---------- Beneficios ---------- */
+  .lista { flex: 1; padding: 18px 72px 0; display: flex; flex-direction: column; justify-content: center; }
+  .item {
+    display: grid; grid-template-columns: 230px 1fr; align-items: center; gap: 32px;
+    padding: 26px 0;
+    border-bottom: 1.5px solid rgba(15,14,13,.14);
   }
-
-  .linea {
-    position: relative;
-    display: grid;
-    grid-template-columns: 64px 1fr auto;
-    align-items: center;
-    padding: 20px 0 20px;
-    border-bottom: 1.5px solid rgba(15,14,13,.10);
+  .item:last-child { border-bottom: 0; }
+  .item__dato {
+    font: 800 104px/.9 'Montserrat', sans-serif; letter-spacing: -.045em; color: var(--tinta);
+    display: flex; align-items: flex-start;
   }
-  .linea:last-of-type { border-bottom: 0; }
-  .linea__n {
-    width: 40px; height: 40px; border-radius: 50%;
-    background: var(--tinta); color: var(--oro);
-    font: 800 19px/40px 'Montserrat', sans-serif; text-align: center;
-    align-self: start; margin-top: 10px;
+  .item__dato small { font-size: .5em; letter-spacing: -.02em; margin-top: .12em; margin-right: .04em; }
+  .item__dato small.der { margin-left: .04em; margin-right: 0; }
+  .item__dato--img { position: relative; height: 112px; }
+  .item__dato--img img {
+    position: absolute; left: -14px; top: 50%; width: 255px; height: auto;
+    transform: translateY(-50%) rotate(-8deg);
+    filter: drop-shadow(0 16px 14px rgba(0,0,0,.22)) drop-shadow(0 3px 4px rgba(0,0,0,.15));
   }
-  .linea__grande {
-    font-family: 'Montserrat', sans-serif; font-weight: 800;
-    letter-spacing: .06em; line-height: .95; text-transform: uppercase;
-    color: var(--tinta);
-    white-space: nowrap;
-  }
-  .linea__txt {
+  .item__n { font: 700 14px/1 'Montserrat', sans-serif; letter-spacing: .26em; color: var(--oro-osc); }
+  .item__t {
     margin-top: 10px;
-    font: 500 26px/1.3 'Open Sans', sans-serif;
-    color: #3a3632;
-    max-width: 640px;
+    font: 800 36px/1.08 'Montserrat', sans-serif; letter-spacing: -.01em; text-transform: uppercase; color: var(--tinta);
   }
-  .linea__txt b { font-weight: 600; color: var(--tinta); }
-  .linea__av {
-    align-self: start; margin-top: 14px;
-    font: 600 15px/1 'Montserrat', sans-serif; letter-spacing: .08em;
-    color: var(--gris);
-  }
-  .l1 .linea__grande { font-size: 104px; }
-  .l1 .linea__grande + .linea__grande { margin-top: 8px; letter-spacing: .1em; } /* el tamaño lo ajusta el script para que mida lo mismo que CONSULTA */
-  .l2 .linea__grande { font-size: 92px; }
-  .l3 .linea__grande { font-size: 78px; }
-  .pct { font-size: .62em; vertical-align: .42em; margin-left: .04em; letter-spacing: 0; }
-
-  /* el aro B&A real, saliéndose del panel */
-  .l3 { padding-right: 250px; }
-  .l3 .linea__av { position: absolute; right: 0; top: 24px; margin: 0; }
-  .aro {
-    position: absolute;
-    right: -84px; top: 40px;
-    width: 350px; height: auto;
-    transform: rotate(-9deg);
-    filter: drop-shadow(0 22px 22px rgba(0,0,0,.28)) drop-shadow(0 4px 6px rgba(0,0,0,.18));
-  }
-  .aro-tag {
-    position: absolute; right: 20px; bottom: 26px;
-    font: 700 13px/1 'Montserrat', sans-serif; letter-spacing: .2em; text-transform: uppercase;
-    color: var(--gris);
-  }
-
-  .linea--chiquita {
-    grid-template-columns: 64px 1fr;
-    padding: 18px 330px 2px 0;
-    margin-top: auto;
-  }
-  .linea--chiquita .linea__grande {
-    font-size: 13.5px; font-weight: 700; letter-spacing: .2em; line-height: 1.5;
-    color: #57524b; white-space: normal;
-  }
+  .item__d { margin-top: 8px; font: 400 23px/1.35 'Open Sans', sans-serif; color: var(--gris); }
 
   /* ---------- Pie ---------- */
   .pie {
-    margin-top: 32px;
-    display: flex; align-items: center; justify-content: space-between; gap: 28px;
+    flex: none; height: 92px; margin-top: 18px;
+    background: var(--tinta); color: #fff;
+    padding: 0 72px;
+    display: flex; align-items: center; justify-content: space-between;
+    font: 700 19px/1 'Montserrat', sans-serif; letter-spacing: .16em; text-transform: uppercase;
   }
-  .wa {
-    display: flex; align-items: center; gap: 20px;
-    padding: 18px 30px 18px 20px;
-    border-radius: 999px;
-    border: 1.5px solid rgba(245,200,0,.55);
-    background: rgba(255,255,255,.03);
-  }
-  .wa__ico {
-    width: 58px; height: 58px; border-radius: 50%;
-    background: var(--oro); display: grid; place-items: center;
-  }
-  .wa__ico svg { width: 32px; height: 32px; fill: var(--tinta); }
-  .wa__lbl { font: 600 16px/1 'Montserrat', sans-serif; letter-spacing: .16em; text-transform: uppercase; color: rgba(244,240,232,.62); }
-  .wa__num { margin-top: 8px; font: 800 34px/1 'Montserrat', sans-serif; color: #fff; letter-spacing: .01em; }
-  .pie__der { text-align: right; }
-  .pie__suc { font: 800 26px/1.15 'Montserrat', sans-serif; color: #fff; }
-  .pie__suc span { color: var(--oro); }
-  .pie__web { margin-top: 8px; font: 500 21px/1 'Open Sans', sans-serif; color: rgba(244,240,232,.7); }
+  .pie b { color: var(--oro); font-weight: 800; }
+  .pie__web { font: 500 21px/1 'Open Sans', sans-serif; letter-spacing: .02em; text-transform: none; color: rgba(255,255,255,.78); }
 
-  /* ---------- Formato estado (1080×1920) ---------- */
-  .estado { --H: 1920px; }
-  .estado .lienzo { padding: 150px 72px 170px; }
-  .estado .cab__titulo { font-size: 66px; }
-  .estado .cab__logo { width: 290px; }
-  .estado .cab__titulo { margin-top: 26px; }
-  .estado .cartilla { margin-top: 64px; padding-top: 44px; }
-  .estado .linea { padding: 34px 0; }
-  .estado .linea--chiquita { padding: 24px 0 8px; }
-  .estado .linea__txt { font-size: 29px; }
-  .estado .aro { top: 96px; }
-  .estado .pie { margin-top: 56px; }
+  /* ---------- Estado (1080×1920) ---------- */
+  .estado { --H: 1920px; --foto: 1000px; }
+  .estado .foto__logo { top: 150px; width: 240px; }
+  .estado .foto__texto { bottom: 90px; width: 700px; }
+  .estado .titulo { font-size: 92px; }
+  .estado .lista { padding-top: 30px; }
+  .estado .item { padding: 34px 0; }
+  .estado .pie { height: 210px; align-items: flex-start; padding-top: 56px; }
 </style>
 </head>
 <body>
 <script>if (/formato=estado/.test(location.search)) document.documentElement.classList.add('estado');</script>
 <main class="lienzo">
 
-  <header class="cab">
-    <img class="cab__logo" src="../../images/logo/logo-lb-trp.svg" alt="Ópticas Visual Point Panamá">
-    <p class="cab__kicker">Beneficios para ti</p>
-    <h1 class="cab__titulo">Esta cartilla solo trae<br><em>buenas noticias</em>.</h1>
-  </header>
-
-  <section class="cartilla" aria-label="Beneficios">
-    <div class="cartilla__rotulo"><span>Lee de arriba hacia abajo</span><span>Agudeza</span></div>
-
-    <div class="linea l1">
-      <span class="linea__n">1</span>
-      <div>
-        <p class="linea__grande">Consulta</p>
-        <p class="linea__grande">sin costo</p>
-        <p class="linea__txt">En <b>cualquiera de nuestras 9 sucursales</b>.</p>
-      </div>
-      <span class="linea__av">20/200</span>
+  <section class="foto">
+    <img class="foto__logo" src="../../images/logo/logo-lb-trp.svg" alt="Ópticas Visual Point Panamá">
+    <div class="foto__texto">
+      <p class="kicker">Beneficios Visual Point</p>
+      <h1 class="titulo">Más visión,<span>menos gasto.</span></h1>
     </div>
+  </section>
 
-    <div class="linea l2">
-      <span class="linea__n">2</span>
+  <section class="lista" aria-label="Beneficios">
+    <div class="item">
+      <p class="item__dato"><small>$</small>0</p>
       <div>
-        <p class="linea__grande">30<span class="pct">%</span> dcto.</p>
-        <p class="linea__txt">En <b>aros de marca</b> por la confección de tu receta.</p>
+        <p class="item__n">N.º 01</p>
+        <p class="item__t">Consulta sin costo</p>
+        <p class="item__d">En cualquiera de nuestras 9 sucursales.</p>
       </div>
-      <span class="linea__av">20/100</span>
     </div>
-
-    <div class="linea l3">
-      <span class="linea__n">3</span>
+    <div class="item">
+      <p class="item__dato">30<small class="der">%</small></p>
       <div>
-        <p class="linea__grande">Aro gratis</p>
-        <p class="linea__txt">De nuestra <b>marca propia B&amp;A</b> por la confección de tus lentes.</p>
+        <p class="item__n">N.º 02</p>
+        <p class="item__t">Descuento en aros de marca</p>
+        <p class="item__d">Por la confección de la receta.</p>
       </div>
-      <span class="linea__av">20/50</span>
-      <img class="aro" src="../../images/corporativo/cx-aro-acetato.webp" alt="Aro de marca propia B&amp;A">
     </div>
-
-    <div class="linea linea--chiquita">
-      <span></span>
-      <p class="linea__grande">Si alcanzas a leer esta línea, igual te esperamos para tu examen visual.</p>
+    <div class="item">
+      <div class="item__dato item__dato--img"><img src="../../images/corporativo/cx-aro-acetato.webp" alt="Aro de marca propia B&amp;A"></div>
+      <div>
+        <p class="item__n">N.º 03</p>
+        <p class="item__t">Aro B&amp;A gratis</p>
+        <p class="item__d">Nuestra marca propia, por la confección de los lentes.</p>
+      </div>
     </div>
   </section>
 
   <footer class="pie">
-    <div class="wa">
-      <span class="wa__ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></span>
-      <div>
-        <p class="wa__lbl">Escríbenos</p>
-        <p class="wa__num">+507 6040-2663</p>
-      </div>
-    </div>
-    <div class="pie__der">
-      <p class="pie__suc"><span>9</span> sucursales<br>en Panamá</p>
-      <p class="pie__web">visualpointopticas.com</p>
-    </div>
+    <span><b>9</b> sucursales en Panamá</span>
+    <span class="pie__web">visualpointopticas.com</span>
   </footer>
 
 </main>
-<script>
-  // "SIN COSTO" mide lo mismo que "CONSULTA" (bloque tipográfico)
-  document.fonts.ready.then(() => {
-    const [a, b] = document.querySelectorAll('.l1 .linea__grande');
-    const fs = parseFloat(getComputedStyle(b).fontSize);
-    b.style.fontSize = (fs * a.scrollWidth / b.scrollWidth).toFixed(1) + 'px';
-    b.style.fontSize = (parseFloat(b.style.fontSize) * a.scrollWidth / b.scrollWidth).toFixed(1) + 'px';
-    document.documentElement.dataset.listo = '1';
-  });
-</script>
+<script>document.fonts.ready.then(() => { document.documentElement.dataset.listo = '1'; });</script>
 </body>
 </html>

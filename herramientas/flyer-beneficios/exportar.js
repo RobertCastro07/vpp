@@ -1,8 +1,8 @@
 /* Exporta el flyer de beneficios a JPG para WhatsApp.
    Uso: node herramientas/flyer-beneficios/exportar.js
    Salida (en esta carpeta):
-     flyer-beneficios-chat.jpg    1080×1350 (a 2x: 2160×2700) para mandar por chat
-     flyer-beneficios-estado.jpg  1080×1920 (a 2x: 2160×3840) para estados de WhatsApp */
+     flyer-beneficios-chat.jpg    1080×1350 (a 1,5x: 1620×2025) para mandar por chat
+     flyer-beneficios-estado.jpg  1080×1920 (a 1,5x: 1620×2880) para estados de WhatsApp */
 'use strict';
 const path = require('path');
 const { pathToFileURL } = require('url');
@@ -18,17 +18,18 @@ const FORMATOS = [
 (async () => {
   const navegador = await chromium.launch();
   for (const f of FORMATOS) {
-    const pagina = await navegador.newPage({ viewport: { width: f.w, height: f.h }, deviceScaleFactor: 2 });
+    const pagina = await navegador.newPage({ viewport: { width: f.w, height: f.h }, deviceScaleFactor: 1.5 });
     const errores = [];
     pagina.on('console', (m) => m.type() === 'error' && errores.push(m.text()));
     pagina.on('requestfailed', (r) => errores.push('No cargó: ' + r.url()));
     await pagina.goto(FUENTE + f.query, { waitUntil: 'load' });
     await pagina.waitForSelector('html[data-listo]');
-    // Nada se puede salir del lienzo (salvo el aro, que se recorta a propósito dentro del panel)
+    // Ningún beneficio puede quedar debajo del pie ni salirse por la derecha
     const desborde = await pagina.evaluate(() => {
       const L = document.querySelector('.lienzo').getBoundingClientRect();
-      return [...document.querySelectorAll('.cab, .cartilla, .pie, .linea__txt, .linea__grande')]
-        .filter((el) => { const r = el.getBoundingClientRect(); return r.bottom > L.bottom - 20 || r.right > L.right; })
+      const pie = document.querySelector('.pie').getBoundingClientRect();
+      return [...document.querySelectorAll('.item, .item__t, .item__d, .foto__texto')]
+        .filter((el) => { const r = el.getBoundingClientRect(); return r.bottom > pie.top || r.right > L.right; })
         .map((el) => el.className);
     });
     if (errores.length || desborde.length) {
