@@ -1,8 +1,8 @@
 /* Exporta el flyer de beneficios a JPG para WhatsApp.
    Uso: node herramientas/flyer-beneficios/exportar.js
-   Salida (en esta carpeta):
-     flyer-beneficios-chat.jpg    1080×1350 (a 1,5x: 1620×2025) para mandar por chat
-     flyer-beneficios-estado.jpg  1080×1920 (a 1,5x: 1620×2880) para estados de WhatsApp */
+   Salida (en esta carpeta), 1080×1350 (4:5) a 1,5x → 1620×2025:
+     flyer-beneficios.jpg           versión normal
+     flyer-beneficios-navidad.jpg   la misma con decoración navideña (?navidad=1) */
 'use strict';
 const path = require('path');
 const { pathToFileURL } = require('url');
@@ -11,35 +11,56 @@ const { chromium } = require('playwright');
 const AQUI = __dirname;
 const FUENTE = pathToFileURL(path.join(AQUI, 'flyer.html')).href;
 const FORMATOS = [
-  { nombre: 'flyer-beneficios-chat.jpg', query: '', w: 1080, h: 1350 },
-  { nombre: 'flyer-beneficios-estado.jpg', query: '?formato=estado', w: 1080, h: 1920 },
+  { nombre: 'flyer-beneficios.jpg', query: '' },
+  { nombre: 'flyer-beneficios-navidad.jpg', query: '?navidad=1' },
 ];
 
 (async () => {
   const navegador = await chromium.launch();
   for (const f of FORMATOS) {
-    const pagina = await navegador.newPage({ viewport: { width: f.w, height: f.h }, deviceScaleFactor: 1.5 });
+    const pagina = await navegador.newPage({ viewport: { width: 1080, height: 1350 }, deviceScaleFactor: 1.5 });
     const errores = [];
     pagina.on('console', (m) => m.type() === 'error' && errores.push(m.text()));
+    pagina.on('pageerror', (e) => errores.push(e.message));
     pagina.on('requestfailed', (r) => errores.push('No cargó: ' + r.url()));
     await pagina.goto(FUENTE + f.query, { waitUntil: 'load' });
     await pagina.waitForSelector('html[data-listo]');
-    // Ningún beneficio puede quedar debajo del pie ni salirse por la derecha
-    const desborde = await pagina.evaluate(() => {
+    const problemas = await pagina.evaluate(() => {
       const L = document.querySelector('.lienzo').getBoundingClientRect();
       const pie = document.querySelector('.pie').getBoundingClientRect();
       const fuera = (el, tope) => { const r = el.getBoundingClientRect(); return r.bottom > tope || r.right > L.right || r.left < L.left; };
-      return [...[...document.querySelectorAll('.titulo, .consulta, .cond, .gafas')].filter((el) => fuera(el, pie.top)),
-              ...[...document.querySelectorAll('.pie__cta, .pie__web')].filter((el) => fuera(el, L.bottom - 40)),
-              // el texto de cada cristal tiene que caber dentro del cristal (con 12 px de aire arriba y abajo, 24 a los lados)
-              ...[...document.querySelectorAll('.cristal')].filter((el) => {
-                const c = el.getBoundingClientRect();
-                return [...el.children].some((h) => { const r = h.getBoundingClientRect(); return r.top < c.top + 12 || r.bottom > c.bottom - 12 || r.left < c.left + 24 || r.right > c.right - 24; });
-              })]
-        .map((el) => el.className);
+      const p = [
+        // ningún bloque debajo del pie ni fuera del lienzo
+        ...[...document.querySelectorAll('.titulo, .consulta, .cond, .elige, .gafas')].filter((el) => fuera(el, pie.top)).map((el) => 'fuera: ' + el.className),
+        ...[...document.querySelectorAll('.pie__cta, .pie__web')].filter((el) => fuera(el, L.bottom - 36)).map((el) => 'fuera: ' + el.className),
+        // el texto de cada cristal cabe dentro del cristal (12 px de aire arriba y abajo, 24 a los lados)
+        ...[...document.querySelectorAll('.cristal')].filter((el) => {
+          const c = el.getBoundingClientRect();
+          return [...el.children].some((h) => { const r = h.getBoundingClientRect(); return r.top < c.top + 12 || r.bottom > c.bottom - 12 || r.left < c.left + 24 || r.right > c.right - 24; });
+        }).map((el) => 'cristal apretado: ' + el.className),
+      ];
+      // la "o" del puente no toca el texto de los cristales
+      const o = document.querySelector('.gafas__o').getBoundingClientRect();
+      const choca = (a, b, m) => a.left < b.right + m && a.right > b.left - m && a.top < b.bottom + m && a.bottom > b.top - m;
+      const textos = [...document.querySelectorAll('.top__logo, .titulo, .consulta, .cond, .elige, .cristal > *, .pie > *')];
+      textos.forEach((t) => {
+        // rango real del texto (no el bloque), medido sobre sus letras
+        const rg = document.createRange(); rg.selectNodeContents(t);
+        const rs = t.tagName === 'IMG' ? [t.getBoundingClientRect()] : [...rg.getClientRects()];
+        if (rs.some((r) => choca(o, r, 6))) p.push('la o toca: ' + t.className);
+        // ninguna pieza de la decoración navideña sobre el texto
+        document.querySelectorAll('.deco .pieza:not(.guirnalda):not(.lazo), .deco .hilo').forEach((d) => {
+          const b = d.getBoundingClientRect();
+          if (rs.some((r) => choca(b, r, 10))) p.push('adorno sobre texto: ' + d.className + ' / ' + t.className);
+        });
+      });
+      // la guirnalda no baja hasta el logo
+      const gu = document.querySelector('.deco .guirnalda svg');
+      if (gu) { const lg = document.querySelector('.top__logo').getBoundingClientRect(); const pathB = gu.querySelector('path').getBoundingClientRect(); if (pathB.bottom + 34 > lg.top) p.push('guirnalda cerca del logo'); }
+      return p;
     });
-    if (errores.length || desborde.length) {
-      console.error(f.nombre, { errores, desborde });
+    if (errores.length || problemas.length) {
+      console.error(f.nombre, { errores, problemas });
       process.exitCode = 1;
     }
     await pagina.screenshot({ path: path.join(AQUI, f.nombre), type: 'jpeg', quality: 90 });

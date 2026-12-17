@@ -6,12 +6,12 @@
 <title>Flyer de beneficios · Ópticas Visual Point Panamá</title>
 <!--
   Fuente del flyer de beneficios para WhatsApp. Concepto: unas gafas grandes dibujadas; cada cristal lleva una
-  de las dos ofertas de aro. La consulta va arriba, aparte, porque no tiene condición.
+  de las dos ofertas de aro, y en el puente una "o" dorada: son una U OTRA, no se suman (confirmado, 2026-12-17).
+  La consulta va arriba, aparte, porque no tiene condición.
   Se exporta con: node herramientas/flyer-beneficios/exportar.js
-  Formatos: 1080×1350 (chat / feed)  ·  ?formato=estado → 1080×1920 (estados de WhatsApp)
-  Sin número de teléfono (pedido del usuario, 2026-12-17). Sin fotos: el aro B&A no tiene foto de calidad.
-  La condición ("Al hacerte tus lentes con nosotros") va una sola vez, sobre las gafas.
-  Pendiente de confirmar con la empresa: si el aro B&A gratis y el 30 % se combinan o son uno u otro.
+  Formato: 1080×1350 (4:5, chat).  ?navidad=1 → la misma pieza con decoración navideña (negro, dorado y blanco cálido).
+  Sin número de teléfono ni "Escríbenos"/"Busca el WhatsApp" (pedidos del usuario, 2026-12-17).
+  Sin fotos: el aro B&A no tiene foto de calidad.
 -->
 <style>
   @font-face { font-family: 'Montserrat'; font-weight: 400 800; src: url('../../fonts/montserrat-latin-variable.woff2') format('woff2'); }
@@ -51,11 +51,12 @@
     display: grid; grid-template-columns: auto auto; column-gap: 30px; align-items: center; text-align: left;
   }
   .dib--foro { width: 190px; height: auto; display: block; }
-  .consulta__h { font: 800 52px/1.02 'Montserrat', sans-serif; letter-spacing: -.02em; color: #fff; }
-  .consulta__d { margin-top: 6px; font: 500 46px/1.2 'Open Sans', sans-serif; color: var(--txt); letter-spacing: -.01em; }
+  .consulta__h { font: 800 64px/1 'Montserrat', sans-serif; letter-spacing: -.03em; color: #fff; }
 
   /* ---------- Condición + gafas (las dos ofertas de aro) ---------- */
-  .cond { margin-top: 62px; font: 600 40px/1.2 'Montserrat', sans-serif; color: rgba(244,240,232,.82); letter-spacing: .03em; white-space: nowrap; }
+  .cond { margin-top: 54px; font: 600 40px/1.2 'Montserrat', sans-serif; color: rgba(244,240,232,.82); letter-spacing: .02em; white-space: nowrap; }
+  .elige { margin-top: 6px; font: 800 52px/1.15 'Montserrat', sans-serif; color: #fff; letter-spacing: -.02em; }
+  .elige .u { text-decoration: underline; text-decoration-color: var(--oro); text-decoration-thickness: 6px; text-underline-offset: 9px; text-decoration-skip-ink: none; }
 
   .gafas { position: relative; flex: 1; min-height: 0; width: var(--W); margin: 18px -64px 0; }
   .gafas__dib { position: absolute; inset: 0; width: 100%; height: 100%; }
@@ -74,34 +75,29 @@
   .bisagra { position: absolute; top: calc(70 / 420 * 100%); width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; background: var(--oro); box-shadow: 0 0 0 3px var(--tinta); }
   .bisagra--i { left: calc(88 / 1080 * 100%); }
   .bisagra--d { left: calc(992 / 1080 * 100%); }
+  .gafas__o { position: absolute; left: 50%; top: calc(218 / 420 * 100%); width: 96px; height: 96px; margin: -48px 0 0 -48px; border-radius: 50%;
+    display: grid; place-items: center; background: var(--oro); color: var(--tinta); box-shadow: 0 0 0 7px var(--tinta), 0 0 0 9px rgba(245,200,0,.35);
+    font: 800 60px/1 'Montserrat', sans-serif; padding-bottom: 10px; }
 
   /* ---------- Pie ---------- */
   .pie { margin-top: 44px; }
-  .pie__cta { font: 800 42px/1.15 'Montserrat', sans-serif; color: #fff; }
-    .pie__web { margin-top: 10px; font: 600 46px/1.25 'Open Sans', sans-serif; color: rgba(244,240,232,.92); letter-spacing: -.015em; }
+  .pie__cta { font: 800 42px/1.15 'Montserrat', sans-serif; color: #fff; letter-spacing: -.015em; white-space: nowrap; }
+  .pie__cta .oro { color: var(--oro); }
+  .pie__web { margin-top: 8px; font: 600 38px/1.25 'Open Sans', sans-serif; color: rgba(244,240,232,.72); letter-spacing: -.01em; }
 
-  /* ---------- Estado (1080×1920) ---------- */
-  .estado { --H: 1920px; }
-  .estado .lienzo { padding: 254px 64px 322px; }
-  .estado .top__logo { width: 286px; }
-  .estado .titulo { font-size: 92px; margin-top: 24px; }
-  .estado .consulta { margin-top: 64px; }
-  .estado .consulta__h { font-size: 56px; }
-  .estado .consulta__d { font-size: 48px; }
-  .estado .cond { margin-top: 64px; font-size: 42px; }
-  .estado .gafas { margin-top: 18px; }
-  .estado .cristal__k { font-size: 52px; }
-  .estado .cristal__g { font-size: 120px; }
-  .estado .cristal__n { font-size: 146px; }
-  .estado .cristal__d { font-size: 46px; }
-  .estado .pie { margin-top: 44px; }
-  .estado .pie__cta { font-size: 44px; }
-  .estado .pie__web { font-size: 48px; }
-  /* el cristal derecho lleva la línea más larga: un poco más chica para que respire */
+
+  /* ---------- Edición navideña (?navidad=1): solo negro, dorado y blanco cálido, como js/navidad.js ---------- */
+  .deco { display: none; }
+  .navidad .deco { display: block; position: absolute; inset: 0; pointer-events: none; z-index: 2; }
+  .navidad .lienzo { padding-top: 104px; }
+  .navidad .gafas { z-index: 1; }
+  .navidad .bisagra--i { display: none; } /* la tapa el lazo */
+  .deco > * { position: absolute; }
+  .deco svg { display: block; overflow: visible; }
+  .deco .hilo { width: 2px; background: linear-gradient(#8f7400, #C9A800); transform: translateX(-1px); }
 </style>
 </head>
 <body>
-<script>if (/formato=estado/.test(location.search)) document.documentElement.classList.add('estado');</script>
 <main class="lienzo">
 
   <img class="top__logo" src="../../images/logo/logo-lb-trp.svg" alt="Ópticas Visual Point Panamá">
@@ -130,12 +126,12 @@
           
         </svg>
     <div>
-      <p class="consulta__h">Consulta sin costo</p>
-      <p class="consulta__d">en cualquier sucursal</p>
+      <p class="consulta__h">Consulta<br>sin costo</p>
     </div>
   </section>
 
-  <p class="cond">Al hacerte tus lentes con nosotros:</p>
+  <p class="cond">Al hacerte tus lentes con nosotros,</p>
+  <p class="elige">elige <span class="u">uno</span> de los dos:</p>
 
   <section class="gafas" aria-label="Beneficios en aros">
     <svg class="gafas__dib" viewBox="0 0 1080 420" preserveAspectRatio="none" aria-hidden="true">
@@ -152,6 +148,7 @@
       <path d="M950 60 L986 102 M920 60 L982 132" stroke="#F5C800" stroke-opacity=".7" stroke-width="3" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
     </svg>
     <span class="bisagra bisagra--i"></span><span class="bisagra bisagra--d"></span>
+    <span class="gafas__o" aria-label="o">o</span>
     <div class="cristal cristal--a">
       <p class="cristal__k">Aro</p>
       <p class="cristal__g">gratis</p>
@@ -164,11 +161,112 @@
   </section>
 
   <footer class="pie">
-    <p class="pie__cta">Busca el WhatsApp de tu sucursal en</p>
-    <p class="pie__web">visualpointopticas.com/sucursales</p>
+    <p class="pie__cta">En cualquiera de nuestras <span class="oro">9</span> sucursales</p>
+    <p class="pie__web">visualpointopticas.com</p>
   </footer>
 
+  <div class="deco" aria-hidden="true"></div>
+
 </main>
-<script>document.fonts.ready.then(() => { document.documentElement.dataset.listo = '1'; });</script>
+<script>
+/* Decoración navideña: se dibuja solo con ?navidad=1. Piezas adaptadas de js/navidad.js, a escala de póster. */
+(function () {
+  if (!/navidad=1/.test(location.search)) return;
+  document.documentElement.classList.add('navidad');
+  var deco = document.querySelector('.deco'), uid = 0;
+  var DESTELLO = 'M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z';
+  function f(v) { return v.toFixed(1); }
+
+  function destello(size) {
+    var id = 'st' + (uid++);
+    return '<svg viewBox="0 0 24 24" width="' + size + '" height="' + size + '"><defs><linearGradient id="' + id + '" x1="0" y1="0" x2="1" y2="1">' +
+      '<stop offset="0" stop-color="#FFF6CF"/><stop offset=".45" stop-color="#F5C800"/><stop offset="1" stop-color="#8f7400"/></linearGradient></defs>' +
+      '<path d="' + DESTELLO + '" fill="url(#' + id + ')"/>' +
+      '<path d="M12 5C12.5 9.5 14.5 11.5 19 12C14.5 12.5 12.5 14.5 12 19" fill="none" stroke="#FFF6CF" stroke-opacity=".55" stroke-width=".8"/></svg>';
+  }
+  function esfera(size) {
+    var id = 'gl' + (uid++);
+    return '<svg viewBox="0 0 60 70" width="' + size + '" height="' + Math.round(size * 70 / 60) + '"><defs><radialGradient id="' + id + '" cx="36%" cy="40%" r="70%" fx="30%" fy="32%">' +
+      '<stop offset="0" stop-color="#FFF6CF"/><stop offset=".3" stop-color="#F5C800"/><stop offset=".62" stop-color="#C9A800"/><stop offset=".9" stop-color="#5A4500"/><stop offset="1" stop-color="#2B2100"/></radialGradient></defs>' +
+      '<circle cx="30" cy="4" r="2.6" fill="none" stroke="#C9A800" stroke-width="1.3"/>' +
+      '<rect x="23" y="6" width="14" height="8" rx="2" fill="#9c8200"/><rect x="23" y="6" width="14" height="2.6" rx="1.2" fill="#FFE680" fill-opacity=".75"/>' +
+      '<circle cx="30" cy="42" r="27" fill="url(#' + id + ')"/>' +
+      '<path d="M5 40Q30 50 55 40M8 52Q30 61 52 52" fill="none" stroke="#FFF6CF" stroke-opacity=".35" stroke-width="1"/>' +
+      '<ellipse cx="21" cy="31" rx="7" ry="11" fill="#fff" fill-opacity=".16" transform="rotate(32 21 31)"/>' +
+      '<ellipse cx="19.5" cy="29" rx="3" ry="2" fill="#fff" fill-opacity=".9" transform="rotate(32 19.5 29)"/></svg>';
+  }
+  function gafas(size) {
+    var id = 'ga' + (uid++), vid = 'gv' + (uid++);
+    return '<svg viewBox="0 0 72 44" width="' + size + '" height="' + Math.round(size * 44 / 72) + '"><defs><linearGradient id="' + id + '" x1="0" y1="0" x2="1" y2="1">' +
+      '<stop offset="0" stop-color="#FFF1A8"/><stop offset=".4" stop-color="#F5C800"/><stop offset="1" stop-color="#8f7400"/></linearGradient>' +
+      '<radialGradient id="' + vid + '" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#FFF6CF" stop-opacity=".75"/>' +
+      '<stop offset=".55" stop-color="#F5C800" stop-opacity=".32"/><stop offset="1" stop-color="#C9A800" stop-opacity=".5"/></radialGradient></defs>' +
+      '<circle cx="36" cy="3.2" r="2.4" fill="none" stroke="#C9A800" stroke-width="1.3"/>' +
+      '<path d="M29.5 23Q36 15.5 42.5 23" fill="none" stroke="url(#' + id + ')" stroke-width="2.6" stroke-linecap="round"/><path d="M36 6V18" stroke="#C9A800" stroke-width="1"/>' +
+      '<circle cx="18" cy="26" r="13" fill="url(#' + vid + ')" stroke="url(#' + id + ')" stroke-width="3.2"/><circle cx="54" cy="26" r="13" fill="url(#' + vid + ')" stroke="url(#' + id + ')" stroke-width="3.2"/>' +
+      '<path d="M5.4 22.5L1.5 19M66.6 22.5L70.5 19" stroke="url(#' + id + ')" stroke-width="2.6" stroke-linecap="round"/>' +
+      '<path d="M11 21.5Q14 17.5 19 17.6M47 21.5Q50 17.5 55 17.6" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="1.5" stroke-linecap="round"/></svg>';
+  }
+  function gota(size) {
+    var id = 'go' + (uid++);
+    return '<svg viewBox="0 0 30 84" width="' + size + '" height="' + Math.round(size * 84 / 30) + '"><defs><linearGradient id="' + id + '" x1="0" y1="0" x2="1" y2="0">' +
+      '<stop offset="0" stop-color="#8f7400"/><stop offset=".35" stop-color="#FFE680"/><stop offset=".55" stop-color="#F5C800"/><stop offset="1" stop-color="#5A4500"/></linearGradient></defs>' +
+      '<circle cx="15" cy="3" r="2.2" fill="none" stroke="#C9A800" stroke-width="1.2"/><rect x="10.5" y="5" width="9" height="6" rx="1.6" fill="#9c8200"/>' +
+      '<path d="M15 11C26 18 27 40 15 82C3 40 4 18 15 11Z" fill="url(#' + id + ')"/>' +
+      '<path d="M7.6 27Q15 31 22.4 27M8.6 45Q15 49 21.4 45" fill="none" stroke="#FFF6CF" stroke-opacity=".65" stroke-width="1.1"/>' +
+      '<path d="M11 18Q8.5 30 11 46" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.6" stroke-linecap="round"/></svg>';
+  }
+  function lazo(size) {
+    var id = 'lz' + (uid++);
+    return '<svg viewBox="0 0 64 46" width="' + size + '" height="' + Math.round(size * 46 / 64) + '"><defs><linearGradient id="' + id + '" x1="0" y1="0" x2="0" y2="1">' +
+      '<stop offset="0" stop-color="#FFF1A8"/><stop offset=".5" stop-color="#E0B400"/><stop offset="1" stop-color="#7a6300"/></linearGradient></defs>' +
+      '<path d="M28 22L16 44 22 42 25 46 31 24ZM36 22L48 44 42 42 39 46 33 24Z" fill="url(#' + id + ')"/>' +
+      '<path d="M30 19C22 4 4 2 3 12C2 22 20 26 30 23ZM34 19C42 4 60 2 61 12C62 22 44 26 34 23Z" fill="url(#' + id + ')" stroke="#5A4500" stroke-opacity=".5" stroke-width="1"/>' +
+      '<path d="M27 17C21 9 10 8 9 13M37 17C43 9 54 8 55 13" fill="none" stroke="#FFF6CF" stroke-opacity=".6" stroke-width="1.2" stroke-linecap="round"/>' +
+      '<rect x="27" y="15" width="10" height="11" rx="3.2" fill="url(#' + id + ')" stroke="#5A4500" stroke-opacity=".55" stroke-width="1"/></svg>';
+  }
+  // Guirnalda de luces a lo ancho del borde de arriba
+  function guirnalda(w, h) {
+    var tramos = 5, paso = w / tramos, d = 'M0 4', luces = '', colg = '', n = 0;
+    for (var i = 0; i < tramos; i++) {
+      var x0 = i * paso, x1 = x0 + paso, cx = x0 + paso / 2, cy = 4 + 2 * (26 + (i % 3) * 7);
+      d += ' Q' + f(cx) + ' ' + f(cy) + ' ' + f(x1) + ' 4';
+      if (i > 0) colg += (i % 2 ? '<path d="M' + f(x0) + ' 4V18" stroke="#C9A800" stroke-width="1.5"/><path transform="translate(' + f(x0 - 9) + ' 18) scale(.75)" d="' + DESTELLO + '" fill="#F5C800"/>'
+                              : '<path d="M' + f(x0) + ' 4V16" stroke="#C9A800" stroke-width="1.5"/><circle cx="' + f(x0) + '" cy="21" r="5" fill="#FFF3D0"/>');
+      [0.2, 0.4, 0.6, 0.8].forEach(function (t) {
+        var x = (1 - t) * (1 - t) * x0 + 2 * (1 - t) * t * cx + t * t * x1, y = (1 - t) * (1 - t) * 4 + 2 * (1 - t) * t * cy + t * t * 4;
+        var oro = n % 3 === 1;
+        luces += '<circle cx="' + f(x) + '" cy="' + f(y + 13) + '" r="24" fill="url(#halo)" opacity="' + (oro ? .55 : .45) + '"/>' +
+          '<rect x="' + f(x - 4) + '" y="' + f(y - 1) + '" width="8" height="7" rx="1.5" fill="#6b5a20"/>' +
+          '<ellipse cx="' + f(x) + '" cy="' + f(y + 13) + '" rx="7" ry="10" fill="' + (oro ? '#F5C800' : '#FFF3D0') + '"/>' +
+          '<ellipse cx="' + f(x - 2.2) + '" cy="' + f(y + 9) + '" rx="2" ry="3.2" fill="#fff" fill-opacity=".85"/>';
+        n++;
+      });
+    }
+    return '<svg width="' + w + '" height="' + h + '" viewBox="0 0 ' + w + ' ' + h + '"><defs><radialGradient id="halo"><stop offset="0" stop-color="#FFD700" stop-opacity=".8"/><stop offset="1" stop-color="#FFD700" stop-opacity="0"/></radialGradient></defs>' +
+      '<path d="' + d + '" fill="none" stroke="#5a4a18" stroke-width="3"/>' + colg + luces + '</svg>';
+  }
+  function pieza(html, x, y, cls) { var el = document.createElement('div'); el.className = 'pieza ' + (cls || ''); el.innerHTML = html; el.style.left = x + 'px'; el.style.top = y + 'px'; deco.appendChild(el); return el; }
+  // Adorno colgante: hilo desde el borde + pieza centrada en x
+  function colgante(html, x, largo, ancho) {
+    var h = document.createElement('div'); h.className = 'hilo'; h.style.left = x + 'px'; h.style.top = '0px'; h.style.height = largo + 'px'; deco.appendChild(h);
+    pieza(html, x - ancho / 2, largo - 2, 'colg');
+  }
+
+  var g = pieza(guirnalda(1080, 110), 0, 0, 'guirnalda');
+  colgante(esfera(86), 98, 150, 86);
+  colgante(destello(54), 208, 104, 54);
+  colgante(gota(34), 872, 110, 34);
+  colgante(gafas(124), 978, 150, 124);
+  // destellos sueltos en las zonas vacías
+  [[52, 470, 30], [1000, 505, 26], [118, 590, 18], [972, 612, 20], [58, 1262, 26], [1006, 1238, 22]].forEach(function (p) { pieza(destello(p[2]), p[0], p[1], 'chispa'); });
+  // lazo de regalo en la esquina del cristal del aro gratis
+  window.__ponerLazo = function () {
+    var c = document.querySelector('.gafas').getBoundingClientRect();
+    pieza(lazo(118), c.left + c.width * (86 / 1080) - 30, c.top + c.height * (44 / 420) - 52, 'lazo');
+  };
+})();
+</script>
+<script>document.fonts.ready.then(() => { if (window.__ponerLazo) window.__ponerLazo(); document.documentElement.dataset.listo = '1'; });</script>
 </body>
 </html>
